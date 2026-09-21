@@ -1,25 +1,22 @@
 #pragma once
 
 #include "Engine/AbilitySystem/GameplayAbility.hpp"
-
-class ParticleEmitter;
+#include "Engine/AbilitySystem/AbilityTypes.hpp"
 
 //-----------------------------------------------------------------------------------------------
 class GameplayAbility_Breath : public GameplayAbility
 {
 public:
-    GameplayAbility_Breath()  = default;
-    ~GameplayAbility_Breath() = default;
+    GameplayAbility_Breath()           = default;
+    ~GameplayAbility_Breath() override = default;
 
     bool ActivateAbility() override;
-    void UpdateAbility() override;
     void EndAbility() override;
+    void CancelAbility() override;
 
 private:
-    ParticleEmitter* m_fireBreathEmitter = nullptr;
+    void HandleBreathGameplayEvent( GameplayEventData const& data );
 
-    float            m_fireBreathElapsed  = 0.f;
-    float            m_fireBreathDuration = 5.f;
-    float            m_sweepStartYaw      = 45.f;
-    float            m_sweepEndYaw        = -45.f;
+private:
+    bool m_isBreathCueActive = false;
 };

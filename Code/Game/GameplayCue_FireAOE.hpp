@@ -4,11 +4,14 @@
 #include "Engine/AbilitySystem/GameplayCueNotify_Static.hpp"
 
 //-----------------------------------------------------------------------------------------------
+class Actor;
+
+//-----------------------------------------------------------------------------------------------
 class GameplayCue_FireAOE : public GameplayCueNotify_Static
 {
 public:
-    GameplayCue_FireAOE();
+    GameplayCue_FireAOE() = default;
     ~GameplayCue_FireAOE() = default;
 
-    void HandleGameplayCue( GameplayCueEvent eventType, GameplayCueParameters const& params ) override;
+    void OnExecute( Actor* targetActor, GameplayCueParameters const& params ) override;
 };

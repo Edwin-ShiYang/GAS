@@ -110,8 +110,7 @@ void GameplayAbility_Melee::UpdateAbility()
 
             GameplayCueParameters parameters;
             parameters.m_instigator = m_ownerASC->m_owner;
-            parameters.m_target     = targetASC->m_owner;
-            targetASC->ExecuteGameplayCue( GameplayTagManager::Get().RequestTag( "GameplayCue.Combat.HitImpact" ), parameters );
+            targetASC->ExecuteGameplayCue( GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.HitImpact" ), parameters );
 
             std::string damageText = std::to_string( static_cast< int >( damageAmount ) );
             TextEffect* effect     = new TextEffect( damageText, Rgba8::RED, Rgba8::RED, 1.0f, 1.0f );

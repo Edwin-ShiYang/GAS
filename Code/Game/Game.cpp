@@ -58,6 +58,15 @@
 #include "GameplayCue_FrostAOE.hpp"
 #include "GameplayAbility_Breath.hpp"
 #include "GameplayCue_Breath.hpp"
+#include <Engine/AbilitySystem/GameplayCueNotify_Actor.hpp>
+#include "GameplayCue_FireProjectile.hpp"
+#include "Engine/AbilitySystem/GameplayCueNotify_Static.hpp"
+#include "GameplayCue_PoisonProjectile.hpp"
+#include "GameplayCue_FrostProjectile.hpp"
+#include "GameplayCue_LightningProjectile.hpp"
+#include "GameplayCue_WindProjectile.hpp"
+#include "Engine/Math/MathUtils.hpp"
+#include "Engine/Math/Vec2.hpp"
 
 //-----------------------------------------------------------------------------------------------
 Game::Game()
@@ -200,17 +209,20 @@ void Game::Update()
 
     UpdateCameras();
 
+	g_engine->m_abilitySystem->Update();
     g_engine->m_vfxSystem->Update();
     g_engine->m_particleSystem->Update();
 
     DestroyDeadActors();
+    HandleCollision();
 
     DrawMenuBar();
     DrawDebugToolPanel();
+	DrawWaveMannagerPanel();
 
-    if ( m_showDebugActor ) DrawActorPanel();
+    if ( m_showDebugActor )     DrawActorPanel();
     if ( m_showAnimationDebug ) DrawAnimationPanel();
-    if ( m_showDebugGAS ) DrawGasPanel();
+    if ( m_showDebugGAS )       DrawGasPanel();
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -409,6 +421,32 @@ void Game::RenderProps() const
 }
 
 //-----------------------------------------------------------------------------------------------
+void Game::HandleCollision()
+{
+	for ( int enemyIndex = 0; enemyIndex < static_cast<int>( m_enemies.size() ); ++enemyIndex )
+	{
+		for ( int otherEnemyIndex = enemyIndex + 1; enemyIndex < static_cast< int >( m_enemies.size() ); ++otherEnemyIndex )
+		{
+			Character* enemy      = dynamic_cast< Character* >( m_enemies [ enemyIndex ] );
+			Character* otherEnemy = dynamic_cast< Character* >( m_enemies [ otherEnemyIndex ] );
+
+            if ( !enemy || !otherEnemy ) continue;
+
+			Vec2 enemyPosition( enemy->m_position.x, enemy->m_position.y );
+			Vec2 otherEnemyPosition( otherEnemy->m_position.x, otherEnemy->m_position.y );
+		
+            PushDiscsOutOfEachOther2D( enemyPosition, enemy->m_characterDef.m_physicsRadius, otherEnemyPosition, otherEnemy->m_characterDef.m_physicsRadius );
+
+			enemy->m_position.x      = enemyPosition.x;
+			enemy->m_position.y      = enemyPosition.y;
+
+			otherEnemy->m_position.x = otherEnemyPosition.x;
+			otherEnemy->m_position.y = otherEnemyPosition.y;
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
 void Game::DestroyProps()
 {
     for ( int primitiveIndex = 0; primitiveIndex < static_cast< int >( m_primitives.size() ); ++primitiveIndex )
@@ -536,639 +574,7 @@ void Game::DestroyDeadActors()
     }
 }
 
-//-----------------------------------------------------------------------------------------------
-void Game::DrawActorPanel()
-{
-    // Actors
-    ImGui::Begin( "Actors" );
 
-    for ( int characterIndex = 0; characterIndex < static_cast< int >( m_actors.size() ); ++characterIndex )
-    {
-        Character* character = dynamic_cast< Character* >( m_actors[ characterIndex ] );
-        if ( !character )
-        {
-            continue;
-        }
-
-        ImGui::PushID( characterIndex );
-        ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
-
-        ImGui::Text( "%s [ID %d]", character->m_characterDef.m_id.c_str(), character->m_handle.GetData() );
-        ImGui::PopStyleColor();
-        ImGui::Separator();
-
-        ImGuiTableFlags flags = ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchSame | ImGuiTableFlags_NoSavedSettings;
-
-        if ( ImGui::BeginTable( "ProjectileSpawnPosition", 4, flags ) )
-        {
-            ImGui::TableNextRow();
-
-            ImGui::TableSetColumnIndex( 0 );
-            ImGui::AlignTextToFramePadding();
-            ImGui::Text( "ActorPosition" );
-
-            ImGui::TableSetColumnIndex( 1 );
-            ImGui::SetNextItemWidth( -FLT_MIN );
-            ImGui::DragFloat( "##ActorPositionX", &character->m_position.x, 0.01f, -10.f, 10.f, "X: %.2f" );
-
-            ImGui::TableSetColumnIndex( 2 );
-            ImGui::SetNextItemWidth( -FLT_MIN );
-            ImGui::DragFloat( "##ActorPositionY", &character->m_position.y, 0.01f, -10.f, 10.f, "Y: %.2f" );
-
-            ImGui::TableSetColumnIndex( 3 );
-            ImGui::SetNextItemWidth( -FLT_MIN );
-            ImGui::DragFloat( "##ActorPositionZ", &character->m_position.z, 0.01f, -10.f, 10.f, "Z: %.2f" );
-
-            ImGui::TableNextRow();
-
-            ImGui::TableSetColumnIndex( 0 );
-            ImGui::AlignTextToFramePadding();
-            ImGui::Text( "ActorRotation" );
-
-            ImGui::TableSetColumnIndex( 1 );
-            ImGui::SetNextItemWidth( -FLT_MIN );
-            ImGui::DragFloat( "##ActorRotationYaw", &character->m_orientation.m_yawDegrees, 1.f, -0.f, 360.f, "Yaw: %.2f" );
-
-            ImGui::TableSetColumnIndex( 2 );
-            ImGui::SetNextItemWidth( -FLT_MIN );
-            ImGui::DragFloat( "##ActorRotationPitch", &character->m_orientation.m_pitchDegrees, 1.f, -0.f, 360.f, "Pitch: %.2f" );
-            ImGui::TableSetColumnIndex( 3 );
-
-            ImGui::SetNextItemWidth( -FLT_MIN );
-            ImGui::DragFloat( "##ActorRotationRoll", &character->m_orientation.m_rollDegrees, 1.f, -0.f, 360.f, "Roll: %.2f" );
-
-            for ( int weaponIndex = 0; weaponIndex < static_cast< int >( character->m_equipments.size() ); ++weaponIndex )
-            {
-                Equipment* weapon = character->m_equipments[ weaponIndex ];
-                if ( !weapon )
-                {
-                    continue;
-                }
-
-                ImGui::TableNextRow();
-
-                ImGui::TableSetColumnIndex( 0 );
-                ImGui::AlignTextToFramePadding();
-                ImGui::Text( "%s Position", weapon->m_staticMeshDef.m_id.c_str() );
-
-                ImGui::TableSetColumnIndex( 1 );
-                ImGui::SetNextItemWidth( -FLT_MIN );
-                std::string positionXId = "##" + weapon->m_staticMeshDef.m_id + "_PositionX";
-                ImGui::DragFloat( positionXId.c_str(), &weapon->m_position.x, 0.01f, -100.f, 100.f, "X: %.2f" );
-
-                ImGui::TableSetColumnIndex( 2 );
-                ImGui::SetNextItemWidth( -FLT_MIN );
-                std::string positionYId = "##" + weapon->m_staticMeshDef.m_id + "_PositionY";
-                ImGui::DragFloat( positionYId.c_str(), &weapon->m_position.y, 0.01f, -100.f, 100.f, "Y: %.2f" );
-
-                ImGui::TableSetColumnIndex( 3 );
-                ImGui::SetNextItemWidth( -FLT_MIN );
-                std::string positionZId = "##" + weapon->m_staticMeshDef.m_id + "_PositionZ";
-                ImGui::DragFloat( positionZId.c_str(), &weapon->m_position.z, 0.01f, -100.f, 100.f, "Z: %.2f" );
-
-                ImGui::TableNextRow();
-
-                ImGui::TableSetColumnIndex( 0 );
-                ImGui::AlignTextToFramePadding();
-                ImGui::Text( "%s Rotation", weapon->m_staticMeshDef.m_id.c_str() );
-
-                ImGui::TableSetColumnIndex( 1 );
-                ImGui::SetNextItemWidth( -FLT_MIN );
-                std::string rotationYawId = "##" + weapon->m_staticMeshDef.m_id + "_RotationYaw";
-                ImGui::DragFloat( rotationYawId.c_str(), &weapon->m_orientation.m_yawDegrees, 0.01f, 0.f, 360.f, "Yaw: %.2f" );
-
-                ImGui::TableSetColumnIndex( 2 );
-                ImGui::SetNextItemWidth( -FLT_MIN );
-                std::string rotationPitchId = "##" + weapon->m_staticMeshDef.m_id + "_RotationPitch ";
-                ImGui::DragFloat( rotationPitchId.c_str(), &weapon->m_orientation.m_pitchDegrees, 0.01f, 0.f, 360.f, "Pitch: %.2f" );
-
-                ImGui::TableSetColumnIndex( 3 );
-                ImGui::SetNextItemWidth( -FLT_MIN );
-                std::string rotationRollId = "##" + weapon->m_staticMeshDef.m_id + "_RotationRoll";
-                ImGui::DragFloat( rotationRollId.c_str(), &weapon->m_orientation.m_rollDegrees, 0.01f, 0.f, 360.f, "Roll: %.2f" );
-            }
-
-            ImGui::TableNextRow();
-
-            ImGui::TableSetColumnIndex( 0 );
-            ImGui::AlignTextToFramePadding();
-            ImGui::Text( "ProjectileSpawnerPoint" );
-
-            ImGui::TableSetColumnIndex( 1 );
-            ImGui::SetNextItemWidth( -FLT_MIN );
-            ImGui::DragFloat( "##X", &character->m_projectileSpawnPoint.m_position.x, 0.01f, -10.f, 10.f, "X: %.2f" );
-
-            ImGui::TableSetColumnIndex( 2 );
-            ImGui::SetNextItemWidth( -FLT_MIN );
-            ImGui::DragFloat( "##Y", &character->m_projectileSpawnPoint.m_position.y, 0.01f, -10.f, 10.f, "Y: %.2f" );
-
-            ImGui::TableSetColumnIndex( 3 );
-            ImGui::SetNextItemWidth( -FLT_MIN );
-            ImGui::DragFloat( "##Z", &character->m_projectileSpawnPoint.m_position.z, 0.01f, -10.f, 10.f, "Z: %.2f" );
-
-            ImGui::EndTable();
-        }
-
-        ImGui::Separator();
-        ImGui::PopID();
-    }
-
-    ImGui::End();
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::DrawMenuBar()
-{
-    if ( ImGui::BeginMainMenuBar() )
-    {
-        if ( ImGui::BeginMenu( "Light" ) )
-        {
-            ImGui::Text( "Sun Direction" );
-
-            ImGui::Text( "X" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##sunX", &m_sunDirection.x, 1.f, -180.f, 180.f );
-
-            ImGui::Text( "Y" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##sunY", &m_sunDirection.y, 1.f, -180.f, 180.f );
-
-            ImGui::Text( "Z" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##sunZ", &m_sunDirection.z, 1.f, -180.f, 180.f );
-
-            ImGui::Text( "Intensity" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##sunIntensity", &m_sunIntensity, 0.05f, 0.f, 10.f );
-
-            ImGui::Text( "Sun Color" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-
-            float colorFloat[ 3 ] = { m_sunColor.x, m_sunColor.y, m_sunColor.z };
-
-            if ( ImGui::ColorEdit3( "##sunColor", colorFloat, ImGuiColorEditFlags_DisplayRGB ) )
-            {
-                m_sunColor = Vec3( colorFloat[ 0 ], colorFloat[ 1 ], colorFloat[ 2 ] );
-            }
-
-            ImGui::EndMenu();
-        }
-
-        if ( ImGui::BeginMenu( "Shadow" ) )
-        {
-            ImGui::Text( "HalfSize" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##HalfSize", &m_shadowHalfSize, 0.1f, 0.1f, 100.0f );
-
-            ImGui::Text( "Near" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##Near", &m_shadowNear, 0.1f, 0.1f, 500.0f );
-
-            ImGui::Text( "Far" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##Far", &m_shadowFar, 0.1f, 0.1f, 500.0f );
-
-            ImGui::Text( "ViewDistance" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##ViewDistance", &m_lightViewDistance, 0.1f, 0.1f, 100.0f );
-
-            ImGui::EndMenu();
-        }
-
-        if ( ImGui::BeginMenu( "Camera" ) )
-        {
-            ImGui::Text( "Position" );
-
-            ImGui::Text( "X" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##playerPosX", &m_playerController->m_position.x, 1.f, -500.f, 500.f );
-
-            ImGui::Text( "Y" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##playerPosY", &m_playerController->m_position.y, 1.f, -500.f, 500.f );
-
-            ImGui::Text( "Z" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##playerPosZ", &m_playerController->m_position.z, 1.f, -500.f, 500.f );
-
-            ImGui::Text( "Rotation" );
-
-            ImGui::Text( "Yaw" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##Yaw", &m_playerController->m_orientation.m_yawDegrees, 1.f, -180.f, 180.f );
-
-            ImGui::Text( "Pitch" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##Pitch", &m_playerController->m_orientation.m_pitchDegrees, 1.f, -180.f, 180.f );
-
-            ImGui::Text( "Roll" );
-            ImGui::SameLine( IMGUI_LINEWIDTH );
-            ImGui::DragFloat( "##Roll", &m_playerController->m_orientation.m_rollDegrees, 1.f, -180.f, 180.f );
-
-            ImGui::EndMenu();
-        }
-
-        if ( ImGui::BeginMenu( "Render" ) )
-        {
-            ImGui::AlignTextToFramePadding();
-            ImGui::Text( "BloomThreshold" );
-            ImGui::SameLine( 200.f );
-            ImGui::DragFloat( "##BloomThreshold", &m_bloomThreshold, 0.01f, 0.f, 100.f );
-
-            ImGui::AlignTextToFramePadding();
-            ImGui::Text( "Exposure" );
-            ImGui::SameLine( 200.f );
-            ImGui::DragFloat( "##Exposure", &m_exposure, 0.01f, 0.f, 100.f );
-
-            ImGui::AlignTextToFramePadding();
-            ImGui::Text( "BloomIntensity" );
-            ImGui::SameLine( 200.f );
-            ImGui::DragFloat( "##BloomIntensity", &m_bloomIntensity, 0.01f, 0.f, 100.f );
-
-            ImGui::EndMenu();
-        }
-
-        ImGui::EndMainMenuBar();
-    }
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::DrawAnimationPanel()
-{
-    ImGui::Begin( "AnimationSet" );
-
-    ImGuiTableFlags flags = ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoSavedSettings;
-    for ( AnimationSetDefinition* animationSetDef : AnimationSetDefinition::s_definitions )
-    {
-        ImGui::PushID( animationSetDef->m_id.c_str() );
-        ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
-        ImGui::Text( "%s", animationSetDef->m_id.c_str() );
-        ImGui::PopStyleColor();
-        ImGui::Separator();
-
-        if ( ImGui::BeginTable( "AnimationSetTable", 2, flags ) )
-        {
-            ImGui::TableSetupColumn( "ID", ImGuiTableColumnFlags_WidthFixed, 300.f );
-            ImGui::TableSetupColumn( "DurationSeconds", ImGuiTableColumnFlags_WidthStretch );
-
-            ImGui::TableHeadersRow();
-
-            for ( AnimationSequenceDefinition animationSequenceDef : animationSetDef->m_sequenceDefs )
-            {
-                AnimationSequence const& sequence = g_engine->m_modelAssets->CreateOrGetAnimation( animationSequenceDef.m_animation );
-                ImGui::TableNextRow();
-
-                ImGui::TableSetColumnIndex( 0 );
-                ImGui::Text( "%s", animationSequenceDef.m_id.c_str() );
-
-                ImGui::TableSetColumnIndex( 1 );
-                ImGui::Text( "%.2f", sequence.m_durationSeconds );
-            }
-
-            ImGui::EndTable();
-        }
-
-        ImGui::Separator();
-        ImGui::Spacing();
-        ImGui::PopID();
-    }
-
-    ImGui::End();
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::DrawDebugToolPanel()
-{
-    ImGuiTableFlags flags = ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoSavedSettings;
-
-    ImGui::Begin( "DebugTool" );
-
-    ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
-    ImGui::Text( "Performance" );
-    ImGui::PopStyleColor();
-    ImGui::Separator();
-
-    if ( ImGui::BeginTable( "PerformanceTable", 2, flags ) )
-    {
-        ImGui::TableSetupColumn( "Metric", ImGuiTableColumnFlags_WidthFixed, 200.f );
-        ImGui::TableSetupColumn( "Value", ImGuiTableColumnFlags_WidthStretch );
-
-        ImGui::TableNextRow();
-
-        ImGui::TableSetColumnIndex( 0 );
-        ImGui::Text( "FPS" );
-
-        ImGui::TableSetColumnIndex( 1 );
-        ImGui::Text( "%3.0f", Clock::GetSystemClock().GetFrameRate() );
-
-        ImGui::TableNextRow();
-
-        ImGui::TableSetColumnIndex( 0 );
-        ImGui::Text( "FPS Avg" );
-
-        ImGui::TableSetColumnIndex( 1 );
-        ImGui::Text( "%3.0f", Clock::GetSystemClock().GetFrameRate() );
-
-        ImGui::TableNextRow();
-
-        ImGui::TableSetColumnIndex( 0 );
-        ImGui::Text( "Frame Avg" );
-
-        ImGui::TableSetColumnIndex( 1 );
-        ImGui::Text( "%5.2f ms", 1000.0f / ImGui::GetIO().Framerate );
-
-        ImGui::EndTable();
-    }
-
-    ImGui::Spacing();
-
-    ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
-    ImGui::Text( "Control" );
-    ImGui::PopStyleColor();
-    ImGui::Separator();
-
-    if ( ImGui::BeginTable( "ControlTable", 2, flags ) )
-    {
-        ImGui::TableSetupColumn( "Key", ImGuiTableColumnFlags_WidthFixed, 200.f );
-
-        ImGui::TableSetupColumn( "Action", ImGuiTableColumnFlags_WidthStretch );
-
-        ImGui::TableHeadersRow();
-
-        char const* controls[][ 2 ] = {
-            { "F1",  "Toggle Camera Mode"          },
-            { "F2",  "Toggle Actor Debug"          },
-            { "F3",  "Toggle Ability System Debug" },
-            { "F4",  "Toggle Animation Debug"      },
-            { "F5",  "Toggle AI Debug"             },
-            { "LMB", "Light Attack"                },
-            { "RMB", "Move"                        },
-            { "1",   "Combo Attack"                },
-            { "2",   "Jump Attack"                 },
-            { "3",   "Lightning"                   },
-        };
-
-        for ( auto const& control : controls )
-        {
-            ImGui::TableNextRow();
-
-            ImGui::TableSetColumnIndex( 0 );
-            ImGui::TextUnformatted( control[ 0 ] );
-
-            ImGui::TableSetColumnIndex( 1 );
-            ImGui::TextUnformatted( control[ 1 ] );
-        }
-
-        ImGui::EndTable();
-    }
-
-    ImGui::Separator();
-    ImGui::Checkbox( "Enable AI", &m_enableAI );
-
-    char const* elements[] = {
-        "Physical",
-        "Fire",
-        "Poison",
-        "Wind",
-        "Frost",
-        "Lightning"
-    };
-
-    ImGui::SetNextItemWidth( ImGui::GetContentRegionAvail().x );
-    ImGui::Combo( "#WaveType", &m_waveType, elements, IM_ARRAYSIZE( elements ) );
-
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text( "IndicatorIntensity" );
-    ImGui::SameLine( 200.f );
-    ImGui::DragFloat( "##IndicatorIntensity", &m_indicatorIntensity, 0.01f, 0.f, 100.f );
-
-    ImGui::End();
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::DrawGasPanel()
-{
-    ImGui::Begin( "AbilitySystemComponent" );
-    for ( int characterIndex = 0; characterIndex < static_cast< int >( m_actors.size() ); ++characterIndex )
-    {
-        Character* character = dynamic_cast< Character* >( m_actors[ characterIndex ] );
-        if ( !character )
-        {
-            continue;
-        }
-
-        AttributeSet* attributeSet = character->GetAttributeSet();
-        if ( !attributeSet )
-        {
-            continue;
-        }
-
-        ImGui::PushID( characterIndex );
-        ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
-        ImGui::Text( "%s [ID %d]", character->m_characterDef.m_id.c_str(), character->m_handle.GetData() );
-        ImGui::PopStyleColor();
-        ImGui::Separator();
-
-        if ( ImGui::BeginTable( "AttributesTable", 3, ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp ) )
-        {
-            ImGui::TableSetupColumn( "Attribute" );
-            ImGui::TableSetupColumn( "Base" );
-            ImGui::TableSetupColumn( "Current" );
-            ImGui::TableHeadersRow();
-
-            for ( auto const& [ key, data ] : attributeSet->GetAttributes() )
-            {
-                ImGui::TableNextRow();
-
-                ImGui::TableSetColumnIndex( 0 );
-                ImGui::Text( "%s", key.c_str() );
-
-                ImGui::TableSetColumnIndex( 1 );
-                ImGui::Text( "%.2f", data.m_baseValue );
-
-                ImGui::TableSetColumnIndex( 2 );
-                ImGui::Text( "%.2f", data.m_currentValue );
-            }
-
-            ImGui::EndTable();
-        }
-
-        ImGui::Spacing();
-        ImGui::PopID();
-    }
-    ImGui::End();
-
-    ImGui::Begin( "GameplayEffect" );
-
-    for ( GameplayEffectDefinition* gameplayEffectDef : GameplayEffectDefinition::s_definitions )
-    {
-        if ( !gameplayEffectDef ) continue;
-
-        ImGui::PushID( gameplayEffectDef->m_id.c_str() );
-        ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
-
-        ImGui::Text( "%s [%s]", gameplayEffectDef->m_id.c_str(), gameplayEffectDef->GetDurationPolicyString() );
-        ImGui::PopStyleColor();
-        ImGui::Separator();
-
-        if ( ImGui::BeginTable( "ModifierTable", 3, ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp ) )
-        {
-            ImGui::TableSetupColumn( "Attribute" );
-            ImGui::TableSetupColumn( "operation" );
-            ImGui::TableSetupColumn( "magnitude" );
-            ImGui::TableHeadersRow();
-
-            for ( GameplayModifierDefinition* gameplayModifierDef : gameplayEffectDef->m_modifiers )
-            {
-                if ( !gameplayModifierDef ) continue;
-
-                ImGui::TableNextRow();
-                ImGui::TableSetColumnIndex( 0 );
-                ImGui::Text( "%s", gameplayModifierDef->m_attributeName.c_str() );
-
-                ImGui::TableSetColumnIndex( 1 );
-                ImGui::Text( "%s", gameplayModifierDef->GetOperationString() );
-
-                ImGui::TableSetColumnIndex( 2 );
-                ImGui::Text( "%.2f", gameplayModifierDef->m_magnitude );
-
-                ImGui::Spacing();
-            }
-
-            ImGui::EndTable();
-        }
-
-        ImGui::PopID();
-    }
-
-    ImGui::End();
-
-    ImGui::Begin( "GameplayTags" );
-
-    ImGuiTableFlags tableFlags = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_Resizable | ImGuiTableFlags_SizingStretchProp;
-    if ( ImGui::BeginTable( "GameplayTagTable", 2, tableFlags ) )
-    {
-        ImGui::TableSetupColumn( "Tag", ImGuiTableColumnFlags_WidthStretch, 3.f );
-        ImGui::TableSetupColumn( "ID", ImGuiTableColumnFlags_WidthFixed, 80.f );
-
-        ImGui::TableHeadersRow();
-
-        GameplayTagNode const* root = GameplayTagManager::Get().GetRootNode();
-
-        if ( root )
-        {
-            for ( GameplayTagNode const* child :
-                  root->m_children )
-            {
-                DrawGameplayTagTableNode( child );
-            }
-        }
-
-        ImGui::EndTable();
-    }
-    ImGui::End();
-
-    ImGui::Begin( "Gameplay Abilities" );
-
-    ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_Resizable | ImGuiTableFlags_SizingStretchProp;
-
-    if ( ImGui::BeginTable( "GameplayAbilityTable", 7, flags ) )
-    {
-        ImGui::TableSetupColumn( "Tag" );
-        ImGui::TableSetupColumn( "Type" );
-        ImGui::TableSetupColumn( "Effect" );
-        ImGui::TableSetupColumn( "Animation Trigger" );
-        ImGui::TableSetupColumn( "Cooldown Tag" );
-        ImGui::TableSetupColumn( "Range" );
-        ImGui::TableSetupColumn( "Radius" );
-
-        ImGui::TableHeadersRow();
-
-        for ( GameplayAbilityDefinition const* abilityDef : GameplayAbilityDefinition::s_definitions )
-        {
-            if ( !abilityDef )
-            {
-                continue;
-            }
-
-            ImGui::PushID( abilityDef );
-
-            ImGui::TableNextRow();
-
-            ImGui::TableSetColumnIndex( 0 );
-            ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
-            ImGui::TextUnformatted( abilityDef->m_tag.c_str() );
-            ImGui::PopStyleColor();
-
-            ImGui::TableSetColumnIndex( 1 );
-            ImGui::TextUnformatted( abilityDef->m_type.c_str() );
-
-            ImGui::TableSetColumnIndex( 2 );
-            ImGui::TextUnformatted( abilityDef->m_gameplayEffectDef ? abilityDef->m_gameplayEffectDef->m_id.c_str() : "--" );
-
-            ImGui::TableSetColumnIndex( 3 );
-            ImGui::TextUnformatted( abilityDef->m_animationTrigger.empty() ? "--" : abilityDef->m_animationTrigger.c_str() );
-
-            ImGui::TableSetColumnIndex( 4 );
-            ImGui::TextUnformatted( abilityDef->m_cooldownTag.empty() ? "--" : abilityDef->m_cooldownTag.c_str() );
-
-            ImGui::TableSetColumnIndex( 5 );
-            ImGui::Text( "%.2f", abilityDef->m_range );
-
-            ImGui::TableSetColumnIndex( 6 );
-            ImGui::Text( "%.2f", abilityDef->m_radius );
-
-            ImGui::PopID();
-        }
-
-        ImGui::EndTable();
-    }
-
-    ImGui::End();
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::DrawGameplayTagTableNode( GameplayTagNode const* node )
-{
-    if ( !node )
-    {
-        return;
-    }
-
-    bool isLeaf = node->m_children.empty();
-
-    ImGui::TableNextRow();
-    ImGui::TableSetColumnIndex( 0 );
-
-    ImGuiTreeNodeFlags nodeFlags = ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_DrawLinesToNodes | ImGuiTreeNodeFlags_SpanAllColumns;
-    if ( isLeaf )
-    {
-        nodeFlags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen;
-    }
-
-    bool isOpen = ImGui::TreeNodeEx( node, nodeFlags, "%s", node->m_tag.c_str() );
-
-    ImGui::TableSetColumnIndex( 1 );
-
-    if ( node->m_id >= 0 )
-    {
-        ImGui::Text( "%d", node->m_id );
-    }
-    else
-    {
-        ImGui::TextUnformatted( "--" );
-    }
-
-    if ( isOpen && !isLeaf )
-    {
-        for ( GameplayTagNode const* child : node->m_children )
-        {
-            DrawGameplayTagTableNode( child );
-        }
-
-        ImGui::TreePop();
-    }
-}
 
 //-----------------------------------------------------------------------------------------------
 ActorHandle Game::GenerateActorHandle( size_t actorIndex )
@@ -1207,28 +613,26 @@ void Game::SpawnProjectile( Projectile* projectile )
 }
 
 //-----------------------------------------------------------------------------------------------
-Character* Game::SpawnEnemy( CharacterDefinition const& characterDef )
+Character* Game::SpawnEnemy( CharacterDefinition const& characterDef, Vec3 const& spawnPosition )
 {
     Character* newEnemy = new Character( this, characterDef );
-
     if ( m_playerCharacer )
     {
         float const randomAngle = g_rng.RollRandomFloatInRange( 0.f, 360.f );
-
         float const randomRadius = g_rng.RollRandomFloatInRange( 6.f, 8.f );
-
         Vec2 const  spawnOffset = Vec2::MakeFromPolarDegrees( randomAngle, randomRadius );
 
-        newEnemy->m_position =
-            m_playerCharacer->m_position +
-            Vec3( spawnOffset.x, spawnOffset.y, 0.f );
-
-        Vec3 const directionToPlayer =
-            m_playerCharacer->m_position -
-            newEnemy->m_position;
-
-        newEnemy->m_orientation.m_yawDegrees =
-            directionToPlayer.GetOrientationAboutZDegrees();
+        if( spawnPosition!= Vec3::ZERO )
+        {
+            newEnemy->m_position = spawnPosition;
+        }
+        else
+        {
+            newEnemy->m_position = m_playerCharacer->m_position + Vec3( spawnOffset.x, spawnOffset.y, 0.f );
+        }
+    
+        Vec3 const directionToPlayer = m_playerCharacer->m_position - newEnemy->m_position;
+        newEnemy->m_orientation.m_yawDegrees = directionToPlayer.GetOrientationAboutZDegrees();
     }
     else
     {
@@ -1247,7 +651,7 @@ Character* Game::SpawnEnemy( CharacterDefinition const& characterDef )
 //-----------------------------------------------------------------------------------------------
 void Game::AddActorToGame( Actor& newActor )
 {
-    size_t actorCount = m_actors.size();
+    int actorCount = static_cast<int>( m_actors.size() );
     for ( int actorIndex = 0; actorIndex < actorCount; ++actorIndex )
     {
         if ( !m_actors[ actorIndex ] )
@@ -1305,6 +709,8 @@ void Game::RenderAIDebug() const
     }
 }
 
+
+
 //-----------------------------------------------------------------------------------------------
 bool Game::IsCurrentWaveCleared() const
 {
@@ -1330,8 +736,8 @@ void Game::UpdateActors()
         // projectile does not have a asc
         if ( asc && asc->m_attributeSet->GetAttribute( "Health" ).m_currentValue <= 0 )
         {
-            asc->TryActivateAbility( GameplayTagManager::Get().RequestTag( "Ability.Death" ) );
             asc->CancelActiveAbility();
+            asc->TryActivateAbility( GameplayTagManager::Get().RequestTag( "Ability.Death" ) );
 
             Character* character = dynamic_cast< Character* >( actor );
             character->m_controller->SetEnabled( false );
@@ -1357,32 +763,6 @@ void Game::RenderActors() const
 }
 
 //-----------------------------------------------------------------------------------------------
-void Game::InitHUD()
-{
-    m_widgets.push_back( new Hotbar() );
-
-    for ( int slotIndex = 0; slotIndex < 6; ++slotIndex )
-    {
-        m_widgets.push_back( new AbilitySlot( slotIndex ) );
-    }
-
-    m_widgets.push_back( new HealthOrb() );
-    m_widgets.push_back( new ManaOrb() );
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::RenderHUD() const
-{
-    for ( UIWidget const* widget : m_widgets )
-    {
-        if ( widget )
-        {
-            widget->Render();
-        }
-    }
-}
-
-//-----------------------------------------------------------------------------------------------
 bool Game::IsAlive( Actor* actor ) const
 {
     if ( !actor )
@@ -1396,25 +776,820 @@ bool Game::IsAlive( Actor* actor ) const
 //-----------------------------------------------------------------------------------------------
 void Game::RegisterGameplayAbilities()
 {
-    GameplayAbilityRegistry::Register( "MeleeAttackAbility", []() -> GameplayAbility* { return new GameplayAbility_Melee(); } );
-    GameplayAbilityRegistry::Register( "ApplyEffectToSelfAbility", []() -> GameplayAbility* { return new GameplayAbility_Summon(); } );
-    GameplayAbilityRegistry::Register( "AreaAbility", []() -> GameplayAbility* { return new GameplayAbility_AOE(); } );
-    GameplayAbilityRegistry::Register( "ProjectileAbility", []() -> GameplayAbility* { return new GameplayAbility_Projectile(); } );
-    GameplayAbilityRegistry::Register( "GA_Death", []() -> GameplayAbility* { return new GameplayAbility_Death(); } );
-    GameplayAbilityRegistry::Register( "GA_Summon", []() -> GameplayAbility* { return new GameplayAbility_Summon(); } );
-    GameplayAbilityRegistry::Register( "GA_Breath", []() -> GameplayAbility* { return new GameplayAbility_Breath(); } );
+    GameplayAbilityRegistry::Register( "GA_Melee",      []() -> GameplayAbility* { return new GameplayAbility_Melee(); } );
+    GameplayAbilityRegistry::Register( "GA_AOE",        []() -> GameplayAbility* { return new GameplayAbility_AOE(); } );
+    GameplayAbilityRegistry::Register( "GA_Projectile", []() -> GameplayAbility* { return new GameplayAbility_Projectile(); } );
+    GameplayAbilityRegistry::Register( "GA_Death",      []() -> GameplayAbility* { return new GameplayAbility_Death(); } );
+    GameplayAbilityRegistry::Register( "GA_Summon",     []() -> GameplayAbility* { return new GameplayAbility_Summon(); } );
+    GameplayAbilityRegistry::Register( "GA_Breath",     []() -> GameplayAbility* { return new GameplayAbility_Breath(); } );
 }
 
 //-----------------------------------------------------------------------------------------------
 void Game::RegisterGameplayCues()
 {
     GameplayTagManager& gameplayTagManager = GameplayTagManager::Get();
+    GameplayCueManager& gameplayCueManager = GameplayCueManager::Get();
 
-    GameplayCueManager::Get().Register( gameplayTagManager.RequestTag( "GameplayCue.Combat.HitImpact" ), std::make_unique< GameplayCue_HitImpact >() );
-    GameplayCueManager::Get().Register( gameplayTagManager.RequestTag( "GameplayCue.VFX.FireAOE" ), std::make_unique< GameplayCue_FireAOE >() );
-    GameplayCueManager::Get().Register( gameplayTagManager.RequestTag( "GameplayCue.VFX.PoisonAOE" ), std::make_unique< GameplayCue_PoisonAOE >() );
-    GameplayCueManager::Get().Register( gameplayTagManager.RequestTag( "GameplayCue.VFX.LightningAOE" ), std::make_unique< GameplayCue_LightningAOE >() );
-    GameplayCueManager::Get().Register( gameplayTagManager.RequestTag( "GameplayCue.VFX.WindAOE" ), std::make_unique< GameplayCue_WindAOE >() );
-    GameplayCueManager::Get().Register( gameplayTagManager.RequestTag( "GameplayCue.VFX.FrostAOE" ), std::make_unique< GameplayCue_FrostAOE >() );
-    GameplayCueManager::Get().Register( gameplayTagManager.RequestTag( "GameplayCue.VFX.Breath" ), std::make_unique< GameplayCue_Breath >() );
+    // static cue
+    gameplayCueManager.RegisterStaticCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.HitImpact" ), std::make_unique< GameplayCue_HitImpact >() );
+    gameplayCueManager.RegisterStaticCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.FireAOE" ), std::make_unique< GameplayCue_FireAOE >() );
+    gameplayCueManager.RegisterStaticCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.PoisonAOE" ), std::make_unique< GameplayCue_PoisonAOE >() );
+    gameplayCueManager.RegisterStaticCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.LightningAOE" ), std::make_unique< GameplayCue_LightningAOE >() );
+    gameplayCueManager.RegisterStaticCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.WindAOE" ), std::make_unique< GameplayCue_WindAOE >() );
+    gameplayCueManager.RegisterStaticCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.FrostAOE" ), std::make_unique< GameplayCue_FrostAOE >() );
+
+    // actor cue
+    gameplayCueManager.RegisterActorCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.Breath" ),              []() -> std::unique_ptr< GameplayCueNotify_Actor > { return std::make_unique< GameplayCue_Breath >(); } );
+    gameplayCueManager.RegisterActorCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.FireProjectile" ),      []()-> std::unique_ptr< GameplayCueNotify_Actor >  { return std::make_unique< GameplayCue_FireProjectile >(); } );
+    gameplayCueManager.RegisterActorCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.PoisonProjectile" ),    []()-> std::unique_ptr< GameplayCueNotify_Actor >  { return std::make_unique< GameplayCue_PoisonProjectile >(); } );
+    gameplayCueManager.RegisterActorCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.FrostProjectile" ),     []()-> std::unique_ptr< GameplayCueNotify_Actor >  { return std::make_unique< GameplayCue_FrostProjectile >(); } );
+    gameplayCueManager.RegisterActorCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.LightningProjectile" ), []()-> std::unique_ptr< GameplayCueNotify_Actor >  { return std::make_unique< GameplayCue_LightningProjectile >(); } );
+    gameplayCueManager.RegisterActorCue( gameplayTagManager.RequestTag( "GameplayCue.VFX.WindProjectile" ),      []()-> std::unique_ptr< GameplayCueNotify_Actor >  { return std::make_unique< GameplayCue_WindProjectile >(); } );
+}
+
+//-----------------------------------------------------------------------------------------------
+// HUD
+//-----------------------------------------------------------------------------------------------
+void Game::InitHUD()
+{
+	m_widgets.push_back( new Hotbar() );
+
+	for ( int slotIndex = 0; slotIndex < 6; ++slotIndex )
+	{
+		m_widgets.push_back( new AbilitySlot( slotIndex ) );
+	}
+
+	m_widgets.push_back( new HealthOrb() );
+	m_widgets.push_back( new ManaOrb() );
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::RenderHUD() const
+{
+	for ( UIWidget const* widget : m_widgets )
+	{
+		if ( widget )
+		{
+			widget->Render();
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
+// Debug
+//-----------------------------------------------------------------------------------------------
+int Game::GetAliveActorCount() const
+{
+	int activeActorCount = 0;
+	for ( Actor const* actor : m_actors )
+	{
+		if ( actor && !actor->m_isDead )
+		{
+			++activeActorCount;
+		}
+	}
+
+	return activeActorCount;
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::DrawGameplayTagTableNode( GameplayTagNode const* node )
+{
+	if ( !node )
+	{
+		return;
+	}
+
+	bool isLeaf = node->m_children.empty();
+
+	ImGui::TableNextRow();
+	ImGui::TableSetColumnIndex( 0 );
+
+	ImGuiTreeNodeFlags nodeFlags = ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_DrawLinesToNodes | ImGuiTreeNodeFlags_SpanAllColumns;
+	if ( isLeaf )
+	{
+		nodeFlags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen;
+	}
+
+	bool isOpen = ImGui::TreeNodeEx( node, nodeFlags, "%s", node->m_tag.c_str() );
+
+	ImGui::TableSetColumnIndex( 1 );
+
+	if ( node->m_id >= 0 )
+	{
+		ImGui::Text( "%d", node->m_id );
+	}
+	else
+	{
+		ImGui::TextUnformatted( "--" );
+	}
+
+	if ( isOpen && !isLeaf )
+	{
+		for ( GameplayTagNode const* child : node->m_children )
+		{
+			DrawGameplayTagTableNode( child );
+		}
+
+		ImGui::TreePop();
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::DrawDebugToolPanel()
+{
+	ImGuiTableFlags flags = ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoSavedSettings;
+
+	ImGui::Begin( "DebugTool" );
+
+	ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
+	ImGui::Text( "Performance" );
+	ImGui::PopStyleColor();
+	ImGui::Separator();
+
+	if ( ImGui::BeginTable( "PerformanceTable", 2, flags ) )
+	{
+		ImGui::TableSetupColumn( "Metric", ImGuiTableColumnFlags_WidthFixed, 200.f );
+		ImGui::TableSetupColumn( "Value", ImGuiTableColumnFlags_WidthStretch );
+
+		ImGui::TableNextRow();
+
+		ImGui::TableSetColumnIndex( 0 );
+		ImGui::Text( "FPS" );
+
+		ImGui::TableSetColumnIndex( 1 );
+		ImGui::Text( "%3.0f", ImGui::GetIO().Framerate );
+
+		ImGui::TableNextRow();
+
+		ImGui::TableSetColumnIndex( 0 );
+		ImGui::Text( "FPS Avg" );
+
+		ImGui::TableSetColumnIndex( 1 );
+		ImGui::Text( "%3.0f", Clock::GetSystemClock().GetFrameRate() );
+
+		ImGui::TableNextRow();
+
+		ImGui::TableSetColumnIndex( 0 );
+		ImGui::Text( "Frame Avg" );
+
+		ImGui::TableSetColumnIndex( 1 );
+		ImGui::Text( "%5.2f ms", 1000.0f / ImGui::GetIO().Framerate );
+
+
+		ImGui::TableNextRow();
+
+		ImGui::TableSetColumnIndex( 0 );
+		ImGui::Text( "ActorCount" );
+
+		ImGui::TableSetColumnIndex( 1 );
+		ImGui::Text( "%d", GetAliveActorCount() );
+
+
+		ImGui::EndTable();
+	}
+
+	ImGui::Spacing();
+
+	ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
+	ImGui::Text( "Control" );
+	ImGui::PopStyleColor();
+	ImGui::Separator();
+
+	if ( ImGui::BeginTable( "ControlTable", 2, flags ) )
+	{
+		ImGui::TableSetupColumn( "Key", ImGuiTableColumnFlags_WidthFixed, 200.f );
+
+		ImGui::TableSetupColumn( "Action", ImGuiTableColumnFlags_WidthStretch );
+
+		ImGui::TableHeadersRow();
+
+		char const* controls [][ 2 ] = {
+			{ "F1",  "Toggle Camera Mode"          },
+			{ "F2",  "Toggle Actor Debug"          },
+			{ "F3",  "Toggle Ability System Debug" },
+			{ "F4",  "Toggle Animation Debug"      },
+			{ "F5",  "Toggle AI Debug"             },
+			{ "LMB", "Light Attack"                },
+			{ "RMB", "Move"                        },
+			{ "1",   "Combo Attack"                },
+			{ "2",   "Jump Attack"                 },
+			{ "3",   "Lightning"                   },
+		};
+
+		for ( auto const& control : controls )
+		{
+			ImGui::TableNextRow();
+
+			ImGui::TableSetColumnIndex( 0 );
+			ImGui::TextUnformatted( control [ 0 ] );
+
+			ImGui::TableSetColumnIndex( 1 );
+			ImGui::TextUnformatted( control [ 1 ] );
+		}
+
+		ImGui::EndTable();
+	}
+
+	ImGui::End();
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::DrawWaveMannagerPanel()
+{
+	ImGui::Begin( "Wave Manager" );
+
+	ImGuiTableFlags flags = ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_NoSavedSettings;
+
+	if ( ImGui::BeginTable( "WaveManagerTable", 2, flags ) )
+	{
+		ImGui::TableSetupColumn( "Label", ImGuiTableColumnFlags_WidthFixed, 250.f );
+		ImGui::TableSetupColumn( "Control", ImGuiTableColumnFlags_WidthStretch );
+
+		ImGui::TableNextRow();
+		ImGui::TableSetColumnIndex( 0 );
+		ImGui::AlignTextToFramePadding();
+		ImGui::TextUnformatted( "Enable AI" );
+		ImGui::TableSetColumnIndex( 1 );
+		ImGui::Checkbox( "##EnableAI", &m_enableAI );
+
+		char const* elements [] = { "Physical", "Fire", "Poison", "Wind", "Frost", "Lightning" };
+
+		ImGui::TableNextRow();
+		ImGui::TableSetColumnIndex( 0 );
+		ImGui::AlignTextToFramePadding();
+		ImGui::TextUnformatted( "Wave Type" );
+		ImGui::TableSetColumnIndex( 1 );
+		ImGui::SetNextItemWidth( -FLT_MIN );
+		ImGui::Combo( "##WaveType", &m_waveType, elements, IM_ARRAYSIZE( elements ) );
+
+		ImGui::TableNextRow();
+		ImGui::TableSetColumnIndex( 0 );
+		ImGui::AlignTextToFramePadding();
+		ImGui::TextUnformatted( "Indicator Intensity" );
+		ImGui::TableSetColumnIndex( 1 );
+		ImGui::SetNextItemWidth( -FLT_MIN );
+		ImGui::DragFloat( "##IndicatorIntensity", &m_indicatorIntensity, 0.01f, 0.f, 100.f, "%.2f" );
+
+		ImGui::EndTable();
+	}
+
+	ImGui::End();
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::DrawActorPanel()
+{
+	// Actors
+	ImGui::Begin( "Actors" );
+
+	for ( int characterIndex = 0; characterIndex < static_cast< int >( m_actors.size() ); ++characterIndex )
+	{
+		Character* character = dynamic_cast< Character* >( m_actors [ characterIndex ] );
+		if ( !character )
+		{
+			continue;
+		}
+
+		ImGui::PushID( characterIndex );
+		ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
+
+		ImGui::Text( "%s [ID %d]", character->m_characterDef.m_id.c_str(), character->m_handle.GetData() );
+		ImGui::PopStyleColor();
+		ImGui::Separator();
+
+		ImGuiTableFlags flags = ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchSame | ImGuiTableFlags_NoSavedSettings;
+
+		if ( ImGui::BeginTable( "ProjectileSpawnPosition", 4, flags ) )
+		{
+			ImGui::TableNextRow();
+
+			ImGui::TableSetColumnIndex( 0 );
+			ImGui::AlignTextToFramePadding();
+			ImGui::Text( "ActorPosition" );
+
+			ImGui::TableSetColumnIndex( 1 );
+			ImGui::SetNextItemWidth( -FLT_MIN );
+			ImGui::DragFloat( "##ActorPositionX", &character->m_position.x, 0.01f, -100.f, 100.f, "X: %.2f" );
+
+			ImGui::TableSetColumnIndex( 2 );
+			ImGui::SetNextItemWidth( -FLT_MIN );
+			ImGui::DragFloat( "##ActorPositionY", &character->m_position.y, 0.01f, -100.f, 100.f, "Y: %.2f" );
+
+			ImGui::TableSetColumnIndex( 3 );
+			ImGui::SetNextItemWidth( -FLT_MIN );
+			ImGui::DragFloat( "##ActorPositionZ", &character->m_position.z, 0.01f, -100.f, 100.f, "Z: %.2f" );
+
+			ImGui::TableNextRow();
+
+			ImGui::TableSetColumnIndex( 0 );
+			ImGui::AlignTextToFramePadding();
+			ImGui::Text( "ActorRotation" );
+
+			ImGui::TableSetColumnIndex( 1 );
+			ImGui::SetNextItemWidth( -FLT_MIN );
+			ImGui::DragFloat( "##ActorRotationYaw", &character->m_orientation.m_yawDegrees, 1.f, -0.f, 360.f, "Yaw: %.2f" );
+
+			ImGui::TableSetColumnIndex( 2 );
+			ImGui::SetNextItemWidth( -FLT_MIN );
+			ImGui::DragFloat( "##ActorRotationPitch", &character->m_orientation.m_pitchDegrees, 1.f, -0.f, 360.f, "Pitch: %.2f" );
+			ImGui::TableSetColumnIndex( 3 );
+
+			ImGui::SetNextItemWidth( -FLT_MIN );
+			ImGui::DragFloat( "##ActorRotationRoll", &character->m_orientation.m_rollDegrees, 1.f, -0.f, 360.f, "Roll: %.2f" );
+
+			for ( int weaponIndex = 0; weaponIndex < static_cast< int >( character->m_equipments.size() ); ++weaponIndex )
+			{
+				Equipment* weapon = character->m_equipments [ weaponIndex ];
+				if ( !weapon )
+				{
+					continue;
+				}
+
+				ImGui::TableNextRow();
+
+				ImGui::TableSetColumnIndex( 0 );
+				ImGui::AlignTextToFramePadding();
+				ImGui::Text( "%s Position", weapon->m_staticMeshDef.m_id.c_str() );
+
+				ImGui::TableSetColumnIndex( 1 );
+				ImGui::SetNextItemWidth( -FLT_MIN );
+				std::string positionXId = "##" + weapon->m_staticMeshDef.m_id + "_PositionX";
+				ImGui::DragFloat( positionXId.c_str(), &weapon->m_position.x, 0.01f, -100.f, 100.f, "X: %.2f" );
+
+				ImGui::TableSetColumnIndex( 2 );
+				ImGui::SetNextItemWidth( -FLT_MIN );
+				std::string positionYId = "##" + weapon->m_staticMeshDef.m_id + "_PositionY";
+				ImGui::DragFloat( positionYId.c_str(), &weapon->m_position.y, 0.01f, -100.f, 100.f, "Y: %.2f" );
+
+				ImGui::TableSetColumnIndex( 3 );
+				ImGui::SetNextItemWidth( -FLT_MIN );
+				std::string positionZId = "##" + weapon->m_staticMeshDef.m_id + "_PositionZ";
+				ImGui::DragFloat( positionZId.c_str(), &weapon->m_position.z, 0.01f, -100.f, 100.f, "Z: %.2f" );
+
+				ImGui::TableNextRow();
+
+				ImGui::TableSetColumnIndex( 0 );
+				ImGui::AlignTextToFramePadding();
+				ImGui::Text( "%s Rotation", weapon->m_staticMeshDef.m_id.c_str() );
+
+				ImGui::TableSetColumnIndex( 1 );
+				ImGui::SetNextItemWidth( -FLT_MIN );
+				std::string rotationYawId = "##" + weapon->m_staticMeshDef.m_id + "_RotationYaw";
+				ImGui::DragFloat( rotationYawId.c_str(), &weapon->m_orientation.m_yawDegrees, 0.01f, 0.f, 360.f, "Yaw: %.2f" );
+
+				ImGui::TableSetColumnIndex( 2 );
+				ImGui::SetNextItemWidth( -FLT_MIN );
+				std::string rotationPitchId = "##" + weapon->m_staticMeshDef.m_id + "_RotationPitch ";
+				ImGui::DragFloat( rotationPitchId.c_str(), &weapon->m_orientation.m_pitchDegrees, 0.01f, 0.f, 360.f, "Pitch: %.2f" );
+
+				ImGui::TableSetColumnIndex( 3 );
+				ImGui::SetNextItemWidth( -FLT_MIN );
+				std::string rotationRollId = "##" + weapon->m_staticMeshDef.m_id + "_RotationRoll";
+				ImGui::DragFloat( rotationRollId.c_str(), &weapon->m_orientation.m_rollDegrees, 0.01f, 0.f, 360.f, "Roll: %.2f" );
+			}
+
+			ImGui::TableNextRow();
+
+			ImGui::TableSetColumnIndex( 0 );
+			ImGui::AlignTextToFramePadding();
+			ImGui::Text( "ProjectileSpawnerPoint" );
+
+			ImGui::TableSetColumnIndex( 1 );
+			ImGui::SetNextItemWidth( -FLT_MIN );
+			ImGui::DragFloat( "##X", &character->m_projectileSpawnPoint.m_position.x, 0.01f, -100.f, 100.f, "X: %.2f" );
+
+			ImGui::TableSetColumnIndex( 2 );
+			ImGui::SetNextItemWidth( -FLT_MIN );
+			ImGui::DragFloat( "##Y", &character->m_projectileSpawnPoint.m_position.y, 0.01f, -100.f, 100.f, "Y: %.2f" );
+
+			ImGui::TableSetColumnIndex( 3 );
+			ImGui::SetNextItemWidth( -FLT_MIN );
+			ImGui::DragFloat( "##Z", &character->m_projectileSpawnPoint.m_position.z, 0.01f, -100.f, 100.f, "Z: %.2f" );
+
+			ImGui::EndTable();
+		}
+
+		ImGui::Separator();
+		ImGui::PopID();
+	}
+
+	ImGui::End();
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::DrawMenuBar()
+{
+	if ( ImGui::BeginMainMenuBar() )
+	{
+		if ( ImGui::BeginMenu( "Light" ) )
+		{
+			ImGui::Text( "Sun Direction" );
+
+			ImGui::Text( "X" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##sunX", &m_sunDirection.x, 1.f, -180.f, 180.f );
+
+			ImGui::Text( "Y" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##sunY", &m_sunDirection.y, 1.f, -180.f, 180.f );
+
+			ImGui::Text( "Z" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##sunZ", &m_sunDirection.z, 1.f, -180.f, 180.f );
+
+			ImGui::Text( "Intensity" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##sunIntensity", &m_sunIntensity, 0.05f, 0.f, 10.f );
+
+			ImGui::Text( "Sun Color" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+
+			float colorFloat [ 3 ] = { m_sunColor.x, m_sunColor.y, m_sunColor.z };
+
+			if ( ImGui::ColorEdit3( "##sunColor", colorFloat, ImGuiColorEditFlags_DisplayRGB ) )
+			{
+				m_sunColor = Vec3( colorFloat [ 0 ], colorFloat [ 1 ], colorFloat [ 2 ] );
+			}
+
+			ImGui::EndMenu();
+		}
+
+		if ( ImGui::BeginMenu( "Shadow" ) )
+		{
+			ImGui::Text( "HalfSize" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##HalfSize", &m_shadowHalfSize, 0.1f, 0.1f, 100.0f );
+
+			ImGui::Text( "Near" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##Near", &m_shadowNear, 0.1f, 0.1f, 500.0f );
+
+			ImGui::Text( "Far" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##Far", &m_shadowFar, 0.1f, 0.1f, 500.0f );
+
+			ImGui::Text( "ViewDistance" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##ViewDistance", &m_lightViewDistance, 0.1f, 0.1f, 100.0f );
+
+			ImGui::EndMenu();
+		}
+
+		if ( ImGui::BeginMenu( "Camera" ) )
+		{
+			ImGui::Text( "Position" );
+
+			ImGui::Text( "X" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##playerPosX", &m_playerController->m_position.x, 1.f, -500.f, 500.f );
+
+			ImGui::Text( "Y" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##playerPosY", &m_playerController->m_position.y, 1.f, -500.f, 500.f );
+
+			ImGui::Text( "Z" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##playerPosZ", &m_playerController->m_position.z, 1.f, -500.f, 500.f );
+
+			ImGui::Text( "Rotation" );
+
+			ImGui::Text( "Yaw" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##Yaw", &m_playerController->m_orientation.m_yawDegrees, 1.f, -180.f, 180.f );
+
+			ImGui::Text( "Pitch" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##Pitch", &m_playerController->m_orientation.m_pitchDegrees, 1.f, -180.f, 180.f );
+
+			ImGui::Text( "Roll" );
+			ImGui::SameLine( IMGUI_LINEWIDTH );
+			ImGui::DragFloat( "##Roll", &m_playerController->m_orientation.m_rollDegrees, 1.f, -180.f, 180.f );
+
+			ImGui::EndMenu();
+		}
+
+		if ( ImGui::BeginMenu( "Render" ) )
+		{
+			ImGui::AlignTextToFramePadding();
+			ImGui::Text( "BloomThreshold" );
+			ImGui::SameLine( 200.f );
+			ImGui::DragFloat( "##BloomThreshold", &m_bloomThreshold, 0.01f, 0.f, 100.f );
+
+			ImGui::AlignTextToFramePadding();
+			ImGui::Text( "Exposure" );
+			ImGui::SameLine( 200.f );
+			ImGui::DragFloat( "##Exposure", &m_exposure, 0.01f, 0.f, 100.f );
+
+			ImGui::AlignTextToFramePadding();
+			ImGui::Text( "BloomIntensity" );
+			ImGui::SameLine( 200.f );
+			ImGui::DragFloat( "##BloomIntensity", &m_bloomIntensity, 0.01f, 0.f, 100.f );
+
+			ImGui::EndMenu();
+		}
+
+		ImGui::EndMainMenuBar();
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::DrawAnimationPanel()
+{
+	ImGui::Begin( "AnimationSet" );
+
+	ImGuiTableFlags flags = ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoSavedSettings;
+	for ( AnimationSetDefinition* animationSetDef : AnimationSetDefinition::s_definitions )
+	{
+		ImGui::PushID( animationSetDef->m_id.c_str() );
+		ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
+		ImGui::Text( "%s", animationSetDef->m_id.c_str() );
+		ImGui::PopStyleColor();
+		ImGui::Separator();
+
+		if ( ImGui::BeginTable( "AnimationSetTable", 2, flags ) )
+		{
+			ImGui::TableSetupColumn( "ID", ImGuiTableColumnFlags_WidthFixed, 300.f );
+			ImGui::TableSetupColumn( "DurationSeconds", ImGuiTableColumnFlags_WidthStretch );
+
+			ImGui::TableHeadersRow();
+
+			for ( AnimationSequenceDefinition animationSequenceDef : animationSetDef->m_sequenceDefs )
+			{
+				AnimationSequence const& sequence = g_engine->m_modelAssets->CreateOrGetAnimation( animationSequenceDef.m_animation );
+				ImGui::TableNextRow();
+
+				ImGui::TableSetColumnIndex( 0 );
+				ImGui::Text( "%s", animationSequenceDef.m_id.c_str() );
+
+				ImGui::TableSetColumnIndex( 1 );
+				ImGui::Text( "%.2f", sequence.m_durationSeconds );
+			}
+
+			ImGui::EndTable();
+		}
+
+		ImGui::Separator();
+		ImGui::Spacing();
+		ImGui::PopID();
+	}
+
+	ImGui::End();
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::DrawGasPanel()
+{
+	ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_Resizable | ImGuiTableFlags_SizingStretchProp;
+
+	ImGui::Begin( "AbilitySystemComponent" );
+	for ( int characterIndex = 0; characterIndex < static_cast< int >( m_actors.size() ); ++characterIndex )
+	{
+		Character* character = dynamic_cast< Character* >( m_actors [ characterIndex ] );
+		if ( !character )
+		{
+			continue;
+		}
+
+		AttributeSet* attributeSet = character->GetAttributeSet();
+		if ( !attributeSet )
+		{
+			continue;
+		}
+
+		ImGui::PushID( characterIndex );
+		ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
+		ImGui::Text( "%s [ID %d]", character->m_characterDef.m_id.c_str(), character->m_handle.GetData() );
+		ImGui::PopStyleColor();
+		ImGui::Separator();
+
+		if ( ImGui::BeginTable( "AttributesTable", 3, ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp ) )
+		{
+			ImGui::TableSetupColumn( "Attribute" );
+			ImGui::TableSetupColumn( "Base" );
+			ImGui::TableSetupColumn( "Current" );
+			ImGui::TableHeadersRow();
+
+			for ( auto const& [key, data] : attributeSet->GetAttributes() )
+			{
+				ImGui::TableNextRow();
+
+				ImGui::TableSetColumnIndex( 0 );
+				ImGui::Text( "%s", key.c_str() );
+
+				ImGui::TableSetColumnIndex( 1 );
+				ImGui::Text( "%.2f", data.m_baseValue );
+
+				ImGui::TableSetColumnIndex( 2 );
+				ImGui::Text( "%.2f", data.m_currentValue );
+			}
+
+			ImGui::EndTable();
+		}
+
+		ImGui::Spacing();
+		ImGui::PopID();
+	}
+	ImGui::End();
+
+	ImGui::Begin( "GameplayEffect" );
+	for ( GameplayEffectDefinition* gameplayEffectDef : GameplayEffectDefinition::s_definitions )
+	{
+		if ( !gameplayEffectDef ) continue;
+
+		ImGui::PushID( gameplayEffectDef->m_id.c_str() );
+		ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
+
+		ImGui::Text( "%s [%s]", gameplayEffectDef->m_id.c_str(), gameplayEffectDef->GetDurationPolicyString() );
+		ImGui::PopStyleColor();
+		ImGui::Separator();
+
+		if ( ImGui::BeginTable( "ModifierTable", 3, ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp ) )
+		{
+			ImGui::TableSetupColumn( "Attribute" );
+			ImGui::TableSetupColumn( "operation" );
+			ImGui::TableSetupColumn( "magnitude" );
+			ImGui::TableHeadersRow();
+
+			for ( GameplayModifierDefinition* gameplayModifierDef : gameplayEffectDef->m_modifiers )
+			{
+				if ( !gameplayModifierDef ) continue;
+
+				ImGui::TableNextRow();
+				ImGui::TableSetColumnIndex( 0 );
+				ImGui::Text( "%s", gameplayModifierDef->m_attributeName.c_str() );
+
+				ImGui::TableSetColumnIndex( 1 );
+				ImGui::Text( "%s", gameplayModifierDef->GetOperationString() );
+
+				ImGui::TableSetColumnIndex( 2 );
+				ImGui::Text( "%.2f", gameplayModifierDef->m_magnitude );
+
+				ImGui::Spacing();
+			}
+
+			ImGui::EndTable();
+		}
+
+		ImGui::PopID();
+	}
+	ImGui::End();
+
+	ImGui::Begin( "GameplayTags" );
+	if ( ImGui::BeginTable( "GameplayTagTable", 2, flags ) )
+	{
+		ImGui::TableSetupColumn( "Tag", ImGuiTableColumnFlags_WidthStretch, 3.f );
+		ImGui::TableSetupColumn( "ID", ImGuiTableColumnFlags_WidthFixed, 80.f );
+
+		ImGui::TableHeadersRow();
+
+		GameplayTagNode const* root = GameplayTagManager::Get().GetRootNode();
+
+		if ( root )
+		{
+			for ( GameplayTagNode const* child :
+				  root->m_children )
+			{
+				DrawGameplayTagTableNode( child );
+			}
+		}
+
+		ImGui::EndTable();
+	}
+	ImGui::End();
+
+	ImGui::Begin( "GameplayAbilities" );
+	if ( ImGui::BeginTable( "GameplayAbilityTable", 7, flags ) )
+	{
+		ImGui::TableSetupColumn( "Tag" );
+		ImGui::TableSetupColumn( "Type" );
+		ImGui::TableSetupColumn( "Effect" );
+		ImGui::TableSetupColumn( "Animation Trigger" );
+		ImGui::TableSetupColumn( "Cooldown Tag" );
+		ImGui::TableSetupColumn( "Range" );
+		ImGui::TableSetupColumn( "Radius" );
+
+		ImGui::TableHeadersRow();
+
+		for ( GameplayAbilityDefinition const* abilityDef : GameplayAbilityDefinition::s_definitions )
+		{
+			if ( !abilityDef )
+			{
+				continue;
+			}
+
+			ImGui::PushID( abilityDef );
+
+			ImGui::TableNextRow();
+
+			ImGui::TableSetColumnIndex( 0 );
+			ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
+			ImGui::TextUnformatted( abilityDef->m_tag.c_str() );
+			ImGui::PopStyleColor();
+
+			ImGui::TableSetColumnIndex( 1 );
+			ImGui::TextUnformatted( abilityDef->m_type.c_str() );
+
+			ImGui::TableSetColumnIndex( 2 );
+			ImGui::TextUnformatted( abilityDef->m_gameplayEffectDef ? abilityDef->m_gameplayEffectDef->m_id.c_str() : "--" );
+
+			ImGui::TableSetColumnIndex( 3 );
+			ImGui::TextUnformatted( abilityDef->m_animationTrigger.empty() ? "--" : abilityDef->m_animationTrigger.c_str() );
+
+			ImGui::TableSetColumnIndex( 4 );
+			ImGui::TextUnformatted( abilityDef->m_cooldownTag.empty() ? "--" : abilityDef->m_cooldownTag.c_str() );
+
+			ImGui::TableSetColumnIndex( 5 );
+			ImGui::Text( "%.2f", abilityDef->m_range );
+
+			ImGui::TableSetColumnIndex( 6 );
+			ImGui::Text( "%.2f", abilityDef->m_radius );
+
+			ImGui::PopID();
+		}
+
+		ImGui::EndTable();
+	}
+	ImGui::End();
+
+
+	ImGui::Begin( "GameplayCues" );
+
+	ImGui::PushID( "StaticCues" );
+	ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
+	ImGui::TextUnformatted( "Static Cues" );
+	ImGui::PopStyleColor();
+	ImGui::Separator();
+
+	if ( ImGui::BeginTable( "StaticCueTable", 1, flags ) )
+	{
+		ImGui::TableSetupColumn( "Tag" );
+		ImGui::TableHeadersRow();
+
+		for ( auto const& cueEntry : GameplayCueManager::Get().m_staticCues )
+		{
+			GameplayTag const& tag = cueEntry.first;
+
+			ImGui::PushID( tag.m_id );
+			ImGui::TableNextRow();
+			ImGui::TableSetColumnIndex( 0 );
+			ImGui::TextUnformatted( GameplayTagManager::Get().GetTagName( tag.m_id ).c_str() );
+			ImGui::PopID();
+		}
+
+		ImGui::EndTable();
+	}
+
+	ImGui::PopID();
+
+	ImGui::PushID( "ActorCues" );
+	ImGui::PushStyleColor( ImGuiCol_Text, ImVec4( 0.80f, 0.65f, 0.99f, 1.0f ) );
+	ImGui::TextUnformatted( "Actor Cues" );
+	ImGui::PopStyleColor();
+	ImGui::Separator();
+
+	if ( ImGui::BeginTable( "ActorCueTable", 3, flags ) )
+	{
+		ImGui::TableSetupColumn( "Tag" );
+		ImGui::TableSetupColumn( "OwnerID" );
+		ImGui::TableSetupColumn( "OwnerType" );
+		ImGui::TableHeadersRow();
+
+		for ( std::unique_ptr< GameplayCueNotify_Actor > const& actorCue : GameplayCueManager::Get().m_activatedActorCues )
+		{
+			if ( !actorCue ) continue;
+
+			ImGui::PushID( actorCue.get() );
+			ImGui::TableNextRow();
+
+			ImGui::TableSetColumnIndex( 0 );
+			ImGui::TextUnformatted( GameplayTagManager::Get().GetTagName( actorCue->m_tag.m_id ).c_str() );
+
+			ImGui::TableSetColumnIndex( 1 );
+			if ( actorCue->m_owner ) ImGui::Text( "%u", actorCue->m_owner->m_handle.GetData() );
+			else ImGui::TextDisabled( "None" );
+
+			ImGui::TableSetColumnIndex( 2 );
+			if ( Projectile* projectile = dynamic_cast< Projectile* >( actorCue->m_owner ) )
+			{
+				ImGui::Text( "%s", projectile->m_projectileDef.m_id.c_str() );
+			}
+			else if ( Character* character = dynamic_cast< Character* >( actorCue->m_owner ) )
+			{
+				ImGui::Text( "%s", character->m_characterDef.m_id.c_str() );
+			}
+			else
+			{
+				ImGui::TextDisabled( "None" );
+			}
+
+			ImGui::PopID();
+		}
+
+		ImGui::EndTable();
+	}
+
+	ImGui::PopID();
+
+	ImGui::End();
 }

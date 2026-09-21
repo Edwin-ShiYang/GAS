@@ -1,7 +1,7 @@
 <Definitions>
 	<GameplayAbilityDefinition
 		tag="Ability.Melee.Basic"
-		type="MeleeAttackAbility"
+		type="GA_Melee"
 		effect="PhysicalDamage"
 		cooldownTag="Cooldown.Melee.Basic"
 		animationTrigger="AttackTrigger"
@@ -11,7 +11,7 @@
 
 	<GameplayAbilityDefinition
 		tag="Ability.Melee.ComboAttack"
-		type="MeleeAttackAbility"
+		type="GA_Melee"
 		effect="PhysicalDamage"
 		cooldownTag="Cooldown.Melee.Basic"
 		animationTrigger="ComboAttackTrigger"
@@ -21,7 +21,7 @@
 
 	<GameplayAbilityDefinition
 		tag="Ability.Melee.SwordAndShieldAttack"
-		type="MeleeAttackAbility"
+		type="GA_Melee"
 		effect="PhysicalDamage"
 		cooldownTag="Cooldown.Melee.Basic"
 		animationTrigger="SwordAndShieldTrigger"
@@ -31,7 +31,7 @@
 
 	<GameplayAbilityDefinition
 		tag="Ability.Projectile.Fire"
-		type="ProjectileAbility"
+		type="GA_Projectile"
 		effect="FireDamage"
 		cooldownTag="Cooldown.Projectile.Fire"
 		animationTrigger="CastingTrigger"
@@ -41,7 +41,7 @@
 
 	<GameplayAbilityDefinition
 		tag="Ability.Projectile.Arrow"
-		type="ProjectileAbility"
+		type="GA_Projectile"
 		effect="PhysicalDamage"
 		cooldownTag="Cooldown.Projectile.Arrow"
 		animationTrigger="AttackTrigger"
@@ -51,7 +51,7 @@
 
 	<GameplayAbilityDefinition
 		tag="Ability.Magic.Cast"
-		type="AreaAbility"
+		type="GA_AOE"
 		effect="LightningDamage"
 		cooldownTag="Cooldown.Magic.Cast"
 		animationTrigger="CastingTrigger"
@@ -60,20 +60,20 @@
 	/>
 
 	<GameplayAbilityDefinition
-		tag="Ability.AOE.Fire"
-		type="AreaAbility"
-		effect="FireDamage"
-		cooldownTag="Cooldown.AOE.Fire"
-		animationTrigger="AOETrigger"
+		tag="Ability.Summon.Archer"
+		type="GA_Summon"
+		cooldownTag="Cooldown.Summon.Archer"
+		animationTrigger="AttackTrigger"
 		range="0.0"
 		radius="0.0"
 	/>
 
 	<GameplayAbilityDefinition
-		tag="Ability.Recover"
-		type="ApplyEffectToSelfAbility"
-		effect="Heal"
-		animationTrigger=""
+		tag="Ability.AOE.Fire"
+		type="GA_AOE"
+		effect="FireDamage"
+		cooldownTag="Cooldown.AOE.Fire"
+		animationTrigger="AOETrigger"
 		range="0.0"
 		radius="0.0"
 	/>
@@ -88,12 +88,12 @@
 	/>
 
 	<GameplayAbilityDefinition
-	tag="Ability.Death"
-	type="GA_Death"
-	effect="GE_Dead"
-	cooldownTag=""
-	animationTrigger="DeathTrigger"
-	range="0.0"
-	radius="0.0"
+		tag="Ability.Death"
+		type="GA_Death"
+		effect="GE_Dead"
+		cooldownTag=""
+		animationTrigger="DeathTrigger"
+		range="0.0"
+		radius="0.0"
 	/>
 </Definitions>

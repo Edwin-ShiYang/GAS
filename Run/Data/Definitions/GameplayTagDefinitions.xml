@@ -1,0 +1,37 @@
+<Definitions>
+	<Tag name="Ability.Melee.Basic" />
+	<Tag name="Ability.Projectile.Fire" />
+	<Tag name="Ability.Summon.Archer" />
+	<Tag name="Ability.Death" />
+	
+	<Tag name="Faction.Player" />
+	<Tag name="Faction.Enemy" />
+	<Tag name="Faction.Neutral" />
+
+	<Tag name="Cooldown.Melee.Basic" />
+	<Tag name="Cooldown.Projectile.Fire" />
+	<Tag name="Cooldown.Summon.Archer" />
+
+	<Tag name="State.HitReact" />
+	<Tag name="State.Dead" />
+
+	<Tag name="Event.Breath" />
+	<Tag name="Event.AOE.Spawn" />
+	<Tag name="Event.HitReact" />
+	<Tag name="Event.Projectile.Spawn" />
+
+	<Tag name="GameplayCue.VFX.Breath" />
+	<Tag name="GameplayCue.VFX.HitImpact" />
+	<Tag name="GameplayCue.VFX.FireProjectile" />
+	<Tag name="GameplayCue.VFX.PoisonProjectile" />
+	<Tag name="GameplayCue.VFX.FrostProjectile" />
+	<Tag name="GameplayCue.VFX.LightningProjectile" />
+	<Tag name="GameplayCue.VFX.WindProjectile" />
+	<Tag name="GameplayCue.VFX.WindAOE" />
+	<Tag name="GameplayCue.VFX.FrostAOE" />
+	<Tag name="GameplayCue.VFX.FireAOE" />
+	<Tag name="GameplayCue.VFX.PoisonAOE" />
+	<Tag name="GameplayCue.VFX.LightningAOE" />
+	
+	<Tag name="Animation.Notify.End" />
+</Definitions>

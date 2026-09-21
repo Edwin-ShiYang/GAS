@@ -7,6 +7,7 @@
 	gameplayEffectDefs="Data/Definitions/GameplayEffectDefinitions.xml"
 	gameplayAbilityDefs="Data/Definitions/GameplayAbilityDefinitions.xml"
 	abilitySystemComponentDefs="Data/Definitions/AbilitySystemComponentDefinitions.xml"
+	gameplayTagDefs="Data/Definitions/GameplayTagDefinitions.xml"
 
 	particle="true"
 	network="false"

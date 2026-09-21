@@ -41,6 +41,24 @@ void GameplayAbility_Summon::UpdateAbility()
 //-----------------------------------------------------------------------------------------------
 void GameplayAbility_Summon::SpawnArcher()
 {
+
+    Vec3 direction = m_ownerASC->GetOwner()->m_orientation.GetForwardDir_IFwd_JLeft_KUp().GetNormalized();
+
+	Mat44 leftTransform;
+    leftTransform.AppendZRotation( 45.f );
+    Vec3 leftVector = leftTransform.TransformVectorQuantity3D( direction );
+
+
+	Mat44 rightTransform;
+    rightTransform.AppendZRotation( -45.f );
+	Vec3 rightVector = rightTransform.TransformVectorQuantity3D( direction );
+
+
+    Vec3 leftPos  = leftVector * 2.f + m_ownerASC->GetOwner()->m_position;
+    Vec3 rightPos = rightVector * 2.f + m_ownerASC->GetOwner()->m_position;
+
+
     CharacterDefinition const& skeletonDef = CharacterDefinition::GetDefinitionById( "SkeletonArcher" );
-    g_app->m_game->SpawnEnemy( skeletonDef );
+    g_app->m_game->SpawnEnemy( skeletonDef, leftPos );
+    g_app->m_game->SpawnEnemy( skeletonDef, rightPos );
 }

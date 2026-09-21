@@ -1,12 +1,17 @@
 #pragma once
-#include <Engine/AbilitySystem/GameplayCueNotify_Static.hpp>
+
+//-----------------------------------------------------------------------------------------------
+#include "Engine/AbilitySystem/GameplayCueNotify_Static.hpp"
+
+//-----------------------------------------------------------------------------------------------
+class Actor;
 
 //-----------------------------------------------------------------------------------------------
 class GameplayCue_WindAOE : public GameplayCueNotify_Static
 {
 public:
-    GameplayCue_WindAOE();
+    GameplayCue_WindAOE() = default;
     ~GameplayCue_WindAOE() = default;
 
-    void HandleGameplayCue( GameplayCueEvent eventType, GameplayCueParameters const& params ) override;
+    void OnExecute( Actor* targetActor, GameplayCueParameters const& params ) override;
 };

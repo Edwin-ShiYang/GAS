@@ -1,11 +1,12 @@
+#include "Game/App.hpp"
 #include "Game/GameplayCue_HitImpact.hpp"
 #include "Engine/ParticleSystem/ParticleEmitter.hpp"
-#include "App.hpp"
 
-void GameplayCue_HitImpact::HandleGameplayCue( [[maybe_unused]] GameplayCueEvent eventType, GameplayCueParameters const& params )
+//-----------------------------------------------------------------------------------------------
+void GameplayCue_HitImpact::OnExecute( Actor* targetActor, [[ maybe_unused ]] GameplayCueParameters const& params )
 {
-    Vec3                  enemyPosition = params.m_target->m_position + Vec3( 0.f, 0.f, 1.f );
-    Vec3                  hitDirection  = ( params.m_target->m_position - params.m_instigator->m_position ).GetNormalized();
+    Vec3                  enemyPosition = targetActor->m_position + Vec3( 0.f, 0.f, 1.f );
+    Vec3                  hitDirection  = ( targetActor->m_position - params.m_instigator->m_position ).GetNormalized();
     float                 centerYaw     = hitDirection.GetOrientationAboutZDegrees();
     float                 coneHalfAngle = 10.f;
 

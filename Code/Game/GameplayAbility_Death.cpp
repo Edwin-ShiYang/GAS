@@ -19,13 +19,12 @@ bool GameplayAbility_Death::ActivateAbility()
         if ( reason == GameplayTaskEndReason::Succeeded )
         {
             EndAbility();
-            m_ownerASC->m_owner->m_isDead = true;
         }
     } );
 
     animationTask.Activate();
 
-    return false;
+    return true;
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -36,4 +35,6 @@ void GameplayAbility_Death::UpdateAbility()
 //-----------------------------------------------------------------------------------------------
 void GameplayAbility_Death::EndAbility()
 {
+    GameplayAbility::EndAbility();
+	m_ownerASC->m_owner->m_isDead = true;
 }

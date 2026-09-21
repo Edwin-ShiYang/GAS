@@ -79,7 +79,7 @@
 		<AnimationSequenceDefinition id="Walk"   animation="Data/Mesh/HornedDemon/SK_HornedDemon_Walk" />
 		<AnimationSequenceDefinition id="Attack" animation="Data/Mesh/HornedDemon/SK_HornedDemon_Attack">
 			<Notify name="AnimEnd" isEnd="true" />
-			<Notify name="Breath"  time="3.0" />
+			<Notify name="Breath"  time="1.5" />
 		</AnimationSequenceDefinition>
 		<AnimationSequenceDefinition id="Death"    animation="Data/Mesh/HornedDemon/SK_HornedDemon_Death">
 			<Notify name="AnimEnd"  isEnd="true" />

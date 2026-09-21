@@ -4,7 +4,7 @@
 #include "Engine/AbilitySystem/GameplayCueNotify_Static.hpp"
 
 //-----------------------------------------------------------------------------------------------
-class ParticleEmitter;
+class Actor;
 
 //-----------------------------------------------------------------------------------------------
 class GameplayCue_PoisonAOE : public GameplayCueNotify_Static
@@ -13,5 +13,5 @@ public:
     GameplayCue_PoisonAOE();
     ~GameplayCue_PoisonAOE() = default;
 
-    void HandleGameplayCue( GameplayCueEvent eventType, GameplayCueParameters const& params ) override;
+    void OnExecute( Actor* targetActor, GameplayCueParameters const& params ) override;
 };

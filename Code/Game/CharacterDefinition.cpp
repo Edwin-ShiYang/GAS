@@ -33,6 +33,7 @@ void CharacterDefinition::LoadFromXmlElement( XmlElement const& element )
     m_animationGraphDef = AnimationGraphDefinition::GetDefinitionById( animationGraph );
 
     m_projectileSpawnOffset = ParseXmlAttribute( element, "projectileSpawnOffset", m_projectileSpawnOffset );
+    m_breathOriginOffset    = ParseXmlAttribute( element, "breathOriginOffset", m_breathOriginOffset );
     m_primaryAbility        = ParseXmlAttribute( element, "primaryAbility", m_primaryAbility );
 }
 

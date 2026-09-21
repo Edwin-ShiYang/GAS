@@ -104,17 +104,20 @@ void Character::Render() const
 
     g_engine->m_render->UnbindPBRTextures();
 
-    Mat44 modelToWorldTransform         = Actor::GetModelToWorldTransform();
-    Mat44 projectileSpawnPointTransform = m_projectileSpawnPoint.GetModelToWorldTransform();
-    modelToWorldTransform.Append( projectileSpawnPointTransform );
+    /*
+		Mat44 modelToWorldTransform         = Actor::GetModelToWorldTransform();
+		Mat44 projectileSpawnPointTransform = m_projectileSpawnPoint.GetModelToWorldTransform();
+		modelToWorldTransform.Append( projectileSpawnPointTransform );
 
-    g_engine->m_render->BindShader( ShaderType::Default );
-    std::vector< Vertex > verts;
-    AddVertsForUVSphereZ3D( verts, Vec3::ZERO, 0.2f );
-    g_engine->m_render->BindTexture( g_defaultWhiteTexture );
-    g_engine->m_render->SetModelConstants( modelToWorldTransform, Rgba8::WHITE );
-    g_engine->m_render->DrawVertexArray( verts );
-    g_engine->m_render->BindTexture( nullptr );
+		g_engine->m_render->BindShader( ShaderType::Default );
+		std::vector< Vertex > verts;
+		AddVertsForUVSphereZ3D( verts, Vec3::ZERO, 0.2f );
+		g_engine->m_render->BindTexture( g_defaultWhiteTexture );
+		g_engine->m_render->SetModelConstants( modelToWorldTransform, Rgba8::WHITE );
+		g_engine->m_render->DrawVertexArray( verts );
+		g_engine->m_render->BindTexture( nullptr );
+
+    */
 
     RenderIndicator();
     m_asc->DebugRender();
@@ -124,15 +127,6 @@ void Character::Render() const
 void Character::RenderIndicator() const
 {
     std::string texturePath;
-
-    /*
-    "Physical",
-        "Fire",
-        "Poison",
-        "Wind",
-        "Frost",
-        "Lightning"
-        */
 
     if ( m_game->m_waveType == 1 )
     {

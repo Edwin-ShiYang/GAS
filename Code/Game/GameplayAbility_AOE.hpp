@@ -2,6 +2,7 @@
 
 //-----------------------------------------------------------------------------------------------
 #include "Engine/AbilitySystem/GameplayAbility.hpp"
+#include "Engine/AbilitySystem/AbilityTypes.hpp"
 
 //-----------------------------------------------------------------------------------------------
 #include <vector>
@@ -21,6 +22,9 @@ public:
     void EndAbility() override;
     void DebugRender() const override;
     void SpawnAOE();
+
+private:
+    void HandleSpawnAOEEvent( GameplayEventData const& data );
 
 private:
     bool                  m_isAreaDetectionEnabled = false;

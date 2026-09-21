@@ -2,6 +2,7 @@
 
 //-----------------------------------------------------------------------------------------------
 #include "Engine/AbilitySystem/GameplayAbility.hpp"
+#include "Engine/AbilitySystem/AbilityTypes.hpp"
 
 //-----------------------------------------------------------------------------------------------
 class GameplayAbility_Projectile : public GameplayAbility
@@ -15,5 +16,5 @@ public:
     void UpdateAbility() override;
 
 private:
-    void SpawnProjectile();
+    void HandleSpawnProjectileEvent( GameplayEventData const& data );
 };

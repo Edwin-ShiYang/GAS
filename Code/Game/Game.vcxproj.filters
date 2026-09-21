@@ -34,6 +34,9 @@
     <Filter Include="Game\Projectile">
       <UniqueIdentifier>{893c0406-aca1-413c-a6bb-fce0b1656776}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Cues\Projectile">
+      <UniqueIdentifier>{8f94e0f8-3372-48a2-b873-a81172758c8f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Game.cpp">
@@ -130,12 +133,8 @@
       <Filter>Game\Projectile</Filter>
     </ClCompile>
     <ClCompile Include="ProjectileDefinition.cpp" />
-    <ClCompile Include="WaveManager.cpp" />
     <ClCompile Include="GameplayAbility_Death.cpp">
       <Filter>Game\Abilities</Filter>
-    </ClCompile>
-    <ClCompile Include="GameplayCue_FireAOE.cpp">
-      <Filter>Game\Cues</Filter>
     </ClCompile>
     <ClCompile Include="GameplayCue_PoisonAOE.cpp">
       <Filter>Game\Cues</Filter>
@@ -151,6 +150,27 @@
     </ClCompile>
     <ClCompile Include="GameplayCue_Breath.cpp">
       <Filter>Game\Cues</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_PoisonProjectile.cpp">
+      <Filter>Game\Cues\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_FireAOE.cpp">
+      <Filter>Game\Cues</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_FireProjectile.cpp">
+      <Filter>Game\Cues\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_FrostProjectile.cpp">
+      <Filter>Game\Cues\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_LightningProjectile.cpp">
+      <Filter>Game\Cues\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_WindProjectile.cpp">
+      <Filter>Game\Cues\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="WaveManager.cpp">
+      <Filter>Game</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -248,12 +268,8 @@
       <Filter>Game\Projectile</Filter>
     </ClInclude>
     <ClInclude Include="ProjectileDefinition.hpp" />
-    <ClInclude Include="WaveManager.hpp" />
     <ClInclude Include="GameplayAbility_Death.hpp">
       <Filter>Game\Abilities</Filter>
-    </ClInclude>
-    <ClInclude Include="GameplayCue_FireAOE.hpp">
-      <Filter>Game\Cues</Filter>
     </ClInclude>
     <ClInclude Include="GameplayCue_PoisonAOE.hpp">
       <Filter>Game\Cues</Filter>
@@ -269,6 +285,27 @@
     </ClInclude>
     <ClInclude Include="GameplayCue_Breath.hpp">
       <Filter>Game\Cues</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_PoisonProjectile.hpp">
+      <Filter>Game\Cues\Projectile</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_FireAOE.hpp">
+      <Filter>Game\Cues</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_FireProjectile.hpp">
+      <Filter>Game\Cues\Projectile</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_FrostProjectile.hpp">
+      <Filter>Game\Cues\Projectile</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_LightningProjectile.hpp">
+      <Filter>Game\Cues\Projectile</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_WindProjectile.hpp">
+      <Filter>Game\Cues\Projectile</Filter>
+    </ClInclude>
+    <ClInclude Include="WaveManager.hpp">
+      <Filter>Game</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -309,6 +346,9 @@
       <Filter>Data\Definitions</Filter>
     </Xml>
     <Xml Include="..\..\Run\Data\Definitions\ProjectileDefinitions.xml">
+      <Filter>Data\Definitions</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Definitions\GameplayTagDefinitions.xml">
       <Filter>Data\Definitions</Filter>
     </Xml>
   </ItemGroup>

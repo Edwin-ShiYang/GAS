@@ -2,16 +2,12 @@
 #include "Character.hpp"
 
 #include "Engine/AbilitySystem/AbilitySystemComponent.hpp"
-#include "Engine/AbilitySystem/GameplayAbility.hpp"
 #include "Engine/AbilitySystem/GameplayAbilityDefinition.hpp"
+#include "Engine/AbilitySystem/GameplayTagManager.hpp"
 #include "Engine/AbilitySystem/GameplayTask_PlayAnimationAndWait.hpp"
-#include "Engine/Core/Clock.hpp"
-#include "Engine/Core/Engine.hpp"
+#include "Engine/AbilitySystem/GameplayTask_WaitGameplayEvent.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/GameFramework/SkeletalMeshComponent.hpp"
-#include "Engine/Math/MathUtils.hpp"
-#include "Engine/ParticleSystem/ParticleEmitter.hpp"
-#include "Engine/AbilitySystem/GameplayTask_WaitGameplayEvent.hpp"
 
 //-----------------------------------------------------------------------------------------------
 bool GameplayAbility_Breath::ActivateAbility()
@@ -21,21 +17,18 @@ bool GameplayAbility_Breath::ActivateAbility()
         return false;
     }
 
+    m_isBreathCueActive = false;
+
     Character* ownerCharacter = dynamic_cast< Character* >( m_ownerASC->m_owner );
     GUARANTEE_OR_DIE( ownerCharacter, "GameplayAbility_Breath owner is not a Character!" );
 
     SkeletalMeshComponent* skeletalMeshComponent = ownerCharacter->GetComponentByClass< SkeletalMeshComponent >();
-    GUARANTEE_OR_DIE( skeletalMeshComponent, "SkeletalMeshComponent is not found!" );
-    GUARANTEE_OR_DIE( skeletalMeshComponent->m_animator, "Animator is not found!" );
+    GUARANTEE_OR_DIE( skeletalMeshComponent && skeletalMeshComponent->m_animator, "SkeletalMeshComponent or Animator is not found!" );
 
-    GameplayTag                     breathEventTag   = GameplayTagManager::Get().RequestTag( "Event.Breath" );
+    GameplayTag                     breathEventTag = GameplayTagManager::Get().RequestTag( "Event.Breath" );
+
     GameplayTask_WaitGameplayEvent& waitGameplayTask = m_ownerASC->CreateGameplayTask< GameplayTask_WaitGameplayEvent >( *this, breathEventTag );
-    waitGameplayTask.OnEvent( [ this ]( [[maybe_unused]] GameplayEventData const& data ) {
-        GameplayCueParameters parameters;
-        parameters.m_instigator = m_ownerASC->m_owner;
-        parameters.m_instigator->GetComponentByClass< AbilitySystemComponent >()->ExecuteGameplayCue( GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.Breath" ), parameters );
-    } );
-
+    waitGameplayTask.OnEvent( this, &GameplayAbility_Breath::HandleBreathGameplayEvent );
     waitGameplayTask.Activate();
 
     skeletalMeshComponent->m_animator->BindNotify( "Breath", [ asc = m_ownerASC, breathEventTag ]() {
@@ -57,15 +50,41 @@ bool GameplayAbility_Breath::ActivateAbility()
 }
 
 //-----------------------------------------------------------------------------------------------
-void GameplayAbility_Breath::UpdateAbility()
+void GameplayAbility_Breath::HandleBreathGameplayEvent( GameplayEventData const& data )
+{
+    if ( !m_isActive || m_isBreathCueActive )
+    {
+        return;
+    }
+
+    GameplayCueParameters parameters;
+    parameters.m_instigator =  data.m_instigator;
+
+    GameplayTag breathCueTag = GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.Breath" );
+    m_ownerASC->AddGameplayCue( breathCueTag, parameters );
+    m_isBreathCueActive = true;
+}
+
+//-----------------------------------------------------------------------------------------------
+void GameplayAbility_Breath::EndAbility()
 {
     if ( !m_isActive )
     {
         return;
     }
+
+	GameplayCueParameters parameters;
+    parameters.m_instigator = m_ownerASC->GetOwner();
+    m_ownerASC->RemoveGameplayCue( GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.Breath" ), parameters );
+    GameplayAbility::EndAbility();
 }
 
-void GameplayAbility_Breath::EndAbility()
+//-----------------------------------------------------------------------------------------------
+void GameplayAbility_Breath::CancelAbility()
 {
-    GameplayAbility::EndAbility();
+    if ( !m_isActive )
+    {
+        return;
+    }
+    GameplayAbility::CancelAbility();
 }

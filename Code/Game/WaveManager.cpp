@@ -1,6 +1,5 @@
 #include "WaveManager.hpp"
 #include "Game.hpp"
-#include "App.hpp"
 
 //-----------------------------------------------------------------------------------------------
 WaveManager::WaveManager( Game* game )
@@ -88,25 +87,15 @@ void WaveManager::Update()
             }
 
             CharacterDefinition const& characterDef = CharacterDefinition::GetDefinitionById( characterId );
-
             m_game->SpawnEnemy( characterDef );
 
-            remainingBudget -= enemyCost;
-        }
+            remainingBudget -= enemyCost; 
+            m_game->SpawnEnemy( CharacterDefinition::GetDefinitionById( "Skeleton" ) );
         */
-        CharacterDefinition const& skeletonDef = CharacterDefinition::GetDefinitionById( "Skeleton" );
-        m_game->SpawnEnemy( skeletonDef );
 
-        CharacterDefinition const& hornedDemonDef = CharacterDefinition::GetDefinitionById( "HornedDemon" );
-        m_game->SpawnEnemy( hornedDemonDef );
-
-        CharacterDefinition const& goatDemonDef = CharacterDefinition::GetDefinitionById( "GoatDemon" );
-        m_game->SpawnEnemy( goatDemonDef );
-
-        CharacterDefinition const& priestDef = CharacterDefinition::GetDefinitionById( "Priest" );
-        m_game->SpawnEnemy( priestDef );
-
-        CharacterDefinition const& summonerDef = CharacterDefinition::GetDefinitionById( "Summoner" );
-        m_game->SpawnEnemy( summonerDef );
+		m_game->SpawnEnemy( CharacterDefinition::GetDefinitionById( "Priest" ) );
+		m_game->SpawnEnemy( CharacterDefinition::GetDefinitionById( "GoatDemon" ) );
+		m_game->SpawnEnemy( CharacterDefinition::GetDefinitionById( "HornedDemon" ) );
+		m_game->SpawnEnemy( CharacterDefinition::GetDefinitionById( "Summoner" ) );
     }
 }

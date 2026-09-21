@@ -48,7 +48,9 @@
 		animationSet="HornedDemonAnimations"
 		animationGraph="HornedDemonAnimGraph"
 		asc="HornedDemonASC"
-		projectileSpawnOffset="0.94,-0.20,1.16">
+		projectileSpawnOffset="0.94,-0.20,1.16"
+		breathOriginOffset="0.0,0.0,0.2">
+
 		<AI aiEnabled="true" sightRadius="20.0" attackRange="2.0" />
 		<Physics runSpeed="4.0f" turnSpeed="180.0" physicsRadius="1.0" physicsHeight="1.0" />
 	</CharacterDefinition>

@@ -13,6 +13,7 @@
 #include "Engine/GameFramework/MovementComponent.hpp"
 #include "Engine/AbilitySystem/GameplayTask_PlayAnimationAndWait.hpp"
 #include <Engine/AbilitySystem/GameplayTask_WaitGameplayEvent.hpp>
+#include <Engine/AbilitySystem/AbilitySystemUtils.hpp>
 
 //-----------------------------------------------------------------------------------------------
 bool GameplayAbility_Projectile::ActivateAbility()
@@ -32,9 +33,7 @@ bool GameplayAbility_Projectile::ActivateAbility()
 
     GameplayTag                     spawnEventTag    = GameplayTagManager::Get().RequestTag( "Event.Projectile.Spawn" );
     GameplayTask_WaitGameplayEvent& waitGameplayTask = m_ownerASC->CreateGameplayTask< GameplayTask_WaitGameplayEvent >( *this, spawnEventTag );
-    waitGameplayTask.OnEvent( [ this ]( [[maybe_unused]] GameplayEventData const& data ) {
-        SpawnProjectile();  // this->SpawnProjectile
-    } );
+    waitGameplayTask.OnEvent( this, &GameplayAbility_Projectile::HandleSpawnProjectileEvent );
     waitGameplayTask.Activate();
 
     skeletalMeshComponent->m_animator->BindNotify( "SpawnProjectile", [ asc = m_ownerASC, spawnEventTag ]() {
@@ -69,7 +68,7 @@ void GameplayAbility_Projectile::UpdateAbility()
 }
 
 //-----------------------------------------------------------------------------------------------
-void GameplayAbility_Projectile::SpawnProjectile()
+void GameplayAbility_Projectile::HandleSpawnProjectileEvent( GameplayEventData const& data )
 {
     Character*                  ownerCharacter = dynamic_cast< Character* >( m_ownerASC->m_owner );
     ProjectileDefinition const& projectileDef  = ProjectileDefinition::GetDefinitionById( ownerCharacter->m_characterDef.m_projectileId );
@@ -83,10 +82,44 @@ void GameplayAbility_Projectile::SpawnProjectile()
     projectile->m_position                      = spawnPosition;
     projectile->m_movementComponent->m_velocity = direction * 8.0f;
 
+    GameplayTag cueTag;
     if ( projectileDef.m_visualType == ProjectileVisualType::MESH )
     {
         projectile->m_orientation.m_yawDegrees = direction.GetOrientationAboutZDegrees();
     }
+    else
+    {
+        GameplayCueParameters parameters;
+        parameters.m_instigator   = data.m_instigator;
+        parameters.m_effectCauser = projectile;
 
+		if ( g_app->m_game->m_waveType == 1 )
+		{
+            cueTag = GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.FireProjectile" );
+            AbilitySystemUtils::AddGameplayCueOnActor( projectile, GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.FireProjectile" ), parameters );
+		}
+		else if ( g_app->m_game->m_waveType == 2 )
+		{
+            cueTag = GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.PoisonProjectile" );
+            AbilitySystemUtils::AddGameplayCueOnActor( projectile, GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.PoisonProjectile" ), parameters );
+		}
+		else if ( g_app->m_game->m_waveType == 3 )
+		{
+            cueTag = GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.WindProjectile" );
+            AbilitySystemUtils::AddGameplayCueOnActor( projectile, GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.WindProjectile" ), parameters );
+		}
+		else if ( g_app->m_game->m_waveType == 4 )
+		{
+            cueTag = GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.FrostProjectile" );
+            AbilitySystemUtils::AddGameplayCueOnActor( projectile, GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.FrostProjectile" ), parameters );
+		}
+		else if ( g_app->m_game->m_waveType == 5 )
+		{
+            cueTag = GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.LightningProjectile" );
+            AbilitySystemUtils::AddGameplayCueOnActor( projectile, GameplayTagManager::Get().RequestTag( "GameplayCue.VFX.LightningProjectile" ), parameters );
+		}
+    }
+
+    projectile->m_gameplayCueTag = cueTag;
     g_app->m_game->SpawnProjectile( projectile );
 }

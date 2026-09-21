@@ -26,8 +26,8 @@ Equipment::Equipment( Actor* owner, EquipmentDefinition const& equipmentDef )
 //-----------------------------------------------------------------------------------------------
 void Equipment::Update()
 {
-    SkeletalMeshComponent* sm     = m_owner->GetComponentByClass< SkeletalMeshComponent >();
-    m_rightHandNodeWorldTransform = sm->GetJointToModelTransform( m_socketName );
+    SkeletalMeshComponent* sm = m_owner->GetComponentByClass< SkeletalMeshComponent >();
+    m_rightHandModelTransform = sm->GetJointToModelTransform( m_socketName );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -42,6 +42,7 @@ void Equipment::Render() const
     g_engine->m_render->BindShader( ShaderType::Default );
 }
 
+//-----------------------------------------------------------------------------------------------
 void Equipment::RenderShadow() const
 {
     g_engine->m_render->BindShader( ShaderType::ShadowMap );
@@ -53,14 +54,9 @@ void Equipment::RenderShadow() const
 Mat44 Equipment::GetModelToWorldTransform() const
 {
     Mat44 finalMatrix = m_owner->GetModelToWorldTransform();
-
-    finalMatrix.Append( m_rightHandNodeWorldTransform );
-    finalMatrix.Append( m_toEngineMatrix );
-
-    Mat44 offsetMatrix;
-    offsetMatrix.AppendTranslation3D( m_position );
-    offsetMatrix.Append( m_orientation.GetAsMatrix_IFwd_JLeft_KUp() );
-    finalMatrix.Append( offsetMatrix );
+    finalMatrix.Append( m_rightHandModelTransform );
+    finalMatrix.AppendTranslation3D( m_position );
+    finalMatrix.Append( m_orientation.GetAsMatrix_IFwd_JLeft_KUp() );
 
     return finalMatrix;
 }

@@ -6,6 +6,7 @@
 //-----------------------------------------------------------------------------------------------
 #include "Engine/GameFramework/Actor.hpp"
 #include "Engine/Core/Timer.hpp"
+#include "Engine/AbilitySystem/GameplayTagManager.hpp"
 
 //-----------------------------------------------------------------------------------------------
 class MovementComponent;
@@ -35,4 +36,5 @@ public:
     Mat44                       m_toEngineMatrix;
 
     Timer                       m_deathTimer;
+    GameplayTag                 m_gameplayCueTag;
 };

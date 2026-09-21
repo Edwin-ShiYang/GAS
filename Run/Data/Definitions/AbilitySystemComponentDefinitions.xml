@@ -81,7 +81,7 @@
 		</AttributeSet>
 
 		<GrantedAbilities>
-			<GrantedAbility tag="Ability.Summon.Archer" cooldownDuration="2.17" />
+			<GrantedAbility tag="Ability.Summon.Archer" cooldownDuration="5.0" />
 			<GrantedAbility tag="Ability.Death" cooldownDuration="0" />
 		</GrantedAbilities>
 	</AbilitySystemComponentDefinition>

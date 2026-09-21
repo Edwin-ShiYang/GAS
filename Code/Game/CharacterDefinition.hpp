@@ -48,4 +48,5 @@ public:
     //Projectile
     std::string                                m_projectileId;
     Vec3                                       m_projectileSpawnOffset = Vec3::ZERO;
+    Vec3                                       m_breathOriginOffset = Vec3::ZERO;
 };

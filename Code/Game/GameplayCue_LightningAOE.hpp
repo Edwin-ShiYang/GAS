@@ -4,11 +4,14 @@
 #include "Engine/AbilitySystem/GameplayCueNotify_Static.hpp"
 
 //-----------------------------------------------------------------------------------------------
+class Actor;
+
+//-----------------------------------------------------------------------------------------------
 class GameplayCue_LightningAOE : public GameplayCueNotify_Static
 {
 public:
-    GameplayCue_LightningAOE();
+    GameplayCue_LightningAOE() = default;
     ~GameplayCue_LightningAOE() = default;
 
-    void HandleGameplayCue( GameplayCueEvent eventType, GameplayCueParameters const& params ) override;
+    void OnExecute( Actor* targetActor, GameplayCueParameters const& params ) override;
 };

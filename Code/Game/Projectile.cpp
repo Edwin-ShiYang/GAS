@@ -12,6 +12,7 @@
 #include <Engine/Math/MathUtils.hpp>
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include <Engine/GameFramework/StaticMeshComponent.hpp>
+#include "Engine/AbilitySystem/AbilitySystemUtils.hpp"
 
 //-----------------------------------------------------------------------------------------------
 Projectile::Projectile( ProjectileDefinition const& projectileDef, Game* game )
@@ -54,6 +55,9 @@ void Projectile::Update()
     if ( m_deathTimer.HasPeriodElapsed() )
     {
         m_isDead = true;
+
+        GameplayCueParameters params;
+        AbilitySystemUtils::RemoveGameplayCueOnActor( this, m_gameplayCueTag, params );
     }
 
     m_position += m_movementComponent->m_velocity * static_cast< float >( Clock::GetSystemClock().GetDeltaSeconds() );
@@ -62,9 +66,10 @@ void Projectile::Update()
 //-----------------------------------------------------------------------------------------------
 void Projectile::Render() const
 {
-    float elapsedTime = static_cast< float >( m_deathTimer.GetElapsedTime() );
+    //float elapsedTime = static_cast< float >( m_deathTimer.GetElapsedTime() );
     if ( m_projectileDef.m_visualType == ProjectileVisualType::BILLBOARD )
     {
+        /*
         std::vector< Vertex > verts;
         SpriteDefinition      spriteDef = m_spriteAnimDefinition->GetSpriteDefAtTime( elapsedTime );
         AddVertsForQuad3D( verts, Vec3( 0.0f, -0.5f, -0.5f ), Vec3( 0.0f, 0.5f, -0.5f ), Vec3( 0.0f, 0.5f, 0.5f ), Vec3( 0.0f, -0.5f, 0.5f ), Rgba8::WHITE, spriteDef.GetUVs() );
@@ -84,6 +89,7 @@ void Projectile::Render() const
         g_engine->m_render->SetDepthMode( DepthMode::READ_WRITE_LESS_EQUAL );
         g_engine->m_render->SetBlendMode( BlendMode::OPAQUE );
         g_engine->m_render->BindShader( ShaderType::Default );
+        */
     }
     else
     {

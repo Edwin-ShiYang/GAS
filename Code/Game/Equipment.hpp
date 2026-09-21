@@ -28,6 +28,6 @@ public:
 
     EquipmentDefinition const&  m_weaponDef;
     StaticMeshDefinition const& m_staticMeshDef;
-    Mat44                       m_rightHandNodeWorldTransform;
+    Mat44                       m_rightHandModelTransform;
     std::string                 m_socketName;
 };

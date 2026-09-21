@@ -57,6 +57,9 @@ public:
     void       BeginFrame();
     void       EndFrame();
 
+	//-----------------------------------------------------------------------------------------------
+    // Update
+    //-----------------------------------------------------------------------------------------------
     void       Update();
     void       UpdateFromKeyboard();
     void       UpdateFromController();
@@ -73,50 +76,65 @@ public:
     void       RenderShadows() const;
 
     void       SpawnProjectile( Projectile* projectile );
-    Character* SpawnEnemy( CharacterDefinition const& characterDef );
+    Character* SpawnEnemy( CharacterDefinition const& characterDef, Vec3 const& spawnPosition = Vec3::ZERO );
 
 private:
-    void        RenderAttractMode() const;
+    // Update
     void        UpdateAttractMode();
-
     void        UpdateActors();
-    bool        IsAlive( Actor* actor ) const;
+
+    // Render
+    void        RenderAttractMode() const;
     void        RenderActors() const;
     void        RenderProps() const;
 
-    void        DestroyProps();
-    void        DestroyActors();
-    void        DestroyDeadActors();
+    void        HandleCollision();
 
+    // HUD
     void        InitHUD();
     void        RenderHUD() const;
 
-    // GAS
-    void        RegisterGameplayAbilities();
-    void        RegisterGameplayCues();
 
     //Actor
     ActorHandle GenerateActorHandle( size_t actorIndex );
     void        AddActorToGame( Actor& newActor );
+	void        DestroyProps();
+	void        DestroyActors();
+	void        DestroyDeadActors();
+    bool        IsAlive( Actor* actor ) const;
 
-    // ImGUI
-    void        DrawActorPanel();
-    void        DrawMenuBar();
-    void        DrawAnimationPanel();
-    void        DrawDebugToolPanel();
-    void        DrawGasPanel();
-    void        DrawGameplayTagTableNode( GameplayTagNode const* node );
+	//Gameplay
+	bool        IsCurrentWaveCleared() const;
 
-    // AI
+	//-----------------------------------------------------------------------------------------------
+	// AI
+	//-----------------------------------------------------------------------------------------------
     void        CreateAIController( Character& character );
     void        UpdateAIControllers();
     void        DestroyAIControllers();
 
-    // Debug
-    void        RenderAIDebug() const;
+	//-----------------------------------------------------------------------------------------------
+    // GAS
+    //-----------------------------------------------------------------------------------------------
+	void        RegisterGameplayAbilities();
+	void        RegisterGameplayCues();
 
-    //Gameplay
-    bool        IsCurrentWaveCleared() const;
+    //-----------------------------------------------------------------------------------------------
+    // Debug
+    //-----------------------------------------------------------------------------------------------
+    void        RenderAIDebug() const;
+    int         GetAliveActorCount() const;
+
+	//-----------------------------------------------------------------------------------------------
+	// ImGUI
+	//-----------------------------------------------------------------------------------------------
+	void        DrawActorPanel();
+	void        DrawMenuBar();
+	void        DrawAnimationPanel();
+	void        DrawDebugToolPanel();
+	void        DrawGasPanel();
+	void        DrawGameplayTagTableNode( GameplayTagNode const* node );
+    void        DrawWaveMannagerPanel();
 
 public:
     PlayerController*                 m_playerController = nullptr;
@@ -155,10 +173,10 @@ public:
     bool                              m_showDebugGAS       = false;
     bool                              m_showDebugActor     = false;
     bool                              m_showDebugRender    = false;
-
-    //gameplay
-    WaveManager*                      m_waveManager        = nullptr;
     int                               m_waveType           = 1;
+
+    //game play
+    WaveManager*                      m_waveManager        = nullptr;
     float                             m_indicatorIntensity = 1.0f;
 
 private:

@@ -226,6 +226,9 @@ EngineConfig App::CreateEngineConfig()
 
         config.m_abilitySystemConfig.m_abilitySystemComponentDefsFilePath = g_gameConfigBlackboard.GetValue( "abilitySystemComponentDefs", "" );
         GUARANTEE_OR_DIE( !config.m_abilitySystemConfig.m_abilitySystemComponentDefsFilePath.empty(), "GameConfig is missing required attribute: abilitySystemComponentDefs" );
+
+		config.m_abilitySystemConfig.m_gameplayTagDefsFilePath = g_gameConfigBlackboard.GetValue( "gameplayTagDefs", "" );
+		GUARANTEE_OR_DIE( !config.m_abilitySystemConfig.m_abilitySystemComponentDefsFilePath.empty(), "GameConfig is missing required attribute: gameplayTagDefs" );
     }
 
     bool        isFullScreen             = g_gameConfigBlackboard.GetValue( "isFullScreen", false );
