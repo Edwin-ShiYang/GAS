@@ -1,0 +1,745 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParticleEffectAsset version="1" id="e725a300-6015-4686-b621-feb614eed421" name="Fire AOE">
+    <Parameters recipe="Area">
+        <Param name="referenceRadius" type="float" value="2.5" />
+    </Parameters>
+    <Layer name="Scorch" burstCount="1"
+           offset="0,0,0.03"
+           motionMode="Directional"
+           renderMode="GroundPlane"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0"
+           spawnRadiusRange="0,0"
+           radialSpeedRange="0,0"
+           tangentialSpeedRange="0,0"
+           verticalSpeedRange="0,0"
+           speedRange="0,0"
+           lifetimeRange="2.2,2.6"
+           startSizeRange="5,5"
+           endSizeRange="5,5"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-8,8"
+           attractionStrength="0"
+           sizeAspect="1,1"
+           billboardType="FULL_FACING"
+           startColor="95,38,15,150"
+           endColor="20,8,4,0"
+           texturePath="Data/Textures/VFX/scorch_03_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="0.1"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="1"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="95,38,15,150"/>
+            <Key time="0.25" value="70,28,12,150"/>
+            <Key time="1" value="25,12,8,150"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0.6"/>
+            <Key time="0.08" value="0.85"/>
+            <Key time="0.4" value="0.5"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Flash" burstCount="3"
+           offset="0,0,0.7"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.35"
+           spawnRadiusRange="0,0.2"
+           radialSpeedRange="0.1,0.8"
+           tangentialSpeedRange="-1,1"
+           verticalSpeedRange="0.5,1.5"
+           speedRange="2,5"
+           lifetimeRange="0.22,0.32"
+           startSizeRange="0.65,1"
+           endSizeRange="2.2,3"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-180,180"
+           attractionStrength="0"
+           sizeAspect="1,1"
+           billboardType="FULL_FACING"
+           startColor="255,252,215,245"
+           endColor="255,95,10,0"
+           texturePath="Data/Textures/VFX/effect_01_a.png"
+           blendMode="ADDITIVE"
+           emissiveIntensity="1.6"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.55"/>
+            <Key time="0.1" value="2.4"/>
+            <Key time="0.35" value="3.1"/>
+            <Key time="1" value="3.8"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,250,220,255"/>
+            <Key time="0.3" value="255,185,65,255"/>
+            <Key time="1" value="165,45,10,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.06" value="0.65"/>
+            <Key time="0.22" value="0.4"/>
+            <Key time="0.55" value="0.08"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="InnerFire" burstCount="28"
+           offset="0,0,0.2"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.55"
+           spawnRadiusRange="0.15,0.85"
+           radialSpeedRange="0.2,0.6"
+           tangentialSpeedRange="0.4,1"
+           verticalSpeedRange="0.9,2.5"
+           speedRange="2,5"
+           lifetimeRange="0.65,1.05"
+           startSizeRange="0.35,0.7"
+           endSizeRange="0.8,1.45"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-200,200"
+           attractionStrength="1.1"
+           sizeAspect="0.75,1.25"
+           billboardType="FULL_FACING"
+           startColor="255,205,75,235"
+           endColor="210,35,2,0"
+           texturePath="Data/Textures/VFX/fire_01_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.15"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.55"/>
+            <Key time="0.15" value="1.25"/>
+            <Key time="0.55" value="2.2"/>
+            <Key time="0.85" value="1.98"/>
+            <Key time="1" value="1.32"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,205,75,235"/>
+            <Key time="0.35" value="255,130,25,235"/>
+            <Key time="1" value="210,35,2,235"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="0.85"/>
+            <Key time="0.65" value="0.4"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="OuterFire" burstCount="40"
+           offset="0,0,0.12"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.28"
+           spawnRadiusRange="0.35,0.95"
+           radialSpeedRange="0.4,0.85"
+           tangentialSpeedRange="0.15,0.3"
+           verticalSpeedRange="0.25,1"
+           speedRange="2,5"
+           lifetimeRange="0.62,0.95"
+           startSizeRange="0.25,0.5"
+           endSizeRange="0.75,1.35"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-140,140"
+           attractionStrength="0"
+           sizeAspect="1.1,0.75"
+           billboardType="FULL_FACING"
+           startColor="255,130,20,220"
+           endColor="135,10,0,0"
+           texturePath="Data/Textures/VFX/FireCloudParticle.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.55"/>
+            <Key time="0.15" value="1.25"/>
+            <Key time="0.55" value="2.5"/>
+            <Key time="0.85" value="2.25"/>
+            <Key time="1" value="1.5"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,130,20,220"/>
+            <Key time="0.35" value="255,130,25,220"/>
+            <Key time="1" value="135,10,0,220"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="0.85"/>
+            <Key time="0.65" value="0.4"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="RisingFire" burstCount="26"
+           offset="0,0,0.15"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.35"
+           spawnRadiusRange="0.2,1.05"
+           radialSpeedRange="0.1,0.45"
+           tangentialSpeedRange="0.25,0.85"
+           verticalSpeedRange="1.8,3.8"
+           speedRange="2,5"
+           lifetimeRange="0.75,1.25"
+           startSizeRange="0.24,0.5"
+           endSizeRange="0.65,1.15"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-110,110"
+           attractionStrength="0.7"
+           sizeAspect="0.65,1.35"
+           billboardType="FULL_FACING"
+           startColor="255,170,35,220"
+           endColor="165,15,0,0"
+           texturePath="Data/Textures/VFX/fire_02_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.55"/>
+            <Key time="0.15" value="1.25"/>
+            <Key time="0.55" value="2.4"/>
+            <Key time="0.85" value="2.16"/>
+            <Key time="1" value="1.44"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,170,35,220"/>
+            <Key time="0.35" value="255,130,25,220"/>
+            <Key time="1" value="165,15,0,220"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="0.85"/>
+            <Key time="0.65" value="0.4"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="FirePillar" burstCount="12"
+           offset="0,0,0.2"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.3"
+           spawnRadiusRange="0.05,0.32"
+           radialSpeedRange="0.1,0.7"
+           tangentialSpeedRange="-1.2,1.2"
+           verticalSpeedRange="2.5,4.5"
+           speedRange="2,5"
+           lifetimeRange="0.5,0.85"
+           startSizeRange="0.35,0.65"
+           endSizeRange="0.7,1.25"
+           rotationDegreesRange="-18,18"
+           angularVelocityRange="-70,70"
+           attractionStrength="0"
+           sizeAspect="0.55,1.65"
+           billboardType="WORLD_UP_FACING"
+           startColor="255,235,145,245"
+           endColor="230,45,3,0"
+           texturePath="Data/Textures/VFX/flame_02_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.35"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.55"/>
+            <Key time="0.15" value="1.25"/>
+            <Key time="0.55" value="1.9"/>
+            <Key time="0.85" value="1.7099999"/>
+            <Key time="1" value="1.14"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,235,145,245"/>
+            <Key time="0.35" value="255,130,25,245"/>
+            <Key time="1" value="230,45,3,245"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="0.85"/>
+            <Key time="0.65" value="0.4"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="FireVent01" burstCount="4"
+           offset="1.35,0,0.08"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.18"
+           spawnRadiusRange="0,0.25"
+           radialSpeedRange="0.05,0.25"
+           tangentialSpeedRange="0.1,0.45"
+           verticalSpeedRange="1.5,3.2"
+           speedRange="2,5"
+           lifetimeRange="0.6,0.95"
+           startSizeRange="0.22,0.42"
+           endSizeRange="0.55,0.95"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-170,170"
+           attractionStrength="0.8"
+           sizeAspect="0.65,1.35"
+           billboardType="FULL_FACING"
+           startColor="255,175,45,225"
+           endColor="175,18,0,0"
+           texturePath="Data/Textures/VFX/fire_02_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.05"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.55"/>
+            <Key time="0.15" value="1.25"/>
+            <Key time="0.55" value="2.3"/>
+            <Key time="0.85" value="2.07"/>
+            <Key time="1" value="1.38"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,175,45,225"/>
+            <Key time="0.35" value="255,130,25,225"/>
+            <Key time="1" value="175,18,0,225"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="0.85"/>
+            <Key time="0.65" value="0.4"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="FireVent02" burstCount="4"
+           offset="-1.35,0,0.08"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.18"
+           spawnRadiusRange="0,0.25"
+           radialSpeedRange="0.05,0.25"
+           tangentialSpeedRange="0.1,0.45"
+           verticalSpeedRange="1.5,3.2"
+           speedRange="2,5"
+           lifetimeRange="0.6,0.95"
+           startSizeRange="0.22,0.42"
+           endSizeRange="0.55,0.95"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-170,170"
+           attractionStrength="0.8"
+           sizeAspect="0.65,1.35"
+           billboardType="FULL_FACING"
+           startColor="255,175,45,225"
+           endColor="175,18,0,0"
+           texturePath="Data/Textures/VFX/fire_02_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.05"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.55"/>
+            <Key time="0.15" value="1.25"/>
+            <Key time="0.55" value="2.3"/>
+            <Key time="0.85" value="2.07"/>
+            <Key time="1" value="1.38"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,175,45,225"/>
+            <Key time="0.35" value="255,130,25,225"/>
+            <Key time="1" value="175,18,0,225"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="0.85"/>
+            <Key time="0.65" value="0.4"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="FireVent03" burstCount="4"
+           offset="0.675,1.17,0.08"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.18"
+           spawnRadiusRange="0,0.25"
+           radialSpeedRange="0.05,0.25"
+           tangentialSpeedRange="0.1,0.45"
+           verticalSpeedRange="1.5,3.2"
+           speedRange="2,5"
+           lifetimeRange="0.6,0.95"
+           startSizeRange="0.22,0.42"
+           endSizeRange="0.55,0.95"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-170,170"
+           attractionStrength="0.8"
+           sizeAspect="0.65,1.35"
+           billboardType="FULL_FACING"
+           startColor="255,175,45,225"
+           endColor="175,18,0,0"
+           texturePath="Data/Textures/VFX/fire_02_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.05"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.55"/>
+            <Key time="0.15" value="1.25"/>
+            <Key time="0.55" value="2.3"/>
+            <Key time="0.85" value="2.07"/>
+            <Key time="1" value="1.38"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,175,45,225"/>
+            <Key time="0.35" value="255,130,25,225"/>
+            <Key time="1" value="175,18,0,225"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="0.85"/>
+            <Key time="0.65" value="0.4"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="FireVent04" burstCount="4"
+           offset="-0.675,1.17,0.08"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.18"
+           spawnRadiusRange="0,0.25"
+           radialSpeedRange="0.05,0.25"
+           tangentialSpeedRange="0.1,0.45"
+           verticalSpeedRange="1.5,3.2"
+           speedRange="2,5"
+           lifetimeRange="0.6,0.95"
+           startSizeRange="0.22,0.42"
+           endSizeRange="0.55,0.95"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-170,170"
+           attractionStrength="0.8"
+           sizeAspect="0.65,1.35"
+           billboardType="FULL_FACING"
+           startColor="255,175,45,225"
+           endColor="175,18,0,0"
+           texturePath="Data/Textures/VFX/fire_02_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.05"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.55"/>
+            <Key time="0.15" value="1.25"/>
+            <Key time="0.55" value="2.3"/>
+            <Key time="0.85" value="2.07"/>
+            <Key time="1" value="1.38"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,175,45,225"/>
+            <Key time="0.35" value="255,130,25,225"/>
+            <Key time="1" value="175,18,0,225"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="0.85"/>
+            <Key time="0.65" value="0.4"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="FireVent05" burstCount="4"
+           offset="0.675,-1.17,0.08"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.18"
+           spawnRadiusRange="0,0.25"
+           radialSpeedRange="0.05,0.25"
+           tangentialSpeedRange="0.1,0.45"
+           verticalSpeedRange="1.5,3.2"
+           speedRange="2,5"
+           lifetimeRange="0.6,0.95"
+           startSizeRange="0.22,0.42"
+           endSizeRange="0.55,0.95"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-170,170"
+           attractionStrength="0.8"
+           sizeAspect="0.65,1.35"
+           billboardType="FULL_FACING"
+           startColor="255,175,45,225"
+           endColor="175,18,0,0"
+           texturePath="Data/Textures/VFX/fire_02_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.05"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.55"/>
+            <Key time="0.15" value="1.25"/>
+            <Key time="0.55" value="2.3"/>
+            <Key time="0.85" value="2.07"/>
+            <Key time="1" value="1.38"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,175,45,225"/>
+            <Key time="0.35" value="255,130,25,225"/>
+            <Key time="1" value="175,18,0,225"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="0.85"/>
+            <Key time="0.65" value="0.4"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="FireVent06" burstCount="4"
+           offset="-0.675,-1.17,0.08"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.18"
+           spawnRadiusRange="0,0.25"
+           radialSpeedRange="0.05,0.25"
+           tangentialSpeedRange="0.1,0.45"
+           verticalSpeedRange="1.5,3.2"
+           speedRange="2,5"
+           lifetimeRange="0.6,0.95"
+           startSizeRange="0.22,0.42"
+           endSizeRange="0.55,0.95"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-170,170"
+           attractionStrength="0.8"
+           sizeAspect="0.65,1.35"
+           billboardType="FULL_FACING"
+           startColor="255,175,45,225"
+           endColor="175,18,0,0"
+           texturePath="Data/Textures/VFX/fire_02_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.05"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.55"/>
+            <Key time="0.15" value="1.25"/>
+            <Key time="0.55" value="2.3"/>
+            <Key time="0.85" value="2.07"/>
+            <Key time="1" value="1.38"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,175,45,225"/>
+            <Key time="0.35" value="255,130,25,225"/>
+            <Key time="1" value="175,18,0,225"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="0.85"/>
+            <Key time="0.65" value="0.4"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="ClockwiseEmbers" burstCount="22"
+           offset="0,0,0.2"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.7"
+           spawnRadiusRange="1.1,2.1"
+           radialSpeedRange="0.05,0.35"
+           tangentialSpeedRange="0.9,1.8"
+           verticalSpeedRange="0.8,2.4"
+           speedRange="2,5"
+           lifetimeRange="0.75,1.25"
+           startSizeRange="0.025,0.075"
+           endSizeRange="0.005,0.02"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-280,280"
+           attractionStrength="1.3"
+           sizeAspect="0.65,1.4"
+           billboardType="FULL_FACING"
+           startColor="255,235,145,235"
+           endColor="255,70,5,0"
+           texturePath="Data/Textures/VFX/spark_03_a.png"
+           blendMode="ADDITIVE"
+           emissiveIntensity="1.5"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="1"/>
+            <Key time="0.25" value="0.8"/>
+            <Key time="0.7" value="0.4"/>
+            <Key time="1" value="0.1"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,235,145,255"/>
+            <Key time="0.4" value="255,135,30,255"/>
+            <Key time="1" value="255,70,5,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0.75"/>
+            <Key time="0.08" value="1"/>
+            <Key time="0.45" value="0.65"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="CounterclockwiseEmbers" burstCount="18"
+           offset="0,0,0.2"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0.15,1.1"
+           spawnRadiusRange="0.65,1.55"
+           radialSpeedRange="0.05,0.3"
+           tangentialSpeedRange="-1.6,-0.8"
+           verticalSpeedRange="1.1,3"
+           speedRange="2,5"
+           lifetimeRange="0.7,1.1"
+           startSizeRange="0.025,0.075"
+           endSizeRange="0.005,0.02"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-280,280"
+           attractionStrength="1.3"
+           sizeAspect="0.65,1.4"
+           billboardType="FULL_FACING"
+           startColor="255,185,65,210"
+           endColor="190,25,0,0"
+           texturePath="Data/Textures/VFX/spark_03_a.png"
+           blendMode="ADDITIVE"
+           emissiveIntensity="1.2"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="1"/>
+            <Key time="0.25" value="0.8"/>
+            <Key time="0.7" value="0.4"/>
+            <Key time="1" value="0.1"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,185,65,255"/>
+            <Key time="0.4" value="255,135,30,255"/>
+            <Key time="1" value="190,25,0,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0.75"/>
+            <Key time="0.08" value="1"/>
+            <Key time="0.45" value="0.65"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Sparks" burstCount="48"
+           offset="0,0,0.35"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.5"
+           spawnRadiusRange="0.1,0.75"
+           radialSpeedRange="1.8,3.8"
+           tangentialSpeedRange="-2.5,2.5"
+           verticalSpeedRange="1.1,4.2"
+           speedRange="2,5"
+           lifetimeRange="0.45,1.05"
+           startSizeRange="0.035,0.09"
+           endSizeRange="0.005,0.02"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-280,280"
+           attractionStrength="0"
+           sizeAspect="0.45,1.6"
+           billboardType="FULL_FACING"
+           startColor="255,245,180,255"
+           endColor="255,55,3,0"
+           texturePath="Data/Textures/VFX/PolygonParticles_Sparkle.png"
+           blendMode="ADDITIVE"
+           emissiveIntensity="2"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="1"/>
+            <Key time="0.25" value="0.8"/>
+            <Key time="0.7" value="0.4"/>
+            <Key time="1" value="0.1"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,245,180,255"/>
+            <Key time="0.4" value="255,135,30,255"/>
+            <Key time="1" value="255,55,3,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0.75"/>
+            <Key time="0.08" value="1"/>
+            <Key time="0.45" value="0.65"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Smoke" burstCount="12"
+           offset="0,0,0.3"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.65"
+           spawnRadiusRange="0.35,1.15"
+           radialSpeedRange="0.05,0.25"
+           tangentialSpeedRange="0.05,0.3"
+           verticalSpeedRange="0.6,1.4"
+           speedRange="2,5"
+           lifetimeRange="1.5,2.6"
+           startSizeRange="0.35,0.65"
+           endSizeRange="1.1,2"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-35,35"
+           attractionStrength="0.35"
+           sizeAspect="1,1"
+           billboardType="FULL_FACING"
+           startColor="60,40,30,105"
+           endColor="15,10,8,0"
+           texturePath="Data/Textures/VFX/smoke_07_strong_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="0.08"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.6"/>
+            <Key time="0.18" value="1.5"/>
+            <Key time="0.6" value="2.7"/>
+            <Key time="1" value="3.4"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="65,48,35,105"/>
+            <Key time="0.45" value="43,36,31,105"/>
+            <Key time="1" value="18,16,14,105"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.15" value="0.65"/>
+            <Key time="0.45" value="0.7"/>
+            <Key time="0.75" value="0.3"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+</ParticleEffectAsset>

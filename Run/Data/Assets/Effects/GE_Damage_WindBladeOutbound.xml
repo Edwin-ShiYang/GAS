@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="94af4f2e-f98b-46f6-89a5-7de3f435c00c" name="GE_Damage_WindBladeOutbound">
+    <GameplayEffectDefinition id="WindBladeOutboundDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.CanTriggerOnHit" />
+            <Tag name="Effect.CanCrit" />
+            <Tag name="Effect.CanLifeSteal" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-15.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

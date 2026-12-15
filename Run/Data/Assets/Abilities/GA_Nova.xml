@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="63c68eb6-87ea-4637-9de5-4d14370cdba9" name="AOE Cast" version="1">
+    <GameplayAbilityDefinition tag="Ability.AOE.Cast" type="Configured" cooldownDuration="2.97" cooldownTag="Cooldown.AOE.Cast" animationTrigger="AOECastingTrigger" canBeCanceled="true" allowMovementWhileCasting="true">
+        <Actions>
+            <AOE warningEvent="AOEWarning" executeTime="1.8" center="Self" centerTracking="Follow" radius="2.5" cueTag="GameplayCue.VFX.FireAOE" warningMode="Event" executeMode="Time" executeEvent="AnimEnd">
+                <OnHit>
+                    <ApplyEffect effectId="PlayerAOECastDamage"/>
+                </OnHit>
+            </AOE>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

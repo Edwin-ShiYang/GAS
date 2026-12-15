@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="3bf15616-529c-444a-891f-9911a49126a7" name="GE_Poisoned">
+    <GameplayEffectDefinition id="Poison" gameplayCueTag="GameplayCue.VFX.Poisoned" durationPolicy="Duration" grantedTag="State.Poisoned" durationSeconds="6.0" periodSeconds="1.0" stackingType="AggregateByTarget" stackLimitCount="3" stackDurationRefreshPolicy="RefreshOnSuccessfulApplication" stackPeriodResetPolicy="NeverReset" stackExpirationPolicy="ClearEntireStack">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+        </EffectTags>
+        <ApplicationBlockedTags>
+            <Tag name="State.Dead" />
+            <Tag name="State.PoisonImmune" />
+        </ApplicationBlockedTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-2.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

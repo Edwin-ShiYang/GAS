@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="34695038-d713-4140-8693-d01a1357d578" name="GE_Buff_AttackSpeed">
+    <GameplayEffectDefinition id="Buff_AttackSpeed" durationPolicy="Instant">
+        <Modifier attributeName="AttackSpeed" operation="Add" magnitude="10.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

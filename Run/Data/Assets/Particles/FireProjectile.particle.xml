@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParticleEffectAsset version="1" id="055b65b2-e075-4b6d-bad3-bba6c7d5d410" name="Fire Projectile">
+    <Layer name="Tail" burstCount="0"
+           offset="0,0,0"
+           motionMode="Directional"
+           renderMode="Billboard"
+           spawnOffsetXRange="-0.08,0.08"
+           spawnOffsetYRange="-0.08,0.08"
+           spawnOffsetZRange="-0.08,0.08"
+           yawRange="0,360"
+           pitchRange="-10,10"
+           rollRange="0,360"
+           speedRange="0,0.08"
+           lifetimeRange="0.34,0.48"
+           startSizeRange="0.85,1.05"
+           endSizeRange="0.06,0.14"
+           startColor="225,42,4,190"
+           endColor="100,5,0,0"
+           texturePath="Data/Textures/VFX/fire_02_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="0.75"
+           spawnRate="28"
+           emissionDuration="0"
+           looping="true"
+           useLocalSpace="false"
+           useLocalTransform="false">
+        <SizeOverLifetime>
+            <Key time="0" value="0.7"/>
+            <Key time="0.18" value="1.05"/>
+            <Key time="0.5" value="0.72"/>
+            <Key time="0.8" value="0.32"/>
+            <Key time="1" value="0.1"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,110,25,190"/>
+            <Key time="0.3" value="225,55,8,190"/>
+            <Key time="1" value="100,5,0,190"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.08" value="0.8"/>
+            <Key time="0.35" value="0.65"/>
+            <Key time="0.75" value="0.2"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Flame" burstCount="0"
+           offset="0,0,0"
+           motionMode="Directional"
+           renderMode="Billboard"
+           spawnOffsetXRange="-0.1,0.1"
+           spawnOffsetYRange="-0.1,0.1"
+           spawnOffsetZRange="-0.1,0.1"
+           yawRange="0,360"
+           pitchRange="-10,10"
+           rollRange="0,360"
+           speedRange="0,0.08"
+           lifetimeRange="0.18,0.28"
+           startSizeRange="1.1,1.35"
+           endSizeRange="0.2,0.38"
+           startColor="255,105,5,235"
+           endColor="210,22,0,0"
+           texturePath="Data/Textures/VFX/fire_02_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="0.9"
+           spawnRate="40"
+           emissionDuration="0"
+           looping="true"
+           useLocalSpace="false"
+           useLocalTransform="false">
+        <SizeOverLifetime>
+            <Key time="0" value="0.65"/>
+            <Key time="0.18" value="1.12"/>
+            <Key time="0.5" value="0.82"/>
+            <Key time="0.82" value="0.38"/>
+            <Key time="1" value="0.18"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,205,75,235"/>
+            <Key time="0.3" value="255,105,5,235"/>
+            <Key time="1" value="210,22,0,235"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.08" value="0.95"/>
+            <Key time="0.4" value="0.8"/>
+            <Key time="0.72" value="0.3"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Core" burstCount="0"
+           offset="0,0,0"
+           motionMode="Directional"
+           renderMode="Billboard"
+           spawnOffsetXRange="-0.04,0.04"
+           spawnOffsetYRange="-0.04,0.04"
+           spawnOffsetZRange="-0.04,0.04"
+           yawRange="0,360"
+           pitchRange="0,0"
+           rollRange="0,360"
+           speedRange="0,0"
+           lifetimeRange="0.04,0.065"
+           startSizeRange="1.4,1.65"
+           endSizeRange="1.15,1.35"
+           startColor="255,245,115,255"
+           endColor="255,155,15,70"
+           texturePath="Data/Textures/VFX/circle_05_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1"
+           spawnRate="100"
+           emissionDuration="0"
+           looping="true"
+           useLocalSpace="false"
+           useLocalTransform="false">
+        <SizeOverLifetime>
+            <Key time="0" value="0.8"/>
+            <Key time="0.18" value="0.95"/>
+            <Key time="0.65" value="0.85"/>
+            <Key time="1" value="0.65"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,245,115,255"/>
+            <Key time="0.4" value="255,205,55,255"/>
+            <Key time="1" value="255,155,15,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0.3"/>
+            <Key time="0.15" value="0.85"/>
+            <Key time="0.65" value="0.7"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Spark" burstCount="0"
+           offset="0,0,0"
+           motionMode="Directional"
+           renderMode="Billboard"
+           spawnOffsetXRange="-0.48,0.48"
+           spawnOffsetYRange="-0.48,0.48"
+           spawnOffsetZRange="-0.48,0.48"
+           yawRange="0,360"
+           pitchRange="-50,50"
+           rollRange="0,360"
+           speedRange="0.7,1.6"
+           lifetimeRange="0.22,0.42"
+           startSizeRange="0.08,0.15"
+           endSizeRange="0.015,0.03"
+           startColor="255,240,100,255"
+           endColor="255,70,0,0"
+           texturePath="Data/Textures/VFX/PolygonParticles_Sparkle.png"
+           blendMode="ADDITIVE"
+           emissiveIntensity="1.15"
+           spawnRate="9"
+           emissionDuration="0"
+           looping="true"
+           useLocalSpace="false"
+           useLocalTransform="false">
+        <SizeOverLifetime>
+            <Key time="0" value="1"/>
+            <Key time="0.25" value="0.8"/>
+            <Key time="0.7" value="0.4"/>
+            <Key time="1" value="0.12"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="255,240,100,255"/>
+            <Key time="0.4" value="255,145,25,255"/>
+            <Key time="1" value="255,70,0,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0.8"/>
+            <Key time="0.1" value="1"/>
+            <Key time="0.5" value="0.6"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+</ParticleEffectAsset>

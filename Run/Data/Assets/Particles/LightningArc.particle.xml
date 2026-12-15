@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParticleEffectAsset version="1" id="baae839a-a07f-4dab-9cf8-771f1cb15a35" name="Lightning Arc">
+    <Parameters recipe="LightningArc">
+        <Param name="coreLayer" type="string" value="Core" />
+        <Param name="glowLayer" type="string" value="Glow" />
+        <Param name="forkLayer" type="string" value="Fork" />
+        <Param name="lightLayer" type="string" value="Light" />
+        <Param name="sparkLayer" type="string" value="Sparks" />
+        <Param name="targetHeight" type="float" value="1" />
+        <Param name="segmentLength" type="float" value="0.28" />
+        <Param name="minSegments" type="int" value="6" />
+        <Param name="maxSegments" type="int" value="18" />
+        <Param name="maxSpread" type="float" value="0.16" />
+        <Param name="spreadPerLength" type="float" value="0.07" />
+        <Param name="fractionJitter" type="float" value="0.56" />
+        <Param name="normalScale" type="float" value="0.45" />
+        <Param name="maxForkLength" type="float" value="0.55" />
+        <Param name="forkLengthScale" type="float" value="0.22" />
+        <Param name="minForkFraction" type="float" value="0.75" />
+        <Param name="forkFractionJitter" type="float" value="0.25" />
+        <Param name="forkForward" type="float" value="0.4" />
+        <Param name="forkLateral" type="float" value="0.85" />
+        <Param name="forkNormalJitter" type="float" value="0.7" />
+        <Param name="forkNormalBias" type="float" value="0.35" />
+        <Param name="bendFraction" type="float" value="0.48" />
+        <Param name="bendSpread" type="float" value="0.35" />
+        <Param name="widthReferenceLength" type="float" value="0.9" />
+        <Param name="minForkDistance" type="float" value="0.8" />
+        <Param name="holdFraction" type="float" value="0.3" />
+        <Param name="fadeFraction" type="float" value="0.68" />
+        <Param name="fadeOpacity" type="float" value="0.55" />
+        <Param name="coreSeconds" type="float" value="0.35" />
+        <Param name="forkSeconds" type="float" value="0.11" />
+        <Param name="lightSeconds" type="float" value="0.1" />
+        <Param name="sparkSeconds" type="float" value="0.13" />
+        <Param name="maxWidthScale" type="float" value="1" />
+        <Param name="peakOpacity" type="float" value="1" />
+        <Param name="endOpacity" type="float" value="0" />
+    </Parameters>
+    <Layer name="Glow"
+           offset="0,0,0"
+           burstCount="1"
+           renderMode="Ribbon"
+           ribbonWidthStart=".26"
+           ribbonWidthEnd=".182"
+           ribbonMaxPoints="19"
+           maxParticles="1"
+           maxSpawnPerUpdate="1"
+           blendMode="ADDITIVE"
+           texturePath="Data/Textures/VFX/smoke.png"
+           startColor="48,114,205,255"
+           endColor="48,114,205,255"
+           emissiveIntensity=".55"
+           lifetimeRange="1,1"
+           ribbonPointLifetime="1"/>
+    <Layer name="Core"
+           offset="0,0,0"
+           burstCount="1"
+           renderMode="Ribbon"
+           ribbonWidthStart=".144"
+           ribbonWidthEnd=".104"
+           ribbonMaxPoints="19"
+           maxParticles="1"
+           maxSpawnPerUpdate="1"
+           blendMode="ADDITIVE"
+           texturePath="Data/Textures/VFX/trace_07_a.png"
+           startColor="232,246,255,255"
+           endColor="232,246,255,255"
+           emissiveIntensity="3"
+           lifetimeRange="1,1"
+           ribbonPointLifetime="1"/>
+    <Layer name="Fork"
+           offset="0,0,0"
+           burstCount="2"
+           renderMode="Ribbon"
+           ribbonWidthStart=".008"
+           ribbonWidthEnd=".05"
+           ribbonMaxPoints="3"
+           maxParticles="2"
+           maxSpawnPerUpdate="2"
+           blendMode="ADDITIVE"
+           texturePath="Data/Textures/VFX/trace_07_a.png"
+           startColor="155,213,255,255"
+           endColor="155,213,255,255"
+           emissiveIntensity="1.8"
+           lifetimeRange="1,1"
+           ribbonPointLifetime="1"/>
+    <Layer name="Light"
+           offset="0,0,0"
+           burstCount="1"
+           speedRange="0,0"
+           startSizeRange=".26,.26"
+           endSizeRange=".04,.04"
+           maxParticles="1"
+           maxSpawnPerUpdate="1"
+           blendMode="ADDITIVE"
+           texturePath="Data/Textures/VFX/light_01_a.png"
+           startColor="218,240,255,255"
+           endColor="218,240,255,255"
+           emissiveIntensity="2"
+           lifetimeRange="1,1"
+           ribbonPointLifetime="1"/>
+    <Layer name="Sparks"
+           offset="0,0,0"
+           burstCount="5"
+           speedRange=".5,1.4"
+           startSizeRange=".025,.055"
+           endSizeRange=".005,.012"
+           maxParticles="5"
+           maxSpawnPerUpdate="5"
+           blendMode="ADDITIVE"
+           texturePath="Data/Textures/VFX/spark_02_a.png"
+           startColor="155,213,255,255"
+           endColor="155,213,255,255"
+           emissiveIntensity="2"
+           lifetimeRange="1,1"
+           ribbonPointLifetime="1"
+           pitchRange="-60,60"
+           rotationDegreesRange="0,360"/>
+</ParticleEffectAsset>

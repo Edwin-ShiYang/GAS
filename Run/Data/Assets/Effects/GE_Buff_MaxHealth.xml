@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="f9eb9687-1e76-4c92-a497-70ff0359e9d0" name="GE_Buff_MaxHealth">
+    <GameplayEffectDefinition id="Buff_MaxHealth" durationPolicy="Instant">
+        <Modifier attributeName="MaxHealth" operation="Add" magnitude="15.0" />
+        <Modifier attributeName="Health" operation="Add" magnitude="15.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="2b6084e7-1ee8-4152-aaf0-0ffdf6698cf9" name="GE_Damage_EnemyProjectile">
+    <GameplayEffectDefinition id="EnemyProjectileDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-10.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

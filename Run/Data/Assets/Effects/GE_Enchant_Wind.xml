@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="0c3a1c08-05ab-4d92-b968-79458649bd99" name="GE_Enchant_Wind">
+    <GameplayEffectDefinition id="WeaponEnchantWind" durationPolicy="Infinite" grantedTag="Buff.WeaponEnchant.Wind" gameplayCueTag="GameplayCue.VFX.WeaponWind">
+        <RemoveGameplayEffectsWithGrantedTags>
+            <Tag name="Buff.WeaponEnchant.Fire" />
+            <Tag name="Buff.WeaponEnchant.Poison" />
+            <Tag name="Buff.WeaponEnchant.Lightning" />
+            <Tag name="Buff.WeaponEnchant.Frost" />
+            <Tag name="Buff.WeaponEnchant.Wind" />
+        </RemoveGameplayEffectsWithGrantedTags>
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

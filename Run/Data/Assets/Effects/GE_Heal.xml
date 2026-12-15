@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="2d6ab8fd-235c-4ac6-94b2-85f49350e348" name="GE_Heal">
+    <GameplayEffectDefinition id="Heal" durationPolicy="Instant">
+        <Modifier attributeName="Health" operation="Add" magnitude="20.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

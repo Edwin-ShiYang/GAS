@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="8e26d5b9-b7ee-46ba-851f-0ae5d518c144" name="GE_Damage_WeaponWind">
+    <GameplayEffectDefinition id="WeaponWindDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.Damage.Wind" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-5.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

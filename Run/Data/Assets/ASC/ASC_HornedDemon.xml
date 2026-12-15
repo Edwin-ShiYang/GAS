@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilitySystemComponentAsset version="1" id="4fcd2a0d-6878-4164-bc67-9053abbdf870" name="ASC_HornedDemon">
+	<AbilitySystemComponentDefinition name="HornedDemonASC">
+		<AttributeSet>
+			<Attribute name="Health" value="50.0"/>
+			<Attribute name="MaxHealth" value="50.0"/>
+			<Attribute name="MovementSpeed" value="4.0"/>
+			<Attribute name="AttackPower" value="100.0"/>
+			<Attribute name="Armor" value="0.0"/>
+		</AttributeSet>
+		<GrantedAbilities>
+			<GrantedAbility tag="Ability.Breath.Fire"/>
+			<GrantedAbility tag="Ability.Death"/>
+		</GrantedAbilities>
+	</AbilitySystemComponentDefinition>
+</AbilitySystemComponentAsset>

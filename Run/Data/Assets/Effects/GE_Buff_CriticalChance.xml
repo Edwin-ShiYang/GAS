@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="efcbe08b-e670-4261-9a11-e45d370d10cd" name="GE_Buff_CriticalChance">
+    <GameplayEffectDefinition id="Buff_CriticalChance" durationPolicy="Instant">
+        <Modifier attributeName="CriticalChance" operation="Add" magnitude="0.05" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="3f17ea59-99c8-4307-84cd-62dbcfd38589" name="GE_Damage_WindBladeReturn">
+    <GameplayEffectDefinition id="WindBladeReturnDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.CanTriggerOnHit" />
+            <Tag name="Effect.CanCrit" />
+            <Tag name="Effect.CanLifeSteal" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-25.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

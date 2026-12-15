@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="0c10f8fe-55a9-420b-bd50-617cd190a40f" name="Poison Bolt" version="1">
+    <GameplayAbilityDefinition tag="Ability.PoisonBolt" type="Configured" cooldownDuration="1.8" cooldownTag="Cooldown.PoisonBolt" animationTrigger="ProjectileCastingTrigger" canBeCanceled="true" allowMovementWhileCasting="true">
+        <Actions>
+            <Projectile spawnMode="Event" spawnEvent="SpawnProjectile" projectileId="PlayerProjectile" cueTag="GameplayCue.VFX.PoisonProjectile" projectileCount="3" spreadAngleDegrees="30" maxDirectHitsPerTarget="1" maxImpactsPerVolley="1">
+                <OnHit>
+                    <ApplyEffect effectId="PoisonDamage"/>
+                </OnHit>
+            </Projectile>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

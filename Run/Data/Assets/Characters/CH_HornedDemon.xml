@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CharacterAsset version="1" id="5676836a-07df-4ac4-b2c2-90387544cd73" name="CH_HornedDemon">
+	<CharacterDefinition id="HornedDemon" factionTag="Faction.Enemy" primaryAbilityAsset="79ce1d33-9275-4348-b38c-9c3e68ede207" skeletalMesh="SK_HornedDemon" animationSet="HornedDemonAnimations" animationGraph="HornedDemonAnimGraph" asc="HornedDemonASC" projectileSpawnOffset="0.94,-0.20,1.16" breathOriginOffset="0.0,0.0,0.2">
+		<HitReact enabled="true" interruptPolicy="Never" minIntervalSeconds="0.25" recoverySeconds="0.20" animationTrigger="" cueTag="GameplayCue.VFX.HitImpact" reactToPeriodicDamage="false"/>
+		<AI aiEnabled="true" sightRadius="20.0" attackRange="2.0"/>
+		<Physics runSpeed="4.0f" turnSpeed="180.0" physicsRadius="1.0" physicsHeight="1.0"/>
+	</CharacterDefinition>
+</CharacterAsset>

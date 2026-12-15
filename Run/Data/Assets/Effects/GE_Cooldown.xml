@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="8a2b767d-ca24-49e0-81e1-c9eb323fb802" name="GE_Cooldown">
+    <GameplayEffectDefinition id="Cooldown" durationPolicy="Duration" />
+</GameplayEffectAsset>

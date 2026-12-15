@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CharacterAsset version="1" id="056e5481-6cf5-400b-bff2-8650da6ec8f5" name="CH_SkeletonArcher">
+	<CharacterDefinition id="SkeletonArcher" factionTag="Faction.Enemy" primaryAbilityAsset="6873e88c-61c3-4778-be3e-089111629b8b" skeletalMesh="SK_SkeletonArcher" animationSet="SkeletonArcherAnimations" animationGraph="SkeletonArcherAnimGraph" asc="SkeletonArcherASC" projectileSpawnOffset="1.69,0.0,1.14">
+		<HitReact enabled="true" interruptPolicy="Never" minIntervalSeconds="0.25" recoverySeconds="0.20" animationTrigger="" cueTag="GameplayCue.VFX.HitImpact" reactToPeriodicDamage="false"/>
+		<AI aiEnabled="true" sightRadius="20.0" attackRange="5.0" combatDistance="4.3" resumeDistance="5.0" slowdownDistance="1.0"/>
+		<Physics runSpeed="1.0f" turnSpeed="180.0" physicsRadius="1.0" physicsHeight="1.0"/>
+		<Weapon id="Bow"/>
+	</CharacterDefinition>
+</CharacterAsset>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="a6e85040-f95f-4a78-bf93-ca0544d62cb7" name="Flame Slam" version="1">
+    <GameplayAbilityDefinition tag="Ability.FlameSlam" type="Configured" cooldownTag="Cooldown.FlameSlam" cooldownDuration="1" animationTrigger="HeavyAttackTrigger" canBeCanceled="true">
+        <Actions>
+            <Melee startEvent="HitStart" endEvent="HitEnd" range="3" angleDegrees="120" startMode="Event" endMode="Event">
+                <OnHit>
+                    <ApplyEffect effectId="PhysicalDamage"/>
+                </OnHit>
+            </Melee>
+            <AOE warningEvent="Activate" executeTime="0.80000001" center="Self" radius="3" cueTag="GameplayCue.VFX.FireAOE" warningMode="Event" executeMode="Time" executeEvent="AnimEnd">
+                <OnHit>
+                    <ApplyEffect effectId="PlayerAOEDamage"/>
+                </OnHit>
+            </AOE>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

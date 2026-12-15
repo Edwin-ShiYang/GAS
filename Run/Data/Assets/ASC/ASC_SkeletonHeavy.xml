@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilitySystemComponentAsset version="1" id="06b38888-3cc4-4375-b929-de45c1e2cfc1" name="ASC_SkeletonHeavy">
+	<AbilitySystemComponentDefinition name="SkeletonHeavyASC">
+		<AttributeSet>
+			<Attribute name="Health" value="60.0"/>
+			<Attribute name="MaxHealth" value="60.0"/>
+			<Attribute name="MovementSpeed" value="1.5"/>
+			<Attribute name="AttackPower" value="100.0"/>
+			<Attribute name="Armor" value="0.0"/>
+		</AttributeSet>
+		<GrantedAbilities>
+			<GrantedAbility tag="Ability.Death"/>
+		</GrantedAbilities>
+	</AbilitySystemComponentDefinition>
+</AbilitySystemComponentAsset>

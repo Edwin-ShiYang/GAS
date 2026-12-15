@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="9447861a-e504-4e09-9b61-8a5adb1347a6" name="GE_Damage_EnemyAOE">
+    <GameplayEffectDefinition id="EnemyAOEDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-20.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

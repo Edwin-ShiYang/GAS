@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="8541b648-f61f-4587-9ec7-d736a8e0f4e8" name="GE_Dead">
+    <GameplayEffectDefinition id="Dead" durationPolicy="Infinite" grantedTag="State.Dead" />
+</GameplayEffectAsset>

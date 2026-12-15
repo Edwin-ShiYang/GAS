@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="91a7b09b-7759-499d-9463-ea05e2f0f139" name="GE_Buff_CriticalMultiplier">
+    <GameplayEffectDefinition id="Buff_CriticalMultiplier" durationPolicy="Instant">
+        <Modifier attributeName="CriticalMultiplier" operation="Add" magnitude="0.25" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

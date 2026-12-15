@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParticleEffectAsset version="1" id="77e8fc46-3d6c-4b18-91dd-dc687f6dbe41" name="Frost AOE">
+    <Parameters recipe="Area">
+        <Param name="referenceRadius" type="float" value="2.5" />
+    </Parameters>
+    <Layer name="Crystal" burstCount="8"
+           offset="0,0,0.2"
+           motionMode="Radial"
+           spawnRadiusRange="0.15,1.4"
+           spawnOffsetZRange="0.03,0.18"
+           radialSpeedRange="1,1.8"
+           tangentialSpeedRange="-0.15,0.15"
+           verticalSpeedRange="0.35,0.8"
+           speedRange="0,0"
+           lifetimeRange="0.32,0.5"
+           startSizeRange="0.7,1.12"
+           endSizeRange="0.168,0.28"
+           rotationDegreesRange="-180,180"
+           angularVelocityRange="-18,18"
+           billboardType="FULL_FACING"
+           startColor="180,225,245,220"
+           endColor="80,155,205,0"
+           texturePath="Data/Textures/VFX/ArcaneShard.png"
+           blendMode="ALPHA"
+           emissiveIntensity="0.45">
+        <SizeOverLifetime>
+            <Key time="0" value="0.25"/>
+            <Key time="0.18" value="1"/>
+            <Key time="0.6" value="0.9"/>
+            <Key time="1" value="0.45"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="195,235,250,220"/>
+            <Key time="0.35" value="160,215,240,220"/>
+            <Key time="1" value="80,155,205,220"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.08" value="0.9"/>
+            <Key time="0.5" value="0.75"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Mist" burstCount="6"
+           offset="0,0,0.04"
+           renderMode="GroundPlane"
+           motionMode="Radial"
+           spawnRadiusRange="0.25,1.45"
+           radialSpeedRange="0.25,0.6"
+           tangentialSpeedRange="-0.1,0.1"
+           verticalSpeedRange="0,0"
+           speedRange="0,0"
+           lifetimeRange="0.7,1"
+           startSizeRange="1.05,1.65"
+           endSizeRange="2.1,2.85"
+           sizeAspect="1.15,0.8"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-12,12"
+           startColor="120,185,220,140"
+           endColor="60,110,160,0"
+           texturePath="Data/Textures/VFX/smoke_08_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="0.85">
+        <SizeOverLifetime>
+            <Key time="0" value="0.65"/>
+            <Key time="0.22" value="1.15"/>
+            <Key time="0.7" value="1.65"/>
+            <Key time="1" value="1.95"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="135,200,230,140"/>
+            <Key time="0.45" value="100,165,205,140"/>
+            <Key time="1" value="60,110,160,140"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.2" value="0.65"/>
+            <Key time="0.5" value="0.75"/>
+            <Key time="0.85" value="0.2"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Dust" burstCount="14"
+           offset="0,0,0.15"
+           motionMode="Radial"
+           spawnRadiusRange="0.1,1.6"
+           spawnOffsetZRange="0,0.2"
+           radialSpeedRange="0.3,1"
+           tangentialSpeedRange="-0.2,0.2"
+           verticalSpeedRange="0.15,0.45"
+           speedRange="0,0"
+           lifetimeRange="0.35,0.75"
+           startSizeRange="0.025,0.055"
+           endSizeRange="0.005,0.015"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-30,30"
+           billboardType="FULL_FACING"
+           startColor="195,230,245,255"
+           endColor="60,115,170,0"
+           texturePath="Data/Textures/VFX/PolygonParticles_Sparkle.png"
+           blendMode="ADDITIVE"
+           emissiveIntensity="0.6">
+        <SizeOverLifetime>
+            <Key time="0" value="0.8"/>
+            <Key time="0.2" value="1"/>
+            <Key time="1" value="0.15"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="195,230,245,255"/>
+            <Key time="0.4" value="130,190,225,255"/>
+            <Key time="1" value="60,115,170,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.1" value="0.7"/>
+            <Key time="0.5" value="0.45"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+</ParticleEffectAsset>

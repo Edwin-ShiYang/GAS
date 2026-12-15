@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="a90c977d-f6cb-48c8-a271-9c494cbbfb55" name="Wind Blade" version="1">
+    <GameplayAbilityDefinition tag="Ability.WindBlade" type="Configured" cooldownDuration="2.5" cooldownTag="Cooldown.WindBlade" animationTrigger="ProjectileCastingTrigger" canBeCanceled="true" allowMovementWhileCasting="true">
+    <Actions>
+        <Projectile spawnMode="Event" spawnEvent="SpawnProjectile" projectileId="PlayerProjectile" cueTag="GameplayCue.VFX.WindBlade" flightMode="ReturnToSource" outboundDistance="6" outboundSpeed="10" returnSpeed="14" collisionRadius="0.60000002" maxFlightSeconds="3">
+            <OnHit>
+                <ApplyEffect effectId="WindBladeOutboundDamage"/>
+            </OnHit>
+            <ReturnOnHit>
+                <ApplyEffect effectId="WindBladeReturnDamage"/>
+            </ReturnOnHit>
+        </Projectile>
+    </Actions>
+    <ActivationBlockedTags>
+        <Tag name="State.Dead"/>
+        <Tag name="State.Stunned"/>
+    </ActivationBlockedTags>
+</GameplayAbilityDefinition>
+</AbilityAsset>

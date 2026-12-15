@@ -1,28 +1,40 @@
 <Definitions>
+	<!-- Player -->
 	<AnimationSetDefinition id="PlayerAnimations">
-		<AnimationSequenceDefinition id="Idle"   animation="Data/Mesh/Player/SK_Player_Idle" />
-		<AnimationSequenceDefinition id="Walk"   animation="Data/Mesh/Player/SK_Player_Walk" />
-		<AnimationSequenceDefinition id="Attack" animation="Data/Mesh/Player/SK_Player_LightMelee">
+		<AnimationSequenceDefinition id="Idle"        animation="Data/Mesh/Player/SK_Player_Idle" />
+		<AnimationSequenceDefinition id="Walk"        animation="Data/Mesh/Player/SK_Player_Walk" />
+		<AnimationSequenceDefinition id="WalkBackward" animation="Data/Mesh/Player/SK_Player_WalkBackward" rootMotion="false" />
+		<AnimationSequenceDefinition id="StrafeLeft" animation="Data/Mesh/Player/SK_Player_StrafeLeft" rootMotion="false" />
+		<AnimationSequenceDefinition id="StrafeRight" animation="Data/Mesh/Player/SK_Player_StrafeRight" rootMotion="false" />
+		<AnimationSequenceDefinition id="LightAttack" animation="Data/Mesh/Player/SK_Player_LightAttack">
 			<Notify name="HitStart" time="0.3" />
 			<Notify name="HitEnd"   time="0.7" />
 			<Notify name="AnimEnd"  isEnd="true" />
 		</AnimationSequenceDefinition>
 
-		<AnimationSequenceDefinition id="ComboAttack" animation="Data/Mesh/Player/SK_Player_ComboAttack" rootMotion="true">
-			<Notify name="AnimEnd"  isEnd="true" />
+		<AnimationSequenceDefinition id="HeavyAttack" animation="Data/Mesh/Player/SK_Player_HeavyAttack" rootMotion="true">
+			<Notify name="HitStart" time="0.6"/>
+			<Notify name="HitEnd"   time="0.9"/>
+			<Notify name="AnimEnd"  isEnd="true"/>
 		</AnimationSequenceDefinition>
 
-		<AnimationSequenceDefinition id="SwordAndShieldAttack" animation="Data/Mesh/Player/SK_Player_SwordAndShieldAttack" rootMotion="true">
-			<Notify name="AnimEnd"  isEnd="true" />
+		<AnimationSequenceDefinition id="AOECasting" animation="Data/Mesh/Player/SK_Player_AOECasting" rootMotion="false">
+			<Notify name="AOEWarning" time="0.8" />
+			<Notify name="AOESpawn"   time="1.8" />
+			<Notify name="AnimEnd"    isEnd="true" />
 		</AnimationSequenceDefinition>
 
-		<AnimationSequenceDefinition id="Casting" animation="Data/Mesh/Player/SK_Player_Casting" rootMotion="false">
-			<Notify name="HitStart" time="1.8" />
-			<Notify name="HitEnd"   time="2.2" />
-			<Notify name="AnimEnd"  isEnd="true" />
+		<AnimationSequenceDefinition id="ProjectileCasting" animation="Data/Mesh/Player/SK_Player_ProjectileCasting" rootMotion="false">
+			<Notify name="SpawnProjectile" time="0.5"/>
+			<Notify name="AnimEnd" isEnd="true"/>
+		</AnimationSequenceDefinition>
+
+		<AnimationSequenceDefinition id="ShieldCharge" animation="Data/Mesh/Player/SK_Player_ShieldCharge" rootMotion="false">
+			<Notify name="AnimEnd" isEnd="true"/>
 		</AnimationSequenceDefinition>
 	</AnimationSetDefinition>
-
+	
+	
 	<AnimationSetDefinition  id="SkeletonAnimations">
 		<AnimationSequenceDefinition id="Idle"     animation="Data/Mesh/Skeleton/SK_Skeleton_Idle" />
 		<AnimationSequenceDefinition id="Walk"     animation="Data/Mesh/Skeleton/SK_Skeleton_Walk" />
@@ -38,6 +50,7 @@
 		</AnimationSequenceDefinition>
 	</AnimationSetDefinition>
 
+	
 	<AnimationSetDefinition  id="SkeletonArcherAnimations">
 		<AnimationSequenceDefinition id="Idle"   animation="Data/Mesh/SkeletonArcher/SK_SkeletonArcher_Idle" />
 		<AnimationSequenceDefinition id="Walk"   animation="Data/Mesh/SkeletonArcher/SK_SkeletonArcher_Walk" />
@@ -50,18 +63,20 @@
 		</AnimationSequenceDefinition>
 	</AnimationSetDefinition>
 
+	
 	<AnimationSetDefinition  id="GoatDemonAnimations">
 		<AnimationSequenceDefinition id="Idle"   animation="Data/Mesh/GoatDemon/SK_GoatDemon_Idle" />
 		<AnimationSequenceDefinition id="Walk"   animation="Data/Mesh/GoatDemon/SK_GoatDemon_Walk" />
 		<AnimationSequenceDefinition id="Attack" animation="Data/Mesh/GoatDemon/SK_GoatDemon_MagicAttack">
-			<Notify name="AnimEnd" isEnd="true" />
+			<Notify name="AOEWarning" time="0.2" />
 			<Notify name="AOESpawn" time="1.2" />
+			<Notify name="AnimEnd" isEnd="true" />
 		</AnimationSequenceDefinition>
 		<AnimationSequenceDefinition id="Death"    animation="Data/Mesh/GoatDemon/SK_GoatDemon_Death">
 			<Notify name="AnimEnd"  isEnd="true" />
 		</AnimationSequenceDefinition>
 	</AnimationSetDefinition>
-
+	
 	<AnimationSetDefinition  id="PriestAnimations">
 		<AnimationSequenceDefinition id="Idle"   animation="Data/Mesh/Priest/SK_Priest_Idle" />
 		<AnimationSequenceDefinition id="Walk"   animation="Data/Mesh/Priest/SK_Priest_Walk" />
@@ -73,7 +88,6 @@
 			<Notify name="AnimEnd"  isEnd="true" />
 		</AnimationSequenceDefinition>
 	</AnimationSetDefinition>
-
 	<AnimationSetDefinition  id="HornedDemonAnimations">
 		<AnimationSequenceDefinition id="Idle"   animation="Data/Mesh/HornedDemon/SK_HornedDemon_Idle" />
 		<AnimationSequenceDefinition id="Walk"   animation="Data/Mesh/HornedDemon/SK_HornedDemon_Walk" />
@@ -85,7 +99,6 @@
 			<Notify name="AnimEnd"  isEnd="true" />
 		</AnimationSequenceDefinition>
 	</AnimationSetDefinition>
-
 	<AnimationSetDefinition  id="SummonerAnimations">
 		<AnimationSequenceDefinition id="Idle"   animation="Data/Mesh/Summoner/SK_Summoner_Idle" />
 		<AnimationSequenceDefinition id="Attack" animation="Data/Mesh/Summoner/SK_Summoner_Attack">
@@ -95,4 +108,22 @@
 			<Notify name="AnimEnd"  isEnd="true" />
 		</AnimationSequenceDefinition>
 	</AnimationSetDefinition>
+
+	<AnimationSetDefinition id="SkeletonHeavyAnimations">
+		<AnimationSequenceDefinition id="Idle"     animation="Data/Mesh/SkeletonHeavy/SK_SkeletonHeavy_Idle"     rootMotion="false" />
+		<AnimationSequenceDefinition id="Walk"     animation="Data/Mesh/SkeletonHeavy/SK_SkeletonHeavy_Walk"     rootMotion="false" />
+		<AnimationSequenceDefinition id="Run"      animation="Data/Mesh/SkeletonHeavy/SK_SkeletonHeavy_Run"      rootMotion="false" />
+		<AnimationSequenceDefinition id="HitReact" animation="Data/Mesh/SkeletonHeavy/SK_SkeletonHeavy_HitReact" rootMotion="false">
+			<Notify name="AnimEnd" isEnd="true" />
+		</AnimationSequenceDefinition>
+		<AnimationSequenceDefinition id="Death"    animation="Data/Mesh/SkeletonHeavy/SK_SkeletonHeavy_Death"    rootMotion="false">
+			<Notify name="AnimEnd" isEnd="true" />
+		</AnimationSequenceDefinition>
+		<AnimationSequenceDefinition id="Charge"   animation="Data/Mesh/SkeletonHeavy/SK_SkeletonHeavy_Charge"   rootMotion="false">
+			<Notify name="ChargeStart" time="0.6" />
+			<Notify name="ChargeEnd" time="1.0" />
+			<Notify name="AnimEnd" isEnd="true" />
+		</AnimationSequenceDefinition>
+	</AnimationSetDefinition>
+
 </Definitions>

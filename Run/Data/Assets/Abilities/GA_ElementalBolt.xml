@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="def58d55-d235-4e84-96da-44aba613a05a" name="Projectile Cast" version="1">
+    <GameplayAbilityDefinition tag="Ability.Projectile.Cast" type="Configured" cooldownDuration="1.03" cooldownTag="Cooldown.Projectile.Cast" animationTrigger="ProjectileCastingTrigger" canBeCanceled="true" allowMovementWhileCasting="true">
+        <Actions>
+            <Projectile spawnEvent="SpawnProjectile" projectileId="PlayerProjectile" cueTag="GameplayCue.VFX.WindProjectile" spawnMode="Event" projectileCount="1" spreadAngleDegrees="30" maxDirectHitsPerTarget="1" maxImpactsPerVolley="1">
+                <OnHit>
+                    <ApplyEffect effectId="PhysicalDamage"/>
+                </OnHit>
+                <ElementOverrides>
+                    <Element tag="Element.Fire" cueTag="GameplayCue.VFX.FireProjectile">
+                        <OnHit>
+                            <ApplyEffect effectId="FireDamage"/>
+                        </OnHit>
+                        <OnImpact>
+                            <AOE radius="2.5" cueTag="GameplayCue.VFX.FireAOE">
+                                <OnHit>
+                                    <ApplyEffect effectId="FireDamage"/>
+                                </OnHit>
+                            </AOE>
+                        </OnImpact>
+                    </Element>
+                    <Element tag="Element.Poison" cueTag="GameplayCue.VFX.PoisonProjectile">
+                        <OnHit>
+                            <ApplyEffect effectId="PoisonDamage"/>
+                        </OnHit>
+                    </Element>
+                    <Element tag="Element.Lightning" cueTag="GameplayCue.VFX.LightningProjectile">
+                        <OnHit>
+                            <ApplyEffect effectId="LightningDamage"/>
+                        </OnHit>
+                    </Element>
+                    <Element tag="Element.Frost" cueTag="GameplayCue.VFX.FrostProjectile">
+                        <OnHit>
+                            <ApplyEffect effectId="FrostDamage"/>
+                        </OnHit>
+                    </Element>
+                    <Element tag="Element.Wind" cueTag="GameplayCue.VFX.WindProjectile">
+                        <OnHit>
+                            <ApplyEffect effectId="WindDamage"/>
+                        </OnHit>
+                    </Element>
+                </ElementOverrides>
+            </Projectile>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

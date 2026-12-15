@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AnimationGraphAsset version="1" id="cbb05a02-b62a-4592-aeb0-f1600ee81e03" name="Skeleton Heavy">
+	<AnimationGraphDefinition id="SkeletonHeavyAnimGraph">
+		<Parameters>
+			<Parameter id="Speed"           type="float" default="0.0" />
+			<Parameter id="HitReactTrigger" type="trigger" />
+			<Parameter id="DeathTrigger"    type="trigger" />
+			<Parameter id="ChargeTrigger"   type="trigger" />
+		</Parameters>
+
+		<States>
+			<State id="Idle" loop="true" defaultState="true">
+				<Transition to="Death" blendDuration="0.10">
+					<Condition param="DeathTrigger" op="Triggered" />
+				</Transition>
+				<Transition to="HitReact" blendDuration="0.05">
+					<Condition param="HitReactTrigger" op="Triggered" />
+				</Transition>
+				<Transition to="Charge" blendDuration="0.05">
+					<Condition param="ChargeTrigger" op="Triggered" />
+				</Transition>
+
+				<Transition to="Walk" blendDuration="0.12">
+					<Condition param="Speed" op="Greater" value="0.1" />
+					<Condition param="Speed" op="LessOrEqual" value="3.0" />
+				</Transition>
+				<Transition to="Run" blendDuration="0.12">
+					<Condition param="Speed" op="Greater" value="3.0" />
+				</Transition>
+			</State>
+
+			<State id="Walk" loop="true">
+				<Transition to="Death" blendDuration="0.10">
+					<Condition param="DeathTrigger" op="Triggered" />
+				</Transition>
+				<Transition to="HitReact" blendDuration="0.05">
+					<Condition param="HitReactTrigger" op="Triggered" />
+				</Transition>
+				<Transition to="Charge" blendDuration="0.05">
+					<Condition param="ChargeTrigger" op="Triggered" />
+				</Transition>
+
+				<Transition to="Idle" blendDuration="0.12">
+					<Condition param="Speed" op="LessOrEqual" value="0.1" />
+				</Transition>
+				<Transition to="Run" blendDuration="0.12">
+					<Condition param="Speed" op="Greater" value="3.0" />
+				</Transition>
+			</State>
+
+			<State id="Run" loop="true">
+				<Transition to="Death" blendDuration="0.10">
+					<Condition param="DeathTrigger" op="Triggered" />
+				</Transition>
+				<Transition to="HitReact" blendDuration="0.05">
+					<Condition param="HitReactTrigger" op="Triggered" />
+				</Transition>
+				<Transition to="Charge" blendDuration="0.05">
+					<Condition param="ChargeTrigger" op="Triggered" />
+				</Transition>
+
+				<Transition to="Idle" blendDuration="0.12">
+					<Condition param="Speed" op="LessOrEqual" value="0.1" />
+				</Transition>
+				<Transition to="Walk" blendDuration="0.12">
+					<Condition param="Speed" op="Greater" value="0.1" />
+					<Condition param="Speed" op="LessOrEqual" value="3.0" />
+				</Transition>
+			</State>
+
+			<State id="Charge" loop="false">
+				<Transition to="Death" blendDuration="0.10">
+					<Condition param="DeathTrigger" op="Triggered" />
+				</Transition>
+				<Transition to="HitReact" blendDuration="0.05">
+					<Condition param="HitReactTrigger" op="Triggered" />
+				</Transition>
+
+				<Transition to="Idle" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="LessOrEqual" value="0.1" />
+				</Transition>
+				<Transition to="Walk" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="Greater" value="0.1" />
+					<Condition param="Speed" op="LessOrEqual" value="3.0" />
+				</Transition>
+				<Transition to="Run" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="Greater" value="3.0" />
+				</Transition>
+			</State>
+
+			<State id="HitReact" loop="false">
+				<Transition to="Death" blendDuration="0.10">
+					<Condition param="DeathTrigger" op="Triggered" />
+				</Transition>
+
+				<Transition to="Idle" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="LessOrEqual" value="0.1" />
+				</Transition>
+				<Transition to="Walk" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="Greater" value="0.1" />
+					<Condition param="Speed" op="LessOrEqual" value="3.0" />
+				</Transition>
+				<Transition to="Run" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="Greater" value="3.0" />
+				</Transition>
+			</State>
+
+			<State id="Death" loop="false" />
+		</States>
+	</AnimationGraphDefinition>
+</AnimationGraphAsset>

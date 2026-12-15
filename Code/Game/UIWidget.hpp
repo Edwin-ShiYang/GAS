@@ -11,7 +11,7 @@ class UIWidget
 {
 public:
     UIWidget()  = default;
-    ~UIWidget() = default;
+    virtual ~UIWidget() = default;
 
     virtual void Render() const;
 };

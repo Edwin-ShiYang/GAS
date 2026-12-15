@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="e89b9507-dcb5-48c1-becd-f5c43bc4f1e6" name="GE_Buff_Armor">
+    <GameplayEffectDefinition id="Buff_Armor" durationPolicy="Instant">
+        <Modifier attributeName="Armor" operation="Add" magnitude="15.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

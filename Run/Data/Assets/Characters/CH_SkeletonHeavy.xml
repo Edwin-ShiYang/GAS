@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CharacterAsset version="1" id="619a9fdf-1e21-4f0f-9999-117ef5640221" name="CH_SkeletonHeavy">
+	<CharacterDefinition id="SkeletonHeavy" factionTag="Faction.Enemy" primaryAbilityAsset="1f4d9158-c0ae-4117-8b72-77e06fac913d" skeletalMesh="SK_SkeletonHeavy" animationSet="SkeletonHeavyAnimations" animationGraph="SkeletonHeavyAnimGraph" asc="SkeletonHeavyASC">
+		<HitReact enabled="true" interruptPolicy="Always" minIntervalSeconds="0.25" recoverySeconds="0.20" animationTrigger="HitReactTrigger" cueTag="GameplayCue.VFX.HitImpact" reactToPeriodicDamage="false"/>
+		<AI aiEnabled="true" sightRadius="20.0" attackRange="4.5" combatDistance="4.0" resumeDistance="4.5" slowdownDistance="1.0"/>
+		<Physics runSpeed="1.5" turnSpeed="180.0" physicsRadius="1.0" physicsHeight="1.8"/>
+		<Weapon id="Shield"/>
+	</CharacterDefinition>
+</CharacterAsset>

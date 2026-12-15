@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="2b9e1fe1-f5c2-405d-b09d-20813a20a616" name="GE_Buff_AttackPower">
+    <GameplayEffectDefinition id="Buff_AttackPower" durationPolicy="Instant">
+        <Modifier attributeName="AttackPower" operation="Add" magnitude="10.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

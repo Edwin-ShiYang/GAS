@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParticleEffectAsset version="1" id="31a6a9d1-f661-4d9e-8f58-d3e2f7d4d8ab" name="Critical Hit Impact">
+    <Layer name="Sparks" burstCount="48"
+           offset="0,0,1"
+           motionMode="Directional"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0"
+           yawRange="-16,16"
+           pitchRange="-20,20"
+           rollRange="0,360"
+           speedRange="2,5"
+           lifetimeRange="0.25,0.4"
+           startSizeRange="0.18,0.3"
+           endSizeRange="0.035,0.08"
+           rotationDegreesRange="0,0"
+           angularVelocityRange="0,0"
+           sizeAspect="1,1"
+           billboardType="FULL_FACING"
+           startColor="255,245,155,255"
+           endColor="255,166,36,0"
+           texturePath="Data/Textures/VFX/PolygonParticles_Sparkle.png"
+           blendMode="ADDITIVE"
+           emissiveIntensity="8"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024"/>
+</ParticleEffectAsset>

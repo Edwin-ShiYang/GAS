@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="5cfdd29a-782d-4ddd-be64-42ef4306d713" name="GE_Damage_Wind">
+    <GameplayEffectDefinition id="WindDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.CanTriggerOnHit" />
+            <Tag name="Effect.CanCrit" />
+            <Tag name="Effect.CanLifeSteal" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-20.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

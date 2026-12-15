@@ -1,31 +1,34 @@
 #pragma once
 
 //-----------------------------------------------------------------------------------------------
+#include "Game/ParticleEffectInstance.hpp"
+
 #include "Engine/AbilitySystem/GameplayCueNotify_Actor.hpp"
+#include "Engine/GameFramework/ActorHandle.hpp"
 
 //-----------------------------------------------------------------------------------------------
-class ParticleEmitter;
+class Game;
+class Projectile;
 
 //-----------------------------------------------------------------------------------------------
 class GameplayCue_FireProjectile : public GameplayCueNotify_Actor
 {
 public:
-    GameplayCue_FireProjectile()  = default;
-    ~GameplayCue_FireProjectile() = default;
+    GameplayCue_FireProjectile() = default;
+    ~GameplayCue_FireProjectile() override = default;
 
     void Update() override;
     void WhileActive( Actor* targetActor, GameplayCueParameters const& params ) override;
     void OnRemove( Actor* targetActor, GameplayCueParameters const& params ) override;
 
 private:
-    void StartFireProjectile( GameplayCueParameters const& params );
-    void StopFireProjectile();
+    void StopProjectileEffect();
 
 private:
-    Actor*           m_projectile   = nullptr;
-    ParticleEmitter* m_coreEmitter  = nullptr;
-    ParticleEmitter* m_flameEmitter = nullptr;
-    ParticleEmitter* m_sparkEmitter = nullptr;
-    ParticleEmitter* m_smokeEmitter = nullptr;
-    bool             m_isActive     = false;
+    ParticleEffectAttachment m_effect;
+    Projectile const*        m_projectile       = nullptr;
+    Game const*              m_projectileGame   = nullptr;
+    ActorHandle              m_projectileHandle = ActorHandle::INVALID;
+    ParticleSystem*          m_particles        = nullptr;
+    bool                     m_isActive         = false;
 };

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="6f5e14a6-b13f-437a-a9a4-c4f7b99c1d63" name="GE_Enchant_Frost">
+    <GameplayEffectDefinition id="WeaponEnchantFrost" durationPolicy="Infinite" grantedTag="Buff.WeaponEnchant.Frost" gameplayCueTag="GameplayCue.VFX.WeaponFrost">
+        <RemoveGameplayEffectsWithGrantedTags>
+            <Tag name="Buff.WeaponEnchant.Fire" />
+            <Tag name="Buff.WeaponEnchant.Poison" />
+            <Tag name="Buff.WeaponEnchant.Lightning" />
+            <Tag name="Buff.WeaponEnchant.Frost" />
+            <Tag name="Buff.WeaponEnchant.Wind" />
+        </RemoveGameplayEffectsWithGrantedTags>
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

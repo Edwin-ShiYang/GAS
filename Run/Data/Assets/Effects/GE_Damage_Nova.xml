@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="500c0a14-300e-42e5-8cb3-3937e493e2ff" name="GE_Damage_Nova">
+    <GameplayEffectDefinition id="PlayerAOECastDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.CanTriggerOnHit" />
+            <Tag name="Effect.CanCrit" />
+            <Tag name="Effect.CanLifeSteal" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-30.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

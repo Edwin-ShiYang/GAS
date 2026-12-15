@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="3c00f81d-3abc-47c1-823b-f8603812567e" name="Shockwave" version="1">
+    <GameplayAbilityDefinition tag="Ability.Shockwave" type="Configured" cooldownDuration="5.0" cooldownTag="Cooldown.Shockwave" animationTrigger="ProjectileCastingTrigger" canBeCanceled="true" allowMovementWhileCasting="true">
+        <Actions>
+            <AOE warningMode="Time" warningTime="0" warningEvent="Activate" executeMode="Time" executeTime="0.3" executeEvent="AnimEnd" center="Self" centerTracking="Follow" radius="3.5" cueTag="GameplayCue.VFX.WindAOE" knockbackDistance="2.0" knockbackDuration="0.25" knockbackInterruptAbilities="true">
+                <OnHit>
+                    <ApplyEffect effectId="PlayerShockwaveDamage"/>
+                </OnHit>
+            </AOE>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+            <Tag name="State.Displaced"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

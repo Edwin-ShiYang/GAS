@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParticleEffectAsset version="1" id="b37763b5-f3f3-44b8-a8b5-caf2c5f4a6b7" name="Heavy Hit Impact">
+    <Layer name="Sparks" burstCount="32"
+           offset="0,0,1"
+           motionMode="Directional"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0"
+           yawRange="-16,16"
+           pitchRange="-20,20"
+           rollRange="0,360"
+           speedRange="2,5"
+           lifetimeRange="0.25,0.4"
+           startSizeRange="0.12,0.2"
+           endSizeRange="0.02,0.05"
+           rotationDegreesRange="0,0"
+           angularVelocityRange="0,0"
+           sizeAspect="1,1"
+           billboardType="FULL_FACING"
+           startColor="255,210,140,255"
+           endColor="255,60,20,0"
+           texturePath="Data/Textures/VFX/PolygonParticles_Sparkle.png"
+           blendMode="ADDITIVE"
+           emissiveIntensity="6"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024"/>
+</ParticleEffectAsset>

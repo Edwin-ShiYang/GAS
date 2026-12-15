@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="d275a4e7-1c1b-44f4-9686-0bf9a78f2c89" name="GE_Damage_Shockwave">
+    <GameplayEffectDefinition id="PlayerShockwaveDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.CanTriggerOnHit" />
+            <Tag name="Effect.CanCrit" />
+            <Tag name="Effect.CanLifeSteal" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-10.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="21f62f39-1933-4c6c-a737-6946a0d2cf51" name="Enemy AOE Cast" version="1">
+    <GameplayAbilityDefinition tag="Ability.AOE.EnemyCast" type="Configured" cooldownDuration="2.0" cooldownTag="Cooldown.AOE.EnemyCast" animationTrigger="AOETrigger">
+        <Actions>
+            <AOE warningEvent="AOEWarning" executeTime="1.2" center="Target" radius="2.5" cueTag="GameplayCue.VFX.FireAOE" warningMode="Event" executeMode="Time" executeEvent="AnimEnd">
+                <OnHit>
+                    <ApplyEffect effectId="EnemyAOEDamage"/>
+                </OnHit>
+            </AOE>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

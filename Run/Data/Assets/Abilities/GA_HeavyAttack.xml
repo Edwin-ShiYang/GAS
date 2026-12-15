@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="3348f680-b5cf-4a3f-853e-5abe55cf31d9" name="Heavy Attack" version="1">
+    <GameplayAbilityDefinition tag="Ability.Melee.HeavyAttack" type="Configured" cooldownDuration="1.30" cooldownTag="Cooldown.Melee.HeavyAttack" animationTrigger="HeavyAttackTrigger" canBeCanceled="true" allowAutoCast="false">
+        <Actions>
+            <Melee startEvent="HitStart" endEvent="HitEnd" range="3" angleDegrees="60" startMode="Event" endMode="Event" startTime="0.34999999" endTime="0.60000002">
+                <OnHit>
+                    <ApplyEffect effectId="PlayerHeavyDamage"/>
+                </OnHit>
+            </Melee>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParticleEffectAsset version="1" id="9b863df1-3a8d-41d4-ae0d-0eb1f82b32d6" name="Poison AOE">
+    <Parameters recipe="Area">
+        <Param name="referenceRadius" type="float" value="2.5" />
+    </Parameters>
+    <Layer name="Mist" burstCount="1"
+           offset="0,0,0.04"
+           motionMode="Radial"
+           renderMode="GroundPlane"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0"
+           spawnRadiusRange="0,0"
+           radialSpeedRange="0,0"
+           tangentialSpeedRange="0,0"
+           verticalSpeedRange="0,0"
+           speedRange="0,0"
+           lifetimeRange="2.1,2.1"
+           startSizeRange="3.7,3.7"
+           endSizeRange="4.5,4.5"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-3,3"
+           attractionStrength="0"
+           sizeAspect="1,1"
+           billboardType="FULL_FACING"
+           startColor="100,140,75,255"
+           endColor="55,85,35,255"
+           texturePath="Data/Textures/VFX/PoisonCloudParticle.png"
+           blendMode="ALPHA"
+           emissiveIntensity="0.8"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.58"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="1.12"/>
+            <Key time="1" value="1.22"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="100,140,75,255"/>
+            <Key time="0.45" value="80,125,55,255"/>
+            <Key time="1" value="55,85,35,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.06" value="0.55"/>
+            <Key time="0.16" value="0.75"/>
+            <Key time="0.55" value="0.6"/>
+            <Key time="0.8" value="0.3"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Patch" burstCount="5"
+           offset="0,0,0.045"
+           motionMode="Radial"
+           renderMode="GroundPlane"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0"
+           spawnRadiusRange="0.25,0.8"
+           radialSpeedRange="0.02,0.06"
+           tangentialSpeedRange="-0.04,0.04"
+           verticalSpeedRange="0,0"
+           speedRange="0,0"
+           lifetimeRange="2.1,2.1"
+           startSizeRange="2.2,2.8"
+           endSizeRange="2.7,3.4"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-6,6"
+           attractionStrength="0"
+           sizeAspect="1,1"
+           billboardType="FULL_FACING"
+           startColor="100,140,75,255"
+           endColor="55,85,35,255"
+           texturePath="Data/Textures/VFX/PoisonCloudParticle.png"
+           blendMode="ALPHA"
+           emissiveIntensity="0.8"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.58"/>
+            <Key time="0.1" value="0.9"/>
+            <Key time="0.3" value="1.12"/>
+            <Key time="1" value="1.22"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="100,140,75,255"/>
+            <Key time="0.45" value="80,125,55,255"/>
+            <Key time="1" value="55,85,35,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.08" value="0.35"/>
+            <Key time="0.2" value="0.55"/>
+            <Key time="0.55" value="0.4"/>
+            <Key time="0.8" value="0.2"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Puff" burstCount="1"
+           offset="0,0,0.05"
+           motionMode="Radial"
+           renderMode="GroundPlane"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0"
+           spawnRadiusRange="0,0"
+           radialSpeedRange="0,0"
+           tangentialSpeedRange="0,0"
+           verticalSpeedRange="0,0"
+           speedRange="0,0"
+           lifetimeRange="0.32,0.36"
+           startSizeRange="1.4,1.7"
+           endSizeRange="2.2,2.6"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-3,3"
+           attractionStrength="0"
+           sizeAspect="1,1"
+           billboardType="FULL_FACING"
+           startColor="175,225,100,255"
+           endColor="100,150,45,255"
+           texturePath="Data/Textures/VFX/PoisonCloudParticle.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.4"/>
+            <Key time="0.25" value="0.95"/>
+            <Key time="1" value="1.55"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="175,225,100,255"/>
+            <Key time="0.4" value="145,200,65,255"/>
+            <Key time="1" value="100,150,45,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0"/>
+            <Key time="0.15" value="0.9"/>
+            <Key time="0.55" value="0.45"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Droplets" burstCount="16"
+           offset="0,0,0.2"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.16"
+           spawnRadiusRange="0.08,0.22"
+           radialSpeedRange="2.4,4.1"
+           tangentialSpeedRange="0,0"
+           verticalSpeedRange="0.55,0.85"
+           speedRange="0,0"
+           lifetimeRange="0.28,0.43"
+           startSizeRange="0.12,0.23"
+           endSizeRange="0.03,0.05"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="0,0"
+           attractionStrength="0"
+           sizeAspect="0.65,1"
+           billboardType="FULL_FACING"
+           startColor="190,225,80,255"
+           endColor="115,180,48,255"
+           texturePath="Data/Textures/VFX/PolygonParticles_Bubble_02.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.05"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.5"/>
+            <Key time="0.15" value="1"/>
+            <Key time="0.55" value="0.6"/>
+            <Key time="1" value="0.12"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="190,225,80,255"/>
+            <Key time="0.4" value="165,215,65,255"/>
+            <Key time="1" value="115,180,48,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="1"/>
+            <Key time="0.4" value="0.9"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Bubbles Burst" burstCount="4"
+           offset="0,0,0.38"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.12"
+           spawnRadiusRange="0.4,2.05"
+           radialSpeedRange="0.02,0.1"
+           tangentialSpeedRange="-0.06,0.06"
+           verticalSpeedRange="0.28,0.53"
+           speedRange="0,0"
+           lifetimeRange="0.67,0.92"
+           startSizeRange="0.38,0.62"
+           endSizeRange="0,0"
+           rotationDegreesRange="0,0"
+           angularVelocityRange="0,0"
+           attractionStrength="0"
+           sizeAspect="1,1"
+           billboardType="FULL_FACING"
+           startColor="180,225,70,255"
+           endColor="105,150,40,255"
+           texturePath="Data/Textures/VFX/PolygonParticles_Bubble.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.08"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.3"/>
+            <Key time="0.16" value="0.78"/>
+            <Key time="0.58" value="1"/>
+            <Key time="0.8" value="1.12"/>
+            <Key time="0.91" value="0.96"/>
+            <Key time="1" value="0"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="180,225,70,255"/>
+            <Key time="0.6" value="155,215,58,255"/>
+            <Key time="1" value="105,150,40,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0.45"/>
+            <Key time="0.1" value="1"/>
+            <Key time="0.8" value="1"/>
+            <Key time="0.92" value="0.9"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Bubbles Rate" burstCount="0"
+           offset="0,0,0.38"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0,0.12"
+           spawnRadiusRange="0.4,2.05"
+           radialSpeedRange="0.02,0.1"
+           tangentialSpeedRange="-0.06,0.06"
+           verticalSpeedRange="0.28,0.53"
+           speedRange="0,0"
+           lifetimeRange="0.67,0.92"
+           startSizeRange="0.38,0.62"
+           endSizeRange="0,0"
+           rotationDegreesRange="0,0"
+           angularVelocityRange="0,0"
+           attractionStrength="0"
+           sizeAspect="1,1"
+           billboardType="FULL_FACING"
+           startColor="180,225,70,255"
+           endColor="105,150,40,255"
+           texturePath="Data/Textures/VFX/PolygonParticles_Bubble.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.08"
+           spawnRate="12"
+           emissionDuration="1.1"
+           maxParticles="4096"
+           maxSpawnPerUpdate="1024">
+        <SizeOverLifetime>
+            <Key time="0" value="0.3"/>
+            <Key time="0.16" value="0.78"/>
+            <Key time="0.58" value="1"/>
+            <Key time="0.8" value="1.12"/>
+            <Key time="0.91" value="0.96"/>
+            <Key time="1" value="0"/>
+        </SizeOverLifetime>
+        <ColorOverLifetime>
+            <Key time="0" value="180,225,70,255"/>
+            <Key time="0.6" value="155,215,58,255"/>
+            <Key time="1" value="105,150,40,255"/>
+        </ColorOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="0.45"/>
+            <Key time="0.1" value="1"/>
+            <Key time="0.8" value="1"/>
+            <Key time="0.92" value="0.9"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+</ParticleEffectAsset>

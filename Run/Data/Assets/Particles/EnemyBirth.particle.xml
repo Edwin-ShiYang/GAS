@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParticleEffectAsset version="1" id="686c2c0c-6286-4550-a539-08233772106d" name="Enemy Birth">
+    <Layer name="Smoke" burstCount="10"
+           offset="0,0,0"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0.15,0.31"
+           spawnRadiusRange="0.14,0.54"
+           radialSpeedRange="0.1,0.3"
+           tangentialSpeedRange="-0.15,0.15"
+           verticalSpeedRange="0.34,0.67"
+           speedRange="2,5"
+           lifetimeRange="0.44,0.78"
+           startSizeRange="0.42,0.58"
+           endSizeRange="0.67,0.91"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-40,40"
+           attractionStrength="0"
+           sizeAspect="1.12,0.8"
+           billboardType="FULL_FACING"
+           startColor="82,42,115,142"
+           endColor="50,23,79,132"
+           texturePath="Data/Textures/VFX/SmokeParticle.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1"
+           maxParticles="10"
+           maxSpawnPerUpdate="10">
+        <AlphaOverLifetime>
+            <Key time="0" value="0.48"/>
+            <Key time="0.15" value="1"/>
+            <Key time="0.52" value="0.62"/>
+            <Key time="1" value="0"/>
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Sparks" burstCount="7"
+           offset="0,0,0"
+           motionMode="Radial"
+           renderMode="Billboard"
+           spawnOffsetXRange="0,0"
+           spawnOffsetYRange="0,0"
+           spawnOffsetZRange="0.13,0.29"
+           spawnRadiusRange="0.11,0.48"
+           radialSpeedRange="0.12,0.31"
+           tangentialSpeedRange="-0.1,0.1"
+           verticalSpeedRange="0.95,1.7"
+           speedRange="2,5"
+           lifetimeRange="0.27,0.59"
+           startSizeRange="0.075,0.15"
+           endSizeRange="0.025,0.06"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-75,75"
+           attractionStrength="0"
+           sizeAspect="1,1"
+           billboardType="FULL_FACING"
+           startColor="219,187,255,210"
+           endColor="169,125,229,0"
+           texturePath="Data/Textures/VFX/PolygonParticles_Sparkle.png"
+           blendMode="ADDITIVE"
+           emissiveIntensity="1.2"
+           maxParticles="7"
+           maxSpawnPerUpdate="7"/>
+</ParticleEffectAsset>

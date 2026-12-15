@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="3e749bef-4a0d-4a84-be49-56700e98c9fc" name="Frost Bolt" version="1">
+    <GameplayAbilityDefinition tag="Ability.FrostBolt" type="Configured" cooldownDuration="1.5" cooldownTag="Cooldown.FrostBolt" animationTrigger="ProjectileCastingTrigger" canBeCanceled="true" allowMovementWhileCasting="true">
+        <Actions>
+            <Projectile spawnMode="Event" spawnEvent="SpawnProjectile" projectileId="PlayerProjectile" cueTag="GameplayCue.VFX.FrostProjectile" pierceCount="1">
+                <OnHit>
+                    <ApplyEffect effectId="FrostDamage"/>
+                </OnHit>
+            </Projectile>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

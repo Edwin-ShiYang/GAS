@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="eb08659c-c27d-4ace-9f66-3b1c8165cb03" name="GE_Chill">
+    <GameplayEffectDefinition id="Frost" gameplayCueTag="GameplayCue.VFX.Frost" durationPolicy="Duration" grantedTag="State.Chilled" durationSeconds="4.0" stackingType="AggregateByTarget" stackLimitCount="1" stackDurationRefreshPolicy="RefreshOnSuccessfulApplication" stackExpirationPolicy="ClearEntireStack">
+        <Modifier attributeName="MovementSpeed" operation="Multiply" magnitude="0.6" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

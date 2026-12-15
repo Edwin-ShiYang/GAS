@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilitySystemComponentAsset version="1" id="5daa6d03-13b4-4830-92fa-59d48bea9f39" name="ASC_Summoner">
+	<AbilitySystemComponentDefinition name="SummonerASC">
+		<AttributeSet>
+			<Attribute name="Health" value="50.0"/>
+			<Attribute name="MaxHealth" value="50.0"/>
+			<Attribute name="MovementSpeed" value="0.0"/>
+			<Attribute name="AttackPower" value="100.0"/>
+			<Attribute name="Armor" value="0.0"/>
+		</AttributeSet>
+		<GrantedAbilities>
+			<GrantedAbility tag="Ability.Summon.Skeletons"/>
+			<GrantedAbility tag="Ability.Death"/>
+		</GrantedAbilities>
+	</AbilitySystemComponentDefinition>
+</AbilitySystemComponentAsset>

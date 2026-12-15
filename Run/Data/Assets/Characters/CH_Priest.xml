@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CharacterAsset version="1" id="8f233c84-7ce4-406a-a7f9-c7b8d17898ec" name="CH_Priest">
+	<CharacterDefinition id="Priest" factionTag="Faction.Enemy" primaryAbilityAsset="a2885ac6-fb1d-4ce3-8db3-f9a3b94ee0b2" skeletalMesh="SK_Priest" animationSet="PriestAnimations" animationGraph="PriestAnimGraph" asc="PriestASC" projectileSpawnOffset="1.24, -0.13, 1.05">
+		<HitReact enabled="true" interruptPolicy="Never" minIntervalSeconds="0.25" recoverySeconds="0.20" animationTrigger="" cueTag="GameplayCue.VFX.HitImpact" reactToPeriodicDamage="false"/>
+		<AI aiEnabled="true" sightRadius="20.0" attackRange="5.0" combatDistance="4.3" resumeDistance="5.0" slowdownDistance="1.0"/>
+		<Physics runSpeed="1.0f" turnSpeed="180.0" physicsRadius="1.0" physicsHeight="1.0"/>
+		<Weapon id="PriestHat"/>
+	</CharacterDefinition>
+</CharacterAsset>

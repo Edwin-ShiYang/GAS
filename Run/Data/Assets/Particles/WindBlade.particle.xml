@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParticleEffectAsset version="1" id="13bd4d3f-5c7f-4a36-afde-ab0ffd11c691" name="Wind Blade">
+    <Parameters recipe="WindBlade">
+        <Param name="glowLayer" type="string" value="Glow" />
+        <Param name="bodyLayer" type="string" value="Body" />
+        <Param name="wakeLayer" type="string" value="Wake" />
+        <Param name="canvasScale" type="float" value="3.8" />
+        <Param name="bodyHeadingOffset" type="float" value="180" />
+        <Param name="tipDepth" type="float" value="0.48" />
+        <Param name="tipSpan" type="float" value="0.92" />
+        <Param name="maxWakeFadeSeconds" type="float" value="0.052" />
+        <Param name="wakeTravelScale" type="float" value="0.7" />
+        <Param name="wakePeriodFraction" type="float" value="0.5" />
+        <Param name="maxWakeFrequency" type="float" value="60" />
+        <Param name="wispHeadingOffset" type="float" value="7" />
+        <Param name="wispOffset" type="float" value="0.36" />
+    </Parameters>
+    <Layer name="Glow"
+           offset="0,0,0"
+           burstCount="1"
+           renderMode="GroundPlane"
+           useLocalSpace="true"
+           speedRange="0,0"
+           rotationDegreesRange="0,0"
+           startSizeRange="1,1"
+           endSizeRange="1,1"
+           sizeAspect=".76,1.12"
+           lifetimeRange="1,1"
+           maxParticles="1"
+           maxSpawnPerUpdate="1"
+           startColor="255,223,154,84"
+           endColor="255,223,154,84"
+           emissiveIntensity=".55"
+           texturePath="Data/Textures/VFX/WindBlade_Crescent.png"
+           blendMode="ALPHA"/>
+    <Layer name="Body"
+           offset="0,0,0"
+           burstCount="1"
+           renderMode="GroundPlane"
+           useLocalSpace="true"
+           speedRange="0,0"
+           rotationDegreesRange="0,0"
+           startSizeRange="1,1"
+           endSizeRange="1,1"
+           sizeAspect=".58,1"
+           lifetimeRange="1,1"
+           maxParticles="1"
+           maxSpawnPerUpdate="1"
+           startColor="255,243,210,190"
+           endColor="255,243,210,190"
+           emissiveIntensity=".85"
+           texturePath="Data/Textures/VFX/WindBlade_Crescent.png"/>
+    <Layer name="Wake"
+           offset="0,0,0"
+           burstCount="1"
+           renderMode="GroundPlane"
+           speedRange="0,0"
+           startSizeRange="1,1"
+           endSizeRange="1,1"
+           sizeAspect="1.16,.135"
+           lifetimeRange="1,1"
+           maxParticles="1"
+           maxSpawnPerUpdate="1"
+           startColor="255,239,202,154"
+           endColor="255,239,202,154"
+           blendMode="ALPHA"
+           emissiveIntensity=".42"
+           texturePath="Data/Textures/VFX/smoke_08_a.png"
+           rotationDegreesRange="0,0">
+        <SizeOverLifetime>
+            <Key time="0" value="1" />
+            <Key time="1" value=".35" />
+        </SizeOverLifetime>
+        <AlphaOverLifetime>
+            <Key time="0" value="1" />
+            <Key time="1" value="0" />
+        </AlphaOverLifetime>
+    </Layer>
+</ParticleEffectAsset>

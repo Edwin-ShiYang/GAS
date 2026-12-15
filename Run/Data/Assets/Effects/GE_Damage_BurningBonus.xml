@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="1dffc5f0-3706-4b1a-8010-fe1f6d7aac58" name="GE_Damage_BurningBonus">
+    <GameplayEffectDefinition id="BurningBonusDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+        </EffectTags>
+        <ApplicationRequiredTags>
+            <Tag name="State.Burning" />
+        </ApplicationRequiredTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-15.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

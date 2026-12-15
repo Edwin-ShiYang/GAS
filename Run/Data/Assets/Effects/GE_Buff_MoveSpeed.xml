@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="665526b8-aa7d-4dce-b463-e224e3a3c89f" name="GE_Buff_MoveSpeed">
+    <GameplayEffectDefinition id="Buff_MoveSpeed" durationPolicy="Instant">
+        <Modifier attributeName="MovementSpeed" operation="Add" magnitude="0.25" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

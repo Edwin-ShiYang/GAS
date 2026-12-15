@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="79ce1d33-9275-4348-b38c-9c3e68ede207" name="Fire Breath" version="1">
+    <GameplayAbilityDefinition tag="Ability.Breath.Fire" type="Configured" cooldownDuration="5.40" cooldownTag="Cooldown.Breath.Fire" animationTrigger="AttackTrigger">
+        <Actions>
+            <Breath startEvent="Breath" range="4" angleDegrees="24" height="2.5" duration="3" damageInterval="0.5" startYawOffset="0" endYawOffset="0" effect="BreathDamage" cueTag="GameplayCue.VFX.Breath" startMode="Event"/>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

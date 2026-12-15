@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="f7589552-9bbb-4949-acd9-9f4e256d9ad0" name="GE_Shock">
+    <GameplayEffectDefinition id="Shock" gameplayCueTag="GameplayCue.VFX.Shock" durationPolicy="Duration" grantedTag="State.Stunned" durationSeconds="1.5" stackingType="AggregateByTarget" stackLimitCount="1" stackDurationRefreshPolicy="RefreshOnSuccessfulApplication" stackExpirationPolicy="ClearEntireStack" />
+</GameplayEffectAsset>

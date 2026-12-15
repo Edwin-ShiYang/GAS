@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="69b3f3b6-0d2e-41ca-941d-44a7a4a6c08c" name="GE_Cleanse_Poison">
+    <GameplayEffectDefinition id="CleansePoison" durationPolicy="Instant">
+        <RemoveGameplayEffectsWithGrantedTags>
+            <Tag name="State.Poisoned" />
+        </RemoveGameplayEffectsWithGrantedTags>
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

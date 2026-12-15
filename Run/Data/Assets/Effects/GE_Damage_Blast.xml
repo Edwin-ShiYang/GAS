@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="0263d9ac-a682-4b18-b19f-178134331168" name="GE_Damage_Blast">
+    <GameplayEffectDefinition id="PlayerAOEDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.CanTriggerOnHit" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-4" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

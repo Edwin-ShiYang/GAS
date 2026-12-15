@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="2ef36aa9-4dea-42ca-a433-3b6f6f2fd204" name="GE_Buff_Haste">
+    <GameplayEffectDefinition id="Haste" grantedTag="Buff.Haste" durationPolicy="Duration" durationSeconds="5.0">
+        <Modifier attributeName="MovementSpeed" operation="Add" magnitude="2.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

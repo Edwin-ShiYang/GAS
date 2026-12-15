@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="0866e2b2-28c5-4ed1-9fdd-2150ddf25df8" name="Light Attack" version="1">
+    <GameplayAbilityDefinition tag="Ability.Melee.LightAttack" type="Configured" cooldownDuration="1.0" cooldownTag="Cooldown.Melee.LightAttack" animationTrigger="LightAttackTrigger" animationPlaybackRate="1.0" useAttackSpeed="true" canBeCanceled="true" allowMovementWhileCasting="true">
+        <Actions>
+            <Melee startEvent="HitStart" endEvent="HitEnd" range="1.5" angleDegrees="240" startMode="Event" endMode="Event">
+                <OnHit>
+                    <ApplyEffect effectId="PhysicalDamage"/>
+                </OnHit>
+            </Melee>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

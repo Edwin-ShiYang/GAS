@@ -1,193 +1,129 @@
-#include "GameplayCue_WindAOE.hpp"
+#include "Game/GameplayCue_WindAOE.hpp"
+#include "Game/ParticleEffectInstance.hpp"
 #include "Engine/Core/Engine.hpp"
-#include "Engine/ParticleSystem/ParticleEmitter.hpp"
-#include "Engine/VFX/SpriteSheetEffect.hpp"
+#include <cmath>
+#include <string_view>
 
 //-----------------------------------------------------------------------------------------------
-void GameplayCue_WindAOE::OnExecute( Actor* targetActor, [[ maybe_unused ]] GameplayCueParameters const& params )
+static void ScaleWindLayer( ParticleEmitterConfig& config, float scale )
 {
-	Vec3 const         windPosition = targetActor->m_position;
-	char const* indicatorTexture = "Data/Images/WindIndicator.png";
-	char const* vortexTexture = "Data/Textures/VFX/7.png";
-	char const* windTexture = "Data/Textures/VFX/PolygonParticles_Wind.png";
-	char const* arcTexture = "Data/Textures/VFX/PolygonParticles_HalfCircle.png";
-	char const* sparkleTexture = "Data/Textures/VFX/PolygonParticles_Sparkle.png";
+    FloatRange* distances[] = {
+        &config.m_spawnRadiusRange, &config.m_spawnOffsetZRange, &config.m_radialSpeedRange,
+        &config.m_tangentialSpeedRange, &config.m_verticalSpeedRange, &config.m_helixRadiusRange,
+        &config.m_helixAxisRange, &config.m_helixAxisSpeedRange, &config.m_startSizeRange, &config.m_endSizeRange
+    };
+    for ( FloatRange* distance : distances )
+    {
+        distance->m_min *= scale;
+        distance->m_max *= scale;
+    }
+    config.m_ribbonWidthStart *= scale;
+    config.m_ribbonWidthEnd *= scale;
+    config.m_attractionStrength *= scale;
+}
 
-	SpriteSheetEffect* groundCircle = new SpriteSheetEffect( indicatorTexture, IntVec2( 1, 1 ), 0, 0, 1.f, SpriteAnimPlaybackType::ONCE );
-	groundCircle->m_position = windPosition + Vec3( 0.f, 0.f, 0.03f );
-	groundCircle->m_size = Vec2( 5.f, 5.f );
-	groundCircle->m_tint = Rgba8( 255, 225, 80, 220 );
-	groundCircle->m_lifeSpan = 2.2f;
-	groundCircle->m_emissiveIntensity = 1.f;
-	groundCircle->m_renderMode = SpriteSheetEffectRenderMode::GROUND_PLANE;
-	groundCircle->m_blendMode = SpriteSheetEffectBlendMode::ADDITIVE;
-	g_engine->m_vfxSystem->SpawnSpriteSheetEffect( groundCircle );
+//-----------------------------------------------------------------------------------------------
+bool PlayWindAreaRecipe( ParticleSystem& particles, ParticleEffectDefinition const& definition, ParticleEffectInputs const& inputs, std::string& error )
+{
+    auto const& recipe = definition.GetRecipe();
+    float referenceRadius;
+    if ( !ReadRecipeParameter( recipe, "referenceRadius", referenceRadius, error ) ) return false;
+    int armCount;
+    if ( !ReadRecipeParameter( recipe, "armCount", armCount, error ) ) return false;
+    float openingBegin;
+    if ( !ReadRecipeParameter( recipe, "openingBegin", openingBegin, error ) ) return false;
+    float openingStep;
+    if ( !ReadRecipeParameter( recipe, "openingStep", openingStep, error ) ) return false;
+    float armStep;
+    if ( !ReadRecipeParameter( recipe, "armStep", armStep, error ) ) return false;
+    float openingSpan;
+    if ( !ReadRecipeParameter( recipe, "openingSpan", openingSpan, error ) ) return false;
+    float spanStep;
+    if ( !ReadRecipeParameter( recipe, "spanStep", spanStep, error ) ) return false;
+    float startAngle;
+    if ( !ReadRecipeParameter( recipe, "startAngle", startAngle, error ) ) return false;
+    float armAngle;
+    if ( !ReadRecipeParameter( recipe, "armAngle", armAngle, error ) ) return false;
+    float twist;
+    if ( !ReadRecipeParameter( recipe, "twist", twist, error ) ) return false;
+    float baseRadius;
+    if ( !ReadRecipeParameter( recipe, "baseRadius", baseRadius, error ) ) return false;
+    float radiusGrowth;
+    if ( !ReadRecipeParameter( recipe, "radiusGrowth", radiusGrowth, error ) ) return false;
+    float radiusRipple;
+    if ( !ReadRecipeParameter( recipe, "radiusRipple", radiusRipple, error ) ) return false;
+    float rippleFrequency;
+    if ( !ReadRecipeParameter( recipe, "rippleFrequency", rippleFrequency, error ) ) return false;
+    float baseHeight;
+    if ( !ReadRecipeParameter( recipe, "baseHeight", baseHeight, error ) ) return false;
+    float heightGrowth;
+    if ( !ReadRecipeParameter( recipe, "heightGrowth", heightGrowth, error ) ) return false;
+    float const radius = inputs.m_areaRadius == 0.f ? referenceRadius : inputs.m_areaRadius;
+    float const scale = radius / referenceRadius;
+    Vec3 const center = inputs.m_localToWorldTransform.GetTranslation3D();
+    float const reach = 4.f * radius;
+    Vec3 const bounds( std::fabs( center.x ) + reach, std::fabs( center.y ) + reach, std::fabs( center.z ) + reach );
+    if ( scale <= 0.f || !std::isfinite( bounds.GetLengthSquared() ) || armCount < 1 )
+    {
+        error = "Invalid wind funnel radius, center, or opening arms.";
+        return false;
+    }
+    RecipeEmitterBatch batch( inputs.GetSelectedLayer() );
+    for ( char const* role : { "dustLayer", "gritLayer", "openingLayer", "lowBandLayer", "lowerBandLayer", "upperBandLayer", "highBandLayer",
+                               "lowMistLayer", "highMistLayer", "leavesLayer" } )
+    {
+        auto const* layer = FindRecipeLayer( definition, role, error );
+        if ( !layer ) return false;
+        if ( !inputs.GetSelectedLayer().empty() && inputs.GetSelectedLayer() != layer->m_name ) continue;
+        auto wind = layer->m_config;
+        if ( std::string_view( role ) == "openingLayer" )
+        {
+            wind.m_ribbonWidthStart *= scale;
+            wind.m_ribbonWidthEnd *= scale;
+            if ( !ParticleEmitter::ValidateConfig( wind, error ) ) return false;
+            auto emitter = std::make_unique< ParticleEmitter >( wind );
+            std::vector< Vec3 > points( wind.m_ribbonMaxPoints );
+            for ( int stroke = 0; stroke < layer->m_burstCount; ++stroke )
+            {
+                int const arm = stroke % armCount;
+                float const begin = openingBegin + openingStep * ( stroke / armCount ) + armStep * arm;
+                float const span = openingSpan + spanStep * arm;
+                for ( int point = 0; point < wind.m_ribbonMaxPoints; ++point )
+                {
+                    float const height = begin + span * point / ( wind.m_ribbonMaxPoints - 1 );
+                    float const angle = startAngle + armAngle * arm + twist * height;
+                    float const pathRadius = baseRadius + radiusGrowth * height + radiusRipple * SinDegrees( angle * rippleFrequency );
+                    Vec3 const offset( pathRadius * CosDegrees( angle ), pathRadius * SinDegrees( angle ), baseHeight + heightGrowth * height );
+                    points[point] = center + layer->m_offset + offset * scale;
+                }
+                if ( !emitter->SpawnRibbonPath( points, error ) )
+                {
+                    return false;
+                }
+            }
 
-	ParticleEmitterConfig vortexConfig;
-	vortexConfig.m_position = windPosition + Vec3( 0.f, 0.f, 0.65f );
-	vortexConfig.m_spawnOffsetXRange = FloatRange( -0.15f, 0.15f );
-	vortexConfig.m_spawnOffsetYRange = FloatRange( -0.15f, 0.15f );
-	vortexConfig.m_spawnOffsetZRange = FloatRange( 0.f, 0.15f );
-	vortexConfig.m_yawRange = FloatRange( 0.f, 360.f );
-	vortexConfig.m_pitchRange = FloatRange( 0.f, 0.f );
-	vortexConfig.m_rollRange = FloatRange( 0.f, 360.f );
-	vortexConfig.m_speedRange = FloatRange( 0.f, 0.f );
-	vortexConfig.m_lifetimeRange = FloatRange( 0.55f, 0.75f );
-	vortexConfig.m_startSizeRange = FloatRange( 0.9f, 1.2f );
-	vortexConfig.m_endSizeRange = FloatRange( 2.4f, 3.f );
-	vortexConfig.m_sizeAspect = Vec2( 1.f, 1.f );
-	vortexConfig.m_billboardType = BillboardType::FULL_FACING;
-	vortexConfig.m_startColor = Rgba8( 255, 235, 125, 165 );
-	vortexConfig.m_endColor = Rgba8( 210, 155, 20, 0 );
-	vortexConfig.m_texturePath = vortexTexture;
-	vortexConfig.m_blendMode = BlendMode::ADDITIVE;
-	vortexConfig.m_emissiveIntensity = 0.7f;
+            batch.AddPathEmitter( *layer, std::move( emitter ) );
+        }
+        else
+        {
+            ScaleWindLayer( wind, scale );
+            Vec3 const origin = center + layer->m_offset;
+            if ( std::string_view( role ) == "dustLayer" || std::string_view( role ) == "gritLayer" ) wind.m_position = origin;
+            else wind.m_localToWorldTransform = Mat44( Vec3::WORLD_FORWARD, Vec3::WORLD_UP, -Vec3::WORLD_LEFT, origin );
+            if ( !batch.Add( *layer, wind, error ) ) return false;
+        }
+    }
+    return batch.Publish( particles, nullptr, error );
+}
 
-	ParticleEmitter* mainVortex = new ParticleEmitter( vortexConfig );
-	mainVortex->SpawnBurst( 2 );
-	g_engine->m_particleSystem->Spawn( mainVortex );
-
-	ParticleEmitterConfig secondaryVortexConfig;
-	secondaryVortexConfig.m_position = windPosition + Vec3( 0.f, 0.f, 0.4f );
-	secondaryVortexConfig.m_spawnOffsetXRange = FloatRange( -1.15f, 1.15f );
-	secondaryVortexConfig.m_spawnOffsetYRange = FloatRange( -1.15f, 1.15f );
-	secondaryVortexConfig.m_spawnOffsetZRange = FloatRange( 0.f, 0.55f );
-	secondaryVortexConfig.m_yawRange = FloatRange( 0.f, 360.f );
-	secondaryVortexConfig.m_pitchRange = FloatRange( -55.f, -25.f );
-	secondaryVortexConfig.m_rollRange = FloatRange( 0.f, 360.f );
-	secondaryVortexConfig.m_speedRange = FloatRange( 0.5f, 1.3f );
-	secondaryVortexConfig.m_lifetimeRange = FloatRange( 0.4f, 0.7f );
-	secondaryVortexConfig.m_startSizeRange = FloatRange( 0.25f, 0.4f );
-	secondaryVortexConfig.m_endSizeRange = FloatRange( 0.65f, 1.f );
-	secondaryVortexConfig.m_sizeAspect = Vec2( 1.f, 1.f );
-	secondaryVortexConfig.m_billboardType = BillboardType::FULL_FACING;
-	secondaryVortexConfig.m_startColor = Rgba8( 255, 240, 155, 110 );
-	secondaryVortexConfig.m_endColor = Rgba8( 205, 155, 25, 0 );
-	secondaryVortexConfig.m_texturePath = vortexTexture;
-	secondaryVortexConfig.m_blendMode = BlendMode::ADDITIVE;
-	secondaryVortexConfig.m_emissiveIntensity = 0.5f;
-
-	ParticleEmitter* secondaryVortex = new ParticleEmitter( secondaryVortexConfig );
-	secondaryVortex->SpawnBurst( 5 );
-	g_engine->m_particleSystem->Spawn( secondaryVortex );
-
-	ParticleEmitterConfig streamConfig;
-	streamConfig.m_spawnOffsetXRange = FloatRange( -0.18f, 0.18f );
-	streamConfig.m_spawnOffsetYRange = FloatRange( -0.18f, 0.18f );
-	streamConfig.m_spawnOffsetZRange = FloatRange( 0.05f, 0.65f );
-	streamConfig.m_pitchRange = FloatRange( -5.f, 8.f );
-	streamConfig.m_rollRange = FloatRange( 0.f, 360.f );
-	streamConfig.m_speedRange = FloatRange( 3.2f, 5.f );
-	streamConfig.m_lifetimeRange = FloatRange( 0.35f, 0.6f );
-	streamConfig.m_startSizeRange = FloatRange( 0.35f, 0.55f );
-	streamConfig.m_endSizeRange = FloatRange( 0.65f, 1.f );
-	streamConfig.m_sizeAspect = Vec2( 1.3f, 0.42f );
-	streamConfig.m_billboardType = BillboardType::FULL_FACING;
-	streamConfig.m_startColor = Rgba8( 255, 235, 135, 155 );
-	streamConfig.m_endColor = Rgba8( 210, 160, 25, 0 );
-	streamConfig.m_texturePath = arcTexture;
-	streamConfig.m_blendMode = BlendMode::ADDITIVE;
-	streamConfig.m_emissiveIntensity = 0.65f;
-
-	streamConfig.m_position = windPosition + Vec3( 1.35f, 0.f, 0.3f );
-	streamConfig.m_yawRange = FloatRange( 82.f, 98.f );
-	ParticleEmitter* eastStream = new ParticleEmitter( streamConfig );
-	eastStream->SpawnBurst( 5 );
-	g_engine->m_particleSystem->Spawn( eastStream );
-
-	// North side moving west
-	streamConfig.m_position = windPosition + Vec3( 0.f, 1.35f, 0.3f );
-	streamConfig.m_yawRange = FloatRange( 172.f, 188.f );
-	ParticleEmitter* northStream = new ParticleEmitter( streamConfig );
-	northStream->SpawnBurst( 5 );
-	g_engine->m_particleSystem->Spawn( northStream );
-
-	// West side moving south
-	streamConfig.m_position = windPosition + Vec3( -1.35f, 0.f, 0.3f );
-	streamConfig.m_yawRange = FloatRange( 262.f, 278.f );
-	ParticleEmitter* westStream = new ParticleEmitter( streamConfig );
-	westStream->SpawnBurst( 5 );
-	g_engine->m_particleSystem->Spawn( westStream );
-
-	// South side moving east
-	streamConfig.m_position = windPosition + Vec3( 0.f, -1.35f, 0.3f );
-	streamConfig.m_yawRange = FloatRange( -8.f, 8.f );
-	ParticleEmitter* southStream = new ParticleEmitter( streamConfig );
-	southStream->SpawnBurst( 5 );
-	g_engine->m_particleSystem->Spawn( southStream );
-
-	// Rising wind wisps
-	ParticleEmitterConfig risingConfig;
-	risingConfig.m_position = windPosition + Vec3( 0.f, 0.f, 0.15f );
-	risingConfig.m_spawnOffsetXRange = FloatRange( -1.5f, 1.5f );
-	risingConfig.m_spawnOffsetYRange = FloatRange( -1.5f, 1.5f );
-	risingConfig.m_spawnOffsetZRange = FloatRange( 0.f, 0.35f );
-	risingConfig.m_yawRange = FloatRange( 0.f, 360.f );
-	risingConfig.m_pitchRange = FloatRange( -82.f, -55.f );
-	risingConfig.m_rollRange = FloatRange( 0.f, 360.f );
-	risingConfig.m_speedRange = FloatRange( 1.2f, 2.8f );
-	risingConfig.m_lifetimeRange = FloatRange( 0.5f, 0.95f );
-	risingConfig.m_startSizeRange = FloatRange( 0.16f, 0.3f );
-	risingConfig.m_endSizeRange = FloatRange( 0.5f, 0.85f );
-	risingConfig.m_sizeAspect = Vec2( 1.5f, 0.42f );
-	risingConfig.m_billboardType = BillboardType::FULL_FACING;
-	risingConfig.m_spawnRate = 12.f;
-	risingConfig.m_emissionDuration = 2.f;
-	risingConfig.m_startColor = Rgba8( 255, 245, 170, 135 );
-	risingConfig.m_endColor = Rgba8( 210, 170, 35, 0 );
-	risingConfig.m_texturePath = windTexture;
-	risingConfig.m_blendMode = BlendMode::ALPHA;
-	risingConfig.m_emissiveIntensity = 0.55f;
-
-	ParticleEmitter* risingWind = new ParticleEmitter( risingConfig );
-	g_engine->m_particleSystem->Spawn( risingWind );
-
-	// Initial wind fragments
-	ParticleEmitterConfig fragmentConfig;
-	fragmentConfig.m_position = windPosition + Vec3( 0.f, 0.f, 0.35f );
-	fragmentConfig.m_spawnOffsetXRange = FloatRange( -0.25f, 0.25f );
-	fragmentConfig.m_spawnOffsetYRange = FloatRange( -0.25f, 0.25f );
-	fragmentConfig.m_spawnOffsetZRange = FloatRange( 0.f, 0.25f );
-	fragmentConfig.m_yawRange = FloatRange( 0.f, 360.f );
-	fragmentConfig.m_pitchRange = FloatRange( -35.f, 12.f );
-	fragmentConfig.m_rollRange = FloatRange( 0.f, 360.f );
-	fragmentConfig.m_speedRange = FloatRange( 3.5f, 6.5f );
-	fragmentConfig.m_lifetimeRange = FloatRange( 0.25f, 0.55f );
-	fragmentConfig.m_startSizeRange = FloatRange( 0.03f, 0.075f );
-	fragmentConfig.m_endSizeRange = FloatRange( 0.01f, 0.025f );
-	fragmentConfig.m_billboardType = BillboardType::FULL_FACING;
-	fragmentConfig.m_startColor = Rgba8( 255, 250, 195, 210 );
-	fragmentConfig.m_endColor = Rgba8( 210, 165, 30, 0 );
-	fragmentConfig.m_texturePath = sparkleTexture;
-	fragmentConfig.m_blendMode = BlendMode::ADDITIVE;
-	fragmentConfig.m_emissiveIntensity = 1.35f;
-
-	ParticleEmitter* windFragments = new ParticleEmitter( fragmentConfig );
-	windFragments->SpawnBurst( 26 );
-	g_engine->m_particleSystem->Spawn( windFragments );
-
-	// Residual wind particles
-	ParticleEmitterConfig residualConfig;
-	residualConfig.m_position = windPosition + Vec3( 0.f, 0.f, 0.25f );
-	residualConfig.m_spawnOffsetXRange = FloatRange( -1.5f, 1.5f );
-	residualConfig.m_spawnOffsetYRange = FloatRange( -1.5f, 1.5f );
-	residualConfig.m_spawnOffsetZRange = FloatRange( 0.f, 0.6f );
-	residualConfig.m_yawRange = FloatRange( 0.f, 360.f );
-	residualConfig.m_pitchRange = FloatRange( -55.f, 15.f );
-	residualConfig.m_rollRange = FloatRange( 0.f, 360.f );
-	residualConfig.m_speedRange = FloatRange( 1.2f, 2.8f );
-	residualConfig.m_lifetimeRange = FloatRange( 0.4f, 0.75f );
-	residualConfig.m_startSizeRange = FloatRange( 0.025f, 0.055f );
-	residualConfig.m_endSizeRange = FloatRange( 0.01f, 0.02f );
-	residualConfig.m_billboardType = BillboardType::FULL_FACING;
-	residualConfig.m_spawnRate = 8.f;
-	residualConfig.m_emissionDuration = 1.6f;
-	residualConfig.m_startColor = Rgba8( 255, 245, 190, 140 );
-	residualConfig.m_endColor = Rgba8( 205, 165, 35, 0 );
-	residualConfig.m_texturePath = sparkleTexture;
-	residualConfig.m_blendMode = BlendMode::ADDITIVE;
-	residualConfig.m_emissiveIntensity = 0.85f;
-
-	ParticleEmitter* residualWind = new ParticleEmitter( residualConfig );
-	g_engine->m_particleSystem->Spawn( residualWind );
+//-----------------------------------------------------------------------------------------------
+void GameplayCue_WindAOE::OnExecute( Actor* targetActor, GameplayCueParameters const& parameters )
+{
+    auto const* definition = ParticleEffectDefinition::FindById( WIND_AOE_PARTICLE_EFFECT_ID );
+    if ( !targetActor || !definition || !g_engine || !g_engine->m_particleSystem ) return;
+    ParticleEffectInputs inputs;
+    inputs.m_localToWorldTransform.SetTranslation3D( parameters.m_location );
+    inputs.m_areaRadius = parameters.m_magnitude;
+    std::string error;
+    PlayWindAreaRecipe( *g_engine->m_particleSystem, *definition, inputs, error );
 }

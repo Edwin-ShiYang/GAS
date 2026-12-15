@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CharacterAsset version="1" id="1901067a-a45f-40f0-bf9e-b7d2df9b8e1c" name="CH_GoatDemon">
+	<CharacterDefinition id="GoatDemon" factionTag="Faction.Enemy" primaryAbilityAsset="21f62f39-1933-4c6c-a737-6946a0d2cf51" skeletalMesh="SK_GoatDemon" animationSet="GoatDemonAnimations" animationGraph="GoatDemonAnimGraph" asc="GoatDemonASC" projectileSpawnOffset="1.24, -0.13, 1.05">
+		<HitReact enabled="true" interruptPolicy="Never" minIntervalSeconds="0.25" recoverySeconds="0.20" animationTrigger="" cueTag="GameplayCue.VFX.HitImpact" reactToPeriodicDamage="false"/>
+		<AI aiEnabled="true" sightRadius="20.0" attackRange="5.0"/>
+		<Physics runSpeed="1.0f" turnSpeed="180.0" physicsRadius="1.0" physicsHeight="1.0"/>
+	</CharacterDefinition>
+</CharacterAsset>

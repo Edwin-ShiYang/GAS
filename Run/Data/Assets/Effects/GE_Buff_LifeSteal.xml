@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="cd1f347a-39d7-4a02-a175-9c10e66550f8" name="GE_Buff_LifeSteal">
+    <GameplayEffectDefinition id="Buff_LifeSteal" durationPolicy="Instant">
+        <Modifier attributeName="LifeSteal" operation="Add" magnitude="0.02" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

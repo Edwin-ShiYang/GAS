@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilitySystemComponentAsset version="1" id="0f1f2bfe-1a5b-456a-a38d-aa533f6f51ee" name="ASC_Player">
+	<AbilitySystemComponentDefinition name="PlayerASC">
+		<AttributeSet>
+			<Attribute name="Health" value="100.0"/>
+			<Attribute name="MaxHealth" value="100.0"/>
+			<Attribute name="MovementSpeed" value="5.0"/>
+			<Attribute name="AttackPower" value="100.0"/>
+			<Attribute name="AttackSpeed" value="100.0"/>
+			<Attribute name="Armor" value="0.0"/>
+			<Attribute name="CriticalChance" value="0.0"/>
+			<Attribute name="CriticalMultiplier" value="1.5"/>
+			<Attribute name="LifeSteal" value="0.0"/>
+			<Attribute name="CooldownReduction" value="0.0"/>
+		</AttributeSet>
+		<GrantedAbilities>
+			<GrantedAbility tag="Ability.Melee.LightAttack"/>
+		</GrantedAbilities>
+	</AbilitySystemComponentDefinition>
+</AbilitySystemComponentAsset>

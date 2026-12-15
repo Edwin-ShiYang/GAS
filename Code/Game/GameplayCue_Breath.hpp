@@ -1,34 +1,28 @@
 #pragma once
 
+#include "Game/ParticleEffectInstance.hpp"
 #include "Engine/AbilitySystem/GameplayCueNotify_Actor.hpp"
-#include "Engine/Math/Vec3.hpp"
+#include "Game/BreathState.hpp"
 
-class Character;
-class ParticleEmitter;
+class Game;
 
 class GameplayCue_Breath : public GameplayCueNotify_Actor
 {
 public:
-	GameplayCue_Breath() = default;
-	~GameplayCue_Breath() override = default;
-
-	void Update() override;
-
-private:
-	void WhileActive( Actor* targetActor, GameplayCueParameters const& params ) override;
-	void OnRemove( Actor* targetActor, GameplayCueParameters const& params ) override;
-
-	void StartBreath( GameplayCueParameters const& params );
-	void StopBreath();
-
-	Vec3 GetBreathOrigin() const;
+    void WhileActive( Actor* targetActor, GameplayCueParameters const& params ) override;
+    void Update() override;
+    void OnRemove( Actor* targetActor, GameplayCueParameters const& params ) override;
 
 private:
-	Character* m_ownerCharacter = nullptr;
-	ParticleEmitter* m_fireBreathEmitter = nullptr;
+    void Stop();
+    bool ReadInputs( Actor const& owner, ParticleEffectInputs& inputs ) const;
+    bool TryReadBreathState( BreathState& outState ) const;
 
-	float m_elapsedSeconds = 0.f;
-	float m_duration = 5.f;
-	float m_startYawOffset = 45.f;
-	float m_endYawOffset = -45.f;
+    AttachedParticleRecipe m_effect;
+    Actor const*           m_target    = nullptr;
+    Game const*            m_game      = nullptr;
+    ActorHandle            m_handle    = ActorHandle::INVALID;
+    ParticleSystem*        m_particles = nullptr;
+    std::string            m_error;
+    bool                   m_active    = false;
 };

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CharacterAsset version="1" id="8e56989d-5f80-4e7e-961c-ed2045d252a6" name="CH_Player">
+	<CharacterDefinition id="Player" factionTag="Faction.Player" primaryAbility="Ability.Melee.Basic" skeletalMesh="SK_Player" animationSet="PlayerAnimations" animationGraph="PlayerAnimGraph" asc="PlayerASC" projectileSpawnOffset="1.09,0.13,1.18">
+		<HitReact enabled="true" interruptPolicy="Never" minIntervalSeconds="0.25" recoverySeconds="0.20" animationTrigger="" cueTag="GameplayCue.VFX.HitImpact" reactToPeriodicDamage="false"/>
+		<Locomotion state="Walk" blendSeconds="0.12">
+			<Animation direction="Forward" sequence="Walk" phaseOffset="0"/>
+			<Animation direction="Backward" sequence="WalkBackward" phaseOffset="0"/>
+			<Animation direction="Left" sequence="StrafeLeft" phaseOffset="0.867188"/>
+			<Animation direction="Right" sequence="StrafeRight" phaseOffset="0"/>
+		</Locomotion>
+		<MovementCasting idle="Idle" locomotion="Walk" upperBodyRoot="mixamorig:Spine" blendSeconds="0.10" blendOutSeconds="0.15" referenceSpeed="5.0">
+			<BoneWeight bone="mixamorig:Spine" weight="0.25"/>
+			<BoneWeight bone="mixamorig:Spine1" weight="0.65"/>
+			<BoneWeight bone="mixamorig:Spine2" weight="1.0"/>
+			<RotationReference sequence="LightAttack" reference="Idle" bone="mixamorig:Hips" blendSeconds="0.12" mode="Always">
+				<BoneWeight bone="mixamorig:Neck" weight="0.65"/>
+				<BoneWeight bone="mixamorig:Head" weight="0.40"/>
+			</RotationReference>
+		</MovementCasting>
+		<Weapon id="Sword"/>
+		<Weapon id="Shield"/>
+	</CharacterDefinition>
+</CharacterAsset>

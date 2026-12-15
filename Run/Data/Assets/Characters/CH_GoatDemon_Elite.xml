@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CharacterAsset version="1" id="2357ca4f-aba9-4971-8e43-5b9ac97842d6" name="CH_GoatDemon_Elite">
+	<CharacterDefinition id="EliteGoatDemon" factionTag="Faction.Enemy" primaryAbilityAsset="8972a971-e9b6-41d6-8eaf-f1180cb1bfd2" skeletalMesh="SK_GoatDemon" animationSet="GoatDemonAnimations" animationGraph="GoatDemonAnimGraph" asc="EliteGoatDemonASC" projectileSpawnOffset="1.24, -0.13, 1.05">
+		<Elite name="ELITE GOAT" glowColor="235,190,90,255" rimWidth="0.55" glowIntensity="0.65" hudHeight="2.0"/>
+		<HitReact enabled="true" interruptPolicy="Never" minIntervalSeconds="0.25" recoverySeconds="0.20" animationTrigger="" cueTag="GameplayCue.VFX.HitImpact" reactToPeriodicDamage="false"/>
+		<AI aiEnabled="true" sightRadius="20.0" attackRange="3.0" combatDistance="2.6" resumeDistance="3.0" slowdownDistance="1.0"/>
+		<Physics runSpeed="1.0" turnSpeed="180.0" physicsRadius="1.0" physicsHeight="1.0"/>
+	</CharacterDefinition>
+</CharacterAsset>

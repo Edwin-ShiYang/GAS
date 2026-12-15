@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="6873e88c-61c3-4778-be3e-089111629b8b" name="Arrow" version="1">
+    <GameplayAbilityDefinition tag="Ability.Projectile.Arrow" type="Configured" cooldownDuration="1.0" cooldownTag="Cooldown.Projectile.Arrow" animationTrigger="AttackTrigger">
+        <Actions>
+            <Facing lockTime="0.20" turnSpeed="180" startToleranceDegrees="30" startMode="Time" startEvent="Activate" lockMode="Time" lockEvent="AnimEnd"/>
+            <Projectile spawnEvent="SpawnProjectile" projectileId="Arrow" cueTag="" spawnMode="Event">
+                <OnHit>
+                    <ApplyEffect effectId="EnemyProjectileDamage"/>
+                </OnHit>
+            </Projectile>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

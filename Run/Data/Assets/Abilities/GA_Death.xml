@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="3b5a563c-f424-45e9-b57d-5b8180c0ccee" name="Death" version="1">
+    <GameplayAbilityDefinition tag="Ability.Death" type="Configured" cooldownDuration="0.0" cooldownTag="" animationTrigger="DeathTrigger">
+        <Actions>
+            <Death executeMode="Event" executeEvent="AnimEnd" effectId="Dead"/>
+        </Actions>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

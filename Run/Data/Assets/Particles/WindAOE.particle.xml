@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParticleEffectAsset version="1" id="6fb159c9-9244-461d-860f-5cf2c6b119a0" name="Wind AOE">
+    <Parameters recipe="WindAOE">
+        <Param name="openingLayer" type="string" value="Opening" />
+        <Param name="lowBandLayer" type="string" value="LowBand" />
+        <Param name="lowerBandLayer" type="string" value="LowerBand" />
+        <Param name="upperBandLayer" type="string" value="UpperBand" />
+        <Param name="highBandLayer" type="string" value="HighBand" />
+        <Param name="lowMistLayer" type="string" value="LowMist" />
+        <Param name="highMistLayer" type="string" value="HighMist" />
+        <Param name="leavesLayer" type="string" value="Leaves" />
+        <Param name="dustLayer" type="string" value="Dust" />
+        <Param name="gritLayer" type="string" value="Grit" />
+        <Param name="referenceRadius" type="float" value="2.5" />
+        <Param name="armCount" type="int" value="3" />
+        <Param name="openingBegin" type="float" value="0.025" />
+        <Param name="openingStep" type="float" value="0.47" />
+        <Param name="armStep" type="float" value="0.068" />
+        <Param name="openingSpan" type="float" value="0.29" />
+        <Param name="spanStep" type="float" value="0.035" />
+        <Param name="startAngle" type="float" value="26" />
+        <Param name="armAngle" type="float" value="120" />
+        <Param name="twist" type="float" value="490" />
+        <Param name="baseRadius" type="float" value="0.24" />
+        <Param name="radiusGrowth" type="float" value="2.18" />
+        <Param name="radiusRipple" type="float" value="0.075" />
+        <Param name="rippleFrequency" type="float" value="1.7" />
+        <Param name="baseHeight" type="float" value="0.09" />
+        <Param name="heightGrowth" type="float" value="3.52" />
+    </Parameters>
+    <Layer name="Dust"
+           offset="0,0,0"
+           burstCount="13"
+           motionMode="Radial"
+           useLocalSpace="true"
+           texturePath="Data/Textures/VFX/SmokeParticle.png"
+           spawnRadiusRange="0.15,0.75"
+           spawnOffsetZRange="0.07,0.19"
+           radialSpeedRange="1.45,2.25"
+           tangentialSpeedRange="0.9,1.55"
+           verticalSpeedRange="0.06,0.24"
+           lifetimeRange="0.56,0.87"
+           startSizeRange="0.36,0.55"
+           endSizeRange="1.1,1.65"
+           sizeAspect="1.32,0.46"
+           rotationDegreesRange="-14,14"
+           startColor="180,173,158,146"
+           endColor="158,158,150,10"
+           maxParticles="13"
+           maxSpawnPerUpdate="13">
+        <AlphaOverLifetime>
+            <Key time="0" value="0.18" />
+            <Key time="0.12" value="1" />
+            <Key time="0.6" value="0.75" />
+            <Key time="1" value="0" />
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Grit"
+           offset="0,0,0"
+           burstCount="7"
+           motionMode="Radial"
+           useLocalSpace="true"
+           texturePath="Data/Textures/VFX/dirt_01_a.png"
+           spawnRadiusRange="0.32,0.91"
+           spawnOffsetZRange="0.05,0.28"
+           radialSpeedRange="0.26,0.73"
+           tangentialSpeedRange="1.7,2.43"
+           verticalSpeedRange="0.78,1.65"
+           attractionStrength="3.1"
+           lifetimeRange="0.64,1.11"
+           startSizeRange="0.12,0.22"
+           endSizeRange="0.08,0.15"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-180,250"
+           startColor="176,172,160,220"
+           endColor="136,144,147,0"
+           maxParticles="7"
+           maxSpawnPerUpdate="7"/>
+    <Layer name="Opening"
+           offset="0,0,0"
+           burstCount="6"
+           renderMode="Ribbon"
+           texturePath="Data/Textures/VFX/PolygonParticles_Wind.png"
+           startColor="245,226,181,220"
+           endColor="197,167,116,120"
+           ribbonWidthStart="0.45"
+           ribbonWidthEnd="0.08"
+           ribbonPointLifetime="0.50"
+           ribbonMaxPoints="28"
+           maxParticles="6">
+        <AlphaOverLifetime>
+            <Key time="0" value="0.12" />
+            <Key time="0.17" value="1" />
+            <Key time="0.62" value="0.68" />
+            <Key time="1" value="0" />
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="LowBand"
+           offset="0,0,0"
+           burstCount="0"
+           motionMode="Helix"
+           renderMode="Ribbon"
+           useLocalSpace="true"
+           useLocalTransform="true"
+           texturePath="Data/Textures/VFX/PolygonParticles_Wind.png"
+           startColor="250,231,181,219"
+           endColor="206,173,114,185"
+           helixAngularSpeedRange="-475,-350"
+           helixAxisSpeedRange="2.05,2.65"
+           lifetimeRange="0.37,0.49"
+           ribbonPointLifetime="0.37"
+           ribbonSampleInterval="0.007"
+           ribbonMaxPoints="36"
+           emissionDuration="0.72"
+           helixRadiusRange="0.29,0.57"
+           helixAxisRange="0.015,0.23"
+           ribbonWidthStart="0.23"
+           ribbonWidthEnd="0.057500001043081284"
+           spawnRate="7.5"
+           maxParticles="8"
+           maxSpawnPerUpdate="8">
+        <AlphaOverLifetime>
+            <Key time="0" value="0.38" />
+            <Key time="0.18" value="1" />
+            <Key time="0.52" value="0.84" />
+            <Key time="0.84" value="0" />
+            <Key time="1" value="0" />
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="LowerBand"
+           offset="0,0,0"
+           burstCount="0"
+           motionMode="Helix"
+           renderMode="Ribbon"
+           useLocalSpace="true"
+           useLocalTransform="true"
+           texturePath="Data/Textures/VFX/PolygonParticles_Wind.png"
+           startColor="250,231,181,219"
+           endColor="206,173,114,185"
+           helixAngularSpeedRange="-475,-350"
+           helixAxisSpeedRange="2.05,2.65"
+           lifetimeRange="0.37,0.49"
+           ribbonPointLifetime="0.37"
+           ribbonSampleInterval="0.007"
+           ribbonMaxPoints="36"
+           emissionDuration="0.72"
+           helixRadiusRange="0.75,1.12"
+           helixAxisRange="0.52,0.92"
+           ribbonWidthStart="0.35"
+           ribbonWidthEnd="0.08749999850988388"
+           spawnRate="9.5"
+           maxParticles="8"
+           maxSpawnPerUpdate="8">
+        <AlphaOverLifetime>
+            <Key time="0" value="0.38" />
+            <Key time="0.18" value="1" />
+            <Key time="0.52" value="0.84" />
+            <Key time="0.84" value="0" />
+            <Key time="1" value="0" />
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="UpperBand"
+           offset="0,0,0"
+           burstCount="0"
+           motionMode="Helix"
+           renderMode="Ribbon"
+           useLocalSpace="true"
+           useLocalTransform="true"
+           texturePath="Data/Textures/VFX/PolygonParticles_Wind.png"
+           startColor="250,231,181,219"
+           endColor="206,173,114,185"
+           helixAngularSpeedRange="-475,-350"
+           helixAxisSpeedRange="2.05,2.65"
+           lifetimeRange="0.37,0.49"
+           ribbonPointLifetime="0.37"
+           ribbonSampleInterval="0.007"
+           ribbonMaxPoints="36"
+           emissionDuration="0.72"
+           helixRadiusRange="1.32,1.70"
+           helixAxisRange="1.28,1.69"
+           ribbonWidthStart="0.53"
+           ribbonWidthEnd="0.13249999284744263"
+           spawnRate="11"
+           maxParticles="8"
+           maxSpawnPerUpdate="8">
+        <AlphaOverLifetime>
+            <Key time="0" value="0.38" />
+            <Key time="0.18" value="1" />
+            <Key time="0.52" value="0.84" />
+            <Key time="0.84" value="0" />
+            <Key time="1" value="0" />
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="HighBand"
+           offset="0,0,0"
+           burstCount="0"
+           motionMode="Helix"
+           renderMode="Ribbon"
+           useLocalSpace="true"
+           useLocalTransform="true"
+           texturePath="Data/Textures/VFX/PolygonParticles_Wind.png"
+           startColor="250,231,181,219"
+           endColor="206,173,114,185"
+           helixAngularSpeedRange="-475,-350"
+           helixAxisSpeedRange="2.05,2.65"
+           lifetimeRange="0.37,0.49"
+           ribbonPointLifetime="0.37"
+           ribbonSampleInterval="0.007"
+           ribbonMaxPoints="36"
+           emissionDuration="0.72"
+           helixRadiusRange="1.91,2.35"
+           helixAxisRange="2.16,2.59"
+           ribbonWidthStart="0.64"
+           ribbonWidthEnd="0.1599999964237213"
+           spawnRate="11"
+           maxParticles="8"
+           maxSpawnPerUpdate="8">
+        <AlphaOverLifetime>
+            <Key time="0" value="0.38" />
+            <Key time="0.18" value="1" />
+            <Key time="0.52" value="0.84" />
+            <Key time="0.84" value="0" />
+            <Key time="1" value="0" />
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="LowMist"
+           offset="0,0,0"
+           burstCount="0"
+           motionMode="Helix"
+           useLocalSpace="true"
+           useLocalTransform="true"
+           texturePath="Data/Textures/VFX/smoke_01_a.png"
+           startColor="191,182,158,94"
+           endColor="208,193,158,0"
+           sizeAspect="1.45,0.82"
+           rotationDegreesRange="-27,27"
+           angularVelocityRange="-38,32"
+           helixAngularSpeedRange="-400,-295"
+           helixAxisSpeedRange="0.92,1.6"
+           lifetimeRange="0.51,0.78"
+           helixRadiusRange="0.38,1.04"
+           helixAxisRange="0.14,1.13"
+           startSizeRange="0.48,0.82"
+           endSizeRange="0.90,1.26"
+           spawnRate="14"
+           emissionDuration="0.73"
+           maxParticles="11"
+           maxSpawnPerUpdate="11">
+        <AlphaOverLifetime>
+            <Key time="0" value="0" />
+            <Key time="0.19" value="1" />
+            <Key time="0.72" value="0.83" />
+            <Key time="1" value="0" />
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="HighMist"
+           offset="0,0,0"
+           burstCount="0"
+           motionMode="Helix"
+           useLocalSpace="true"
+           useLocalTransform="true"
+           texturePath="Data/Textures/VFX/smoke_01_a.png"
+           startColor="191,182,158,94"
+           endColor="208,193,158,0"
+           sizeAspect="1.45,0.82"
+           rotationDegreesRange="-27,27"
+           angularVelocityRange="-38,32"
+           helixAngularSpeedRange="-400,-295"
+           helixAxisSpeedRange="0.92,1.6"
+           lifetimeRange="0.51,0.78"
+           helixRadiusRange="1.44,2.09"
+           helixAxisRange="1.71,2.73"
+           startSizeRange="0.83,1.30"
+           endSizeRange="1.35,1.92"
+           spawnRate="14"
+           emissionDuration="0.73"
+           maxParticles="11"
+           maxSpawnPerUpdate="11">
+        <AlphaOverLifetime>
+            <Key time="0" value="0" />
+            <Key time="0.19" value="1" />
+            <Key time="0.72" value="0.83" />
+            <Key time="1" value="0" />
+        </AlphaOverLifetime>
+    </Layer>
+    <Layer name="Leaves"
+           offset="0,0,0"
+           burstCount="6"
+           motionMode="Helix"
+           useLocalSpace="true"
+           useLocalTransform="true"
+           texturePath="Data/Textures/VFX/WindLeaf_Golden.png"
+           helixRadiusRange="0.65,1.62"
+           helixAxisRange="0.10,0.75"
+           helixAxisSpeedRange="1.30,2.10"
+           helixAngularSpeedRange="-310,-190"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-150,150"
+           lifetimeRange="0.83,1.22"
+           startSizeRange="0.24,0.34"
+           endSizeRange="0.16,0.24"
+           startColor="255,250,235,255"
+           endColor="238,215,171,220"
+           maxParticles="6"
+           maxSpawnPerUpdate="6">
+        <AlphaOverLifetime>
+            <Key time="0" value="0.4" />
+            <Key time="0.12" value="1" />
+            <Key time="0.72" value="0.9" />
+            <Key time="1" value="0" />
+        </AlphaOverLifetime>
+    </Layer>
+</ParticleEffectAsset>

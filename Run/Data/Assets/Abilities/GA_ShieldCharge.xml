@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="44133f82-83e0-48ee-8e35-04009a3f46a4" name="Shield Charge" version="1">
+    <GameplayAbilityDefinition tag="Ability.Movement.ShieldCharge" type="Configured" cooldownDuration="2.5" cooldownTag="Cooldown.Movement.ShieldCharge" animationTrigger="ShieldChargeTrigger">
+        <Actions>
+            <Charge startMode="Event" startEvent="Activate" range="6.0" duration="0.53" contactRadius="0.65" knockbackDistance="1.0" knockbackDuration="0.2" knockbackInterruptAbilities="true" knockbackTriggerPolicy="FirstHit">
+                <OnHit>
+                    <ApplyEffect effectId="PlayerChargeDamage"/>
+                </OnHit>
+            </Charge>
+        </Actions>
+        <CancelAbilitiesWithTags>
+            <Tag name="Ability.Melee.LightAttack"/>
+            <Tag name="Ability.Melee.HeavyAttack"/>
+        </CancelAbilitiesWithTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

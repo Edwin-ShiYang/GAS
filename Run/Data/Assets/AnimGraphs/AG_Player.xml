@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AnimationGraphAsset version="1" id="623eb2f2-0856-4869-ae00-621a70ab8a99" name="Player">
+	<AnimationGraphDefinition id="PlayerAnimGraph">
+		<Parameters>
+			<Parameter id="Speed" type="float"       default="0.0"/>
+			<Parameter id="LightAttackTrigger"       type="trigger"/>
+			<Parameter id="HeavyAttackTrigger"       type="trigger"/>
+			<Parameter id="AOECastingTrigger"        type="trigger"/>
+			<Parameter id="ProjectileCastingTrigger" type="trigger"/>
+			<Parameter id="ShieldChargeTrigger"      type="trigger"/>
+		</Parameters>
+
+		<States>
+			<State id="Idle" loop="true" defaultState="true">
+				<Transition to="Walk" blendDuration="0.12">
+					<Condition param="Speed" op="Greater" value="0.1"/>
+				</Transition>
+
+				<Transition to="LightAttack" blendDuration="0.05">
+					<Condition param="LightAttackTrigger" op="Triggered"/>
+				</Transition>
+
+				<Transition to="HeavyAttack" blendDuration="0.05">
+					<Condition param="HeavyAttackTrigger" op="Triggered"/>
+				</Transition>
+
+				<Transition to="AOECasting" blendDuration="0.05">
+					<Condition param="AOECastingTrigger" op="Triggered"/>
+				</Transition>
+
+				<Transition to="ProjectileCasting" blendDuration="0.05">
+					<Condition param="ProjectileCastingTrigger" op="Triggered"/>
+				</Transition>
+
+				<Transition to="ShieldCharge" blendDuration="0.05">
+					<Condition param="ShieldChargeTrigger" op="Triggered"/>
+				</Transition>
+			</State>
+
+			<State id="Walk" loop="true">
+				<Transition to="Idle" blendDuration="0.12">
+					<Condition param="Speed" op="LessOrEqual" value="0.1"/>
+				</Transition>
+
+				<Transition to="LightAttack" blendDuration="0.05">
+					<Condition param="LightAttackTrigger" op="Triggered"/>
+				</Transition>
+
+				<Transition to="HeavyAttack" blendDuration="0.05">
+					<Condition param="HeavyAttackTrigger" op="Triggered"/>
+				</Transition>
+
+				<Transition to="AOECasting" blendDuration="0.05">
+					<Condition param="AOECastingTrigger" op="Triggered"/>
+				</Transition>
+
+				<Transition to="ProjectileCasting" blendDuration="0.05">
+					<Condition param="ProjectileCastingTrigger" op="Triggered"/>
+				</Transition>
+
+				<Transition to="ShieldCharge" blendDuration="0.05">
+					<Condition param="ShieldChargeTrigger" op="Triggered"/>
+				</Transition>
+			</State>
+
+			<State id="LightAttack" loop="false">
+				<Transition to="Idle" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="LessOrEqual" value="0.1"/>
+				</Transition>
+
+				<Transition to="Walk" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="Greater" value="0.1"/>
+				</Transition>
+			</State>
+
+			<State id="HeavyAttack" loop="false">
+				<Transition to="Idle" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="LessOrEqual" value="0.1"/>
+				</Transition>
+
+				<Transition to="Walk" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="Greater" value="0.1"/>
+				</Transition>
+			</State>
+
+			<State id="AOECasting" loop="false">
+				<Transition to="Idle" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="LessOrEqual" value="0.1"/>
+				</Transition>
+
+				<Transition to="Walk" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="Greater" value="0.1"/>
+				</Transition>
+			</State>
+
+			<State id="ProjectileCasting" loop="false">
+				<Transition to="Idle" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="LessOrEqual" value="0.1"/>
+				</Transition>
+
+				<Transition to="Walk" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="Greater" value="0.1"/>
+				</Transition>
+			</State>
+
+			<State id="ShieldCharge" loop="false">
+				<Transition to="Idle" blendDuration="0.2" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="LessOrEqual" value="0.1"/>
+				</Transition>
+
+				<Transition to="Walk" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="Greater" value="0.1"/>
+				</Transition>
+			</State>
+		</States>
+	</AnimationGraphDefinition>
+</AnimationGraphAsset>

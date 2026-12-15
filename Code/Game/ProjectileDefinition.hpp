@@ -39,4 +39,6 @@ public:
     float                                       m_framePerSecond;
     ProjectileVisualType                        m_visualType = ProjectileVisualType::INVALID;
     float                                       m_duration   = 0.f;
+    float                                       m_speed      = 8.f;
+    float                                       m_collisionRadius = 0.15f;
 };

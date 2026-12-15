@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="8972a971-e9b6-41d6-8eaf-f1180cb1bfd2" name="Elite AOE Cast" version="1">
+    <GameplayAbilityDefinition tag="Ability.AOE.EliteCast" type="Configured" cooldownDuration="4.5" cooldownTag="Cooldown.AOE.EliteCast" animationTrigger="AOETrigger">
+        <Actions>
+            <AOE warningMode="Time" warningTime="0.35" executeMode="Time" executeTime="1.20" center="Target" centerTracking="Locked" radius="1.70" cueTag="GameplayCue.VFX.FireAOE">
+                <OnHit>
+                    <ApplyEffect effectId="EnemyAOEDamage"/>
+                </OnHit>
+            </AOE>
+            <AOE warningMode="Time" warningTime="0.85" executeMode="Time" executeTime="1.70" center="Target" centerTracking="Locked" radius="1.70" cueTag="GameplayCue.VFX.FireAOE">
+                <OnHit>
+                    <ApplyEffect effectId="EnemyAOEDamage"/>
+                </OnHit>
+            </AOE>
+            <AOE warningMode="Time" warningTime="1.35" executeMode="Time" executeTime="2.20" center="Target" centerTracking="Locked" radius="1.70" cueTag="GameplayCue.VFX.FireAOE">
+                <OnHit>
+                    <ApplyEffect effectId="EnemyAOEDamage"/>
+                </OnHit>
+            </AOE>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

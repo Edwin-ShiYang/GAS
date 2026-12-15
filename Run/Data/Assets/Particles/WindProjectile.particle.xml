@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ParticleEffectAsset version="1" id="52e79be1-b789-41c8-b2b1-ecf7c2c127fc" name="Wind Projectile">
+    <Parameters recipe="WindProjectile">
+        <Param name="shellLayer" type="string" value="Shell" />
+        <Param name="fragmentLayer" type="string" value="Fragment" />
+        <Param name="trailLayer" type="string" value="Trail" />
+        <Param name="movementThreshold" type="float" value="0.001" />
+        <Param name="trailSpacing" type="float" value="0.18" />
+        <Param name="minRate" type="float" value="14" />
+        <Param name="maxRate" type="float" value="52" />
+    </Parameters>
+    <Layer name="Shell"
+           offset="0,0,0"
+           burstCount="0"
+           useLocalSpace="true"
+           spawnOffsetXRange="-0.02,0.02"
+           spawnOffsetYRange="-0.02,0.02"
+           spawnOffsetZRange="-0.02,0.02"
+           speedRange="0,0"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="180,260"
+           lifetimeRange="0.3,0.4"
+           startSizeRange="2.0,2.5"
+           endSizeRange="2,2"
+           spawnRate="12"
+           looping="true"
+           startColor="255,230,105,255"
+           endColor="255,165,35,0"
+           texturePath="Data/Textures/VFX/18.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.8"/>
+    <Layer name="Fragment"
+           offset="0,0,0"
+           burstCount="0"
+           useLocalSpace="true"
+           spawnOffsetXRange="-0.075,0.075"
+           spawnOffsetYRange="-0.075,0.075"
+           spawnOffsetZRange="-0.075,0.075"
+           yawRange="0,360"
+           pitchRange="-22,22"
+           speedRange="0.06,0.14"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-320,-240"
+           lifetimeRange="0.2,0.3"
+           startSizeRange="0.46,0.62"
+           endSizeRange="0.72,0.95"
+           sizeAspect="1.15,0.85"
+           spawnRate="10"
+           looping="true"
+           startColor="255,240,170,220"
+           endColor="255,190,70,0"
+           texturePath="Data/Textures/VFX/7.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.35"/>
+    <Layer name="Trail"
+           offset="0,0,0"
+           burstCount="0"
+           useLocalSpace="false"
+           spawnOffsetXRange="-0.05,0.05"
+           spawnOffsetYRange="-0.05,0.05"
+           spawnOffsetZRange="-0.05,0.05"
+           speedRange="0,0"
+           rotationDegreesRange="0,360"
+           angularVelocityRange="-45,45"
+           lifetimeRange="0.24,0.38"
+           startSizeRange="0.34,0.48"
+           endSizeRange="0.72,0.95"
+           sizeAspect="1.18,0.88"
+           spawnRate="14"
+           looping="true"
+           startColor="245,205,95,185"
+           endColor="190,130,35,0"
+           texturePath="Data/Textures/VFX/smoke_08_a.png"
+           blendMode="ALPHA"
+           emissiveIntensity="1.05"/>
+</ParticleEffectAsset>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="3e56ab65-55e2-4db2-a7ce-8d663b1ede87" name="GE_Damage_Breath">
+    <GameplayEffectDefinition id="BreathDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-5.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

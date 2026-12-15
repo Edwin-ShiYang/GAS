@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="7475c123-c4fc-4a21-8234-06627e56cadf" name="GE_Immunity_Poison">
+    <GameplayEffectDefinition id="PoisonImmunity" durationPolicy="Duration" grantedTag="State.PoisonImmune" durationSeconds="10.0" stackingType="AggregateByTarget" stackLimitCount="1" stackDurationRefreshPolicy="RefreshOnSuccessfulApplication" stackExpirationPolicy="ClearEntireStack" />
+</GameplayEffectAsset>

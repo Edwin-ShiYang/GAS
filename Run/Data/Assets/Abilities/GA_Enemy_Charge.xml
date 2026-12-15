@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="1f4d9158-c0ae-4117-8b72-77e06fac913d" name="Enemy Charge" version="1">
+    <GameplayAbilityDefinition tag="Ability.Movement.EnemyCharge" type="Configured" cooldownDuration="5.0" cooldownTag="Cooldown.Movement.EnemyCharge" animationTrigger="ChargeTrigger" canBeCanceled="true">
+        <Actions>
+            <Facing startMode="Time" startTime="0" lockMode="Time" lockTime="0" turnSpeed="180" startToleranceDegrees="5"/>
+            <Charge startMode="Time" startTime="0.6" startEvent="ChargeStart" range="5.0" duration="0.4" motionProfile="Linear" contactRadius="0.65" warningEnabled="true" warningMode="Time" warningTime="0" warningWidth="1.3" knockbackDistance="0.8" knockbackDuration="0.2" knockbackInterruptAbilities="true" knockbackTriggerPolicy="FirstHit">
+                <OnHit>
+                    <ApplyEffect effectId="EnemyChargeDamage"/>
+                </OnHit>
+            </Charge>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+            <Tag name="State.Displaced"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

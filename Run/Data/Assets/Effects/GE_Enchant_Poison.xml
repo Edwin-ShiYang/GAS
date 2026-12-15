@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="5c82621b-56f1-4b3b-b576-2f7c3817563a" name="GE_Enchant_Poison">
+    <GameplayEffectDefinition id="WeaponEnchantPoison" durationPolicy="Infinite" grantedTag="Buff.WeaponEnchant.Poison" gameplayCueTag="GameplayCue.VFX.WeaponPoison">
+        <RemoveGameplayEffectsWithGrantedTags>
+            <Tag name="Buff.WeaponEnchant.Fire" />
+            <Tag name="Buff.WeaponEnchant.Poison" />
+            <Tag name="Buff.WeaponEnchant.Lightning" />
+            <Tag name="Buff.WeaponEnchant.Frost" />
+            <Tag name="Buff.WeaponEnchant.Wind" />
+        </RemoveGameplayEffectsWithGrantedTags>
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

@@ -1,31 +1,26 @@
 #pragma once
 
+#include "Game/ParticleEffectInstance.hpp"
 #include "Engine/AbilitySystem/GameplayCueNotify_Actor.hpp"
-#include "Engine/Math/Vec3.hpp"
 
-class ParticleEmitter;
+class Game;
 
 class GameplayCue_WindProjectile : public GameplayCueNotify_Actor
 {
 public:
-	GameplayCue_WindProjectile() = default;
-	~GameplayCue_WindProjectile() override = default;
-
-	void Update() override;
-	void WhileActive( Actor* targetActor, GameplayCueParameters const& params ) override;
-	void OnRemove( Actor* targetActor, GameplayCueParameters const& params ) override;
+    void WhileActive( Actor* targetActor, GameplayCueParameters const& params ) override;
+    void Update() override;
+    void OnRemove( Actor* targetActor, GameplayCueParameters const& params ) override;
 
 private:
-	void StartWindProjectile( Actor* targetActor );
-	void StopWindProjectile();
+    void Stop();
+    bool ReadInputs( Actor const& owner, ParticleEffectInputs& inputs ) const;
 
-private:
-	Actor* m_projectile = nullptr;
-
-	ParticleEmitter* m_shellEmitter = nullptr;
-	ParticleEmitter* m_fragmentEmitter = nullptr;
-	ParticleEmitter* m_trailEmitter = nullptr;
-
-	Vec3 m_previousPosition = Vec3::ZERO;
-	bool m_isActive = false;
+    AttachedParticleRecipe m_effect;
+    Actor const*           m_target    = nullptr;
+    Game const*            m_game      = nullptr;
+    ActorHandle            m_handle    = ActorHandle::INVALID;
+    ParticleSystem*        m_particles = nullptr;
+    std::string            m_error;
+    bool                   m_active    = false;
 };

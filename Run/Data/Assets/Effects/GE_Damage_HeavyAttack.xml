@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="917c4544-71d4-4002-94fe-a28f05fbb053" name="GE_Damage_HeavyAttack">
+    <GameplayEffectDefinition id="PlayerHeavyDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.CanTriggerOnHit" />
+            <Tag name="Effect.CanCrit" />
+            <Tag name="Effect.CanLifeSteal" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-40.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

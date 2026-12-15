@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="6dbd181b-3147-4a47-846f-439822a780ec" name="Chain Lightning" version="1">
+    <GameplayAbilityDefinition tag="Ability.ChainLightning" type="Configured" cooldownDuration="3.0" cooldownTag="Cooldown.ChainLightning" animationTrigger="ProjectileCastingTrigger" canBeCanceled="true" allowMovementWhileCasting="true">
+        <Actions>
+            <Chain executeMode="Event" executeEvent="SpawnProjectile" range="8" jumpDistance="3" maxTargets="3" cueTag="GameplayCue.VFX.LightningArc">
+                <OnHit>
+                    <ApplyEffect effectId="PlayerChainLightningDamage"/>
+                </OnHit>
+            </Chain>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

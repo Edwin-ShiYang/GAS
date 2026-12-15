@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="b802a573-42ee-45be-8248-1d7c291442c3" name="GE_Damage_WeaponLightning">
+    <GameplayEffectDefinition id="WeaponLightningDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.Damage.Lightning" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-5.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

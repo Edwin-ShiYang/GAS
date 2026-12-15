@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="43b87b07-df81-427b-a1d7-9b8b6951e29f" name="Enemy Melee Attack" version="1">
+    <GameplayAbilityDefinition tag="Ability.Melee.EnemyAttack" type="Configured" cooldownDuration="2.27" cooldownTag="Cooldown.Melee.EnemyAttack" animationTrigger="AttackTrigger">
+        <Actions>
+            <Melee startEvent="HitStart" endEvent="HitEnd" range="1.5" angleDegrees="120" startMode="Event" endMode="Event">
+                <OnHit>
+                    <ApplyEffect effectId="EnemyMeleeDamage"/>
+                </OnHit>
+            </Melee>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilitySystemComponentAsset version="1" id="38a01704-bebf-428b-b3db-3df88e6a449e" name="ASC_Priest">
+	<AbilitySystemComponentDefinition name="PriestASC">
+		<AttributeSet>
+			<Attribute name="Health" value="40.0"/>
+			<Attribute name="MaxHealth" value="40.0"/>
+			<Attribute name="MovementSpeed" value="1.0"/>
+			<Attribute name="AttackPower" value="100.0"/>
+			<Attribute name="Armor" value="0.0"/>
+		</AttributeSet>
+		<GrantedAbilities>
+			<GrantedAbility tag="Ability.Projectile.EnemyCast"/>
+			<GrantedAbility tag="Ability.Death"/>
+		</GrantedAbilities>
+	</AbilitySystemComponentDefinition>
+</AbilitySystemComponentAsset>

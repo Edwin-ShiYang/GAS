@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="cc0a3f9e-f3d0-43ea-b880-b714efd07b61" name="GE_Damage_WeaponFire">
+    <GameplayEffectDefinition id="WeaponFireDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.Damage.Fire" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-5.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

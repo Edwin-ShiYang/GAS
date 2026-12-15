@@ -9,20 +9,22 @@
 extern NamedStrings g_gameConfigBlackboard;
 
 //-----------------------------------------------------------------------------------------------
+enum class GameState
+{
+	Attract,
+	WavePreparation,
+	WaveInProgress,
+    Playing,
+	UpgradeSelection,
+	GameOver,
+	Count
+};
+
+//-----------------------------------------------------------------------------------------------
 enum class CameraMode
 {
     FreeFly,
     TopDown
-};
-
-//-----------------------------------------------------------------------------------------------
-enum class Faction
-{
-    UNKNOWN = -1,
-    GOOD,
-    EVIL,
-    NEUTRAL,
-    COUNT
 };
 
 //-----------------------------------------------------------------------------------------------

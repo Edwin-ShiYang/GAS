@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CharacterAsset version="1" id="22bc9eab-4361-4620-a9a2-f2339cda622c" name="CH_Summoner">
+	<CharacterDefinition id="Summoner" factionTag="Faction.Enemy" primaryAbilityAsset="833d16a4-7799-4e0b-b016-14c59aa49a7e" skeletalMesh="SK_Summoner" animationSet="SummonerAnimations" animationGraph="SummonerAnimGraph" asc="SummonerASC">
+		<HitReact enabled="true" interruptPolicy="Never" minIntervalSeconds="0.25" recoverySeconds="0.20" animationTrigger="" cueTag="GameplayCue.VFX.HitImpact" reactToPeriodicDamage="false"/>
+		<AI aiEnabled="true" sightRadius="20.0" attackRange="20.0"/>
+		<Physics runSpeed="0.0" turnSpeed="180.0" physicsRadius="1.0" physicsHeight="1.0"/>
+	</CharacterDefinition>
+</CharacterAsset>

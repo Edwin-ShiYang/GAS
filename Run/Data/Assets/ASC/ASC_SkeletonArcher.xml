@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilitySystemComponentAsset version="1" id="8b8ac27d-2430-4d87-8e1f-56bf81a7b924" name="ASC_SkeletonArcher">
+	<AbilitySystemComponentDefinition name="SkeletonArcherASC">
+		<AttributeSet>
+			<Attribute name="Health" value="30.0"/>
+			<Attribute name="MaxHealth" value="30.0"/>
+			<Attribute name="MovementSpeed" value="1.0"/>
+			<Attribute name="AttackPower" value="100.0"/>
+			<Attribute name="Armor" value="0.0"/>
+		</AttributeSet>
+		<GrantedAbilities>
+			<GrantedAbility tag="Ability.Projectile.Arrow"/>
+			<GrantedAbility tag="Ability.Death"/>
+		</GrantedAbilities>
+	</AbilitySystemComponentDefinition>
+</AbilitySystemComponentAsset>

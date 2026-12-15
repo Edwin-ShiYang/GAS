@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="b340bd7b-1c76-44fa-a732-295d8ba0e175" name="GE_Damage_WeaponFrost">
+    <GameplayEffectDefinition id="WeaponFrostDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.Damage.Frost" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-5.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="026a6d22-292e-4b8b-824c-82cc283f346b" name="GE_Burning">
+    <GameplayEffectDefinition id="Burning" gameplayCueTag="GameplayCue.VFX.Burning" durationPolicy="Duration" grantedTag="State.Burning" durationSeconds="6" periodSeconds="1.0" stackingType="AggregateByTarget" stackLimitCount="1" stackDurationRefreshPolicy="RefreshOnSuccessfulApplication" stackPeriodResetPolicy="NeverReset" stackExpirationPolicy="ClearEntireStack">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-3" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

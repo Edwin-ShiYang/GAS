@@ -1,37 +1,112 @@
 <Definitions>
-	<Tag name="Ability.Melee.Basic" />
-	<Tag name="Ability.Projectile.Fire" />
-	<Tag name="Ability.Summon.Archer" />
-	<Tag name="Ability.Death" />
-	
-	<Tag name="Faction.Player" />
-	<Tag name="Faction.Enemy" />
-	<Tag name="Faction.Neutral" />
-
-	<Tag name="Cooldown.Melee.Basic" />
-	<Tag name="Cooldown.Projectile.Fire" />
-	<Tag name="Cooldown.Summon.Archer" />
-
-	<Tag name="State.HitReact" />
-	<Tag name="State.Dead" />
-
-	<Tag name="Event.Breath" />
-	<Tag name="Event.AOE.Spawn" />
-	<Tag name="Event.HitReact" />
-	<Tag name="Event.Projectile.Spawn" />
-
-	<Tag name="GameplayCue.VFX.Breath" />
-	<Tag name="GameplayCue.VFX.HitImpact" />
-	<Tag name="GameplayCue.VFX.FireProjectile" />
-	<Tag name="GameplayCue.VFX.PoisonProjectile" />
-	<Tag name="GameplayCue.VFX.FrostProjectile" />
-	<Tag name="GameplayCue.VFX.LightningProjectile" />
-	<Tag name="GameplayCue.VFX.WindProjectile" />
-	<Tag name="GameplayCue.VFX.WindAOE" />
-	<Tag name="GameplayCue.VFX.FrostAOE" />
-	<Tag name="GameplayCue.VFX.FireAOE" />
-	<Tag name="GameplayCue.VFX.PoisonAOE" />
-	<Tag name="GameplayCue.VFX.LightningAOE" />
-	
-	<Tag name="Animation.Notify.End" />
+    <!--   Faction   -->
+    <Tag name="Faction.Player"/>
+    <Tag name="Faction.Enemy"/>
+    <Tag name="Faction.Neutral"/>
+    <!--   Ability   -->
+    <Tag name="Ability.Melee.LightAttack"/>
+    <Tag name="Ability.Melee.HeavyAttack"/>
+    <Tag name="Ability.AOE.Cast"/>
+    <Tag name="Ability.Projectile.Cast"/>
+    <Tag name="Ability.Projectile.Arrow"/>
+    <Tag name="Ability.Movement.ShieldCharge"/>
+    <Tag name="Ability.Movement.EnemyCharge"/>
+    <Tag name="Ability.Death"/>
+    <Tag name="Ability.Melee.EnemyAttack"/>
+    <Tag name="Ability.Projectile.EnemyCast"/>
+    <Tag name="Ability.AOE.EnemyCast"/>
+    <Tag name="Ability.AOE.EliteCast"/>
+    <Tag name="Ability.Summon.Skeletons"/>
+    <Tag name="Ability.Breath.Fire"/>
+    <!--   Element   -->
+    <Tag name="Element.Fire"/>
+    <Tag name="Element.Frost"/>
+    <Tag name="Element.Poison"/>
+    <Tag name="Element.Lightning"/>
+    <Tag name="Element.Wind"/>
+    <!--   Cooldown   -->
+    <Tag name="Cooldown.Melee.LightAttack"/>
+    <Tag name="Cooldown.Melee.HeavyAttack"/>
+    <Tag name="Cooldown.AOE.Cast"/>
+    <Tag name="Cooldown.Projectile.Cast"/>
+    <Tag name="Cooldown.Movement.ShieldCharge"/>
+    <Tag name="Cooldown.Movement.EnemyCharge"/>
+    <Tag name="Cooldown.Melee.EnemyAttack"/>
+    <Tag name="Cooldown.Projectile.EnemyCast"/>
+    <Tag name="Cooldown.Projectile.Arrow"/>
+    <Tag name="Cooldown.Summon.Skeletons"/>
+    <Tag name="Cooldown.AOE.EnemyCast"/>
+    <Tag name="Cooldown.AOE.EliteCast"/>
+    <Tag name="Cooldown.Breath.Fire"/>
+    <!--   State   -->
+    <Tag name="State.Dead"/>
+    <Tag name="State.Stunned"/>
+    <Tag name="State.Burning"/>
+    <Tag name="State.Poisoned"/>
+    <Tag name="State.Chilled"/>
+    <Tag name="State.PoisonImmune"/>
+    <Tag name="State.Displaced"/>
+    <Tag name="Event.HitReact"/>
+    <Tag name="Event.AOE.Spawn"/>
+    <Tag name="Event.Projectile.Spawn"/>
+    <!--   Buff   -->
+    <Tag name="Buff.Haste"/>
+    <Tag name="Buff.WeaponEnchant.Fire"/>
+    <Tag name="Buff.WeaponEnchant.Poison"/>
+    <Tag name="Buff.WeaponEnchant.Frost"/>
+    <Tag name="Buff.WeaponEnchant.Lightning"/>
+    <Tag name="Buff.WeaponEnchant.Wind"/>
+    <!--   GameplayCue   -->
+    <Tag name="GameplayCue.VFX.Breath"/>
+    <Tag name="GameplayCue.VFX.HitImpact"/>
+    <Tag name="GameplayCue.VFX.FireProjectile"/>
+    <Tag name="GameplayCue.VFX.PoisonProjectile"/>
+    <Tag name="GameplayCue.VFX.FrostProjectile"/>
+    <Tag name="GameplayCue.VFX.LightningProjectile"/>
+    <Tag name="GameplayCue.VFX.WindProjectile"/>
+    <Tag name="GameplayCue.VFX.WindAOE"/>
+    <Tag name="GameplayCue.VFX.FrostAOE"/>
+    <Tag name="GameplayCue.VFX.EnemyBirth"/>
+    <Tag name="GameplayCue.VFX.FireAOE"/>
+    <Tag name="GameplayCue.VFX.PoisonAOE"/>
+    <Tag name="GameplayCue.VFX.LightningAOE"/>
+    <Tag name="GameplayCue.VFX.Burning"/>
+    <Tag name="GameplayCue.VFX.Poisoned"/>
+    <Tag name="GameplayCue.VFX.Frost"/>
+    <Tag name="GameplayCue.VFX.Shock"/>
+    <Tag name="GameplayCue.VFX.WindDisplacement"/>
+    <Tag name="GameplayCue.VFX.WeaponFire"/>
+    <Tag name="GameplayCue.VFX.WeaponPoison"/>
+    <Tag name="GameplayCue.VFX.WeaponLightning"/>
+    <Tag name="GameplayCue.VFX.WeaponFrost"/>
+    <Tag name="GameplayCue.VFX.WeaponWind"/>
+    <Tag name="Effect.Damage"/>
+    <Tag name="Effect.CanCrit"/>
+    <Tag name="Effect.CanLifeSteal"/>
+    <Tag name="Effect.CanTriggerOnHit"/>
+    <Tag name="Effect.Damage.Fire"/>
+    <Tag name="Effect.Damage.Poison"/>
+    <Tag name="Effect.Damage.Frost"/>
+    <Tag name="Effect.Damage.Lightning"/>
+    <Tag name="Effect.Damage.Wind"/>
+    <Tag name="GameplayCue.VFX.CriticalImpact"/>
+    <!--   Animation   -->
+    <Tag name="Animation.Notify.End"/>
+    <!--   Configured ability demonstration   -->
+    <Tag name="Ability.HeavyBlast"/>
+    <Tag name="Cooldown.HeavyBlast"/>
+    <Tag name="Ability.FlameSlam"/>
+    <Tag name="Cooldown.FlameSlam"/>
+    <Tag name="Ability.WindBlade"/>
+    <Tag name="Cooldown.WindBlade"/>
+    <Tag name="GameplayCue.VFX.WindBlade"/>
+    <Tag name="Ability.ChainLightning"/>
+    <Tag name="Cooldown.ChainLightning"/>
+    <Tag name="Ability.Shockwave"/>
+    <Tag name="Cooldown.Shockwave"/>
+    <Tag name="GameplayCue.VFX.LightningArc"/>
+    <Tag name="Ability.PoisonBolt"/>
+    <Tag name="Cooldown.PoisonBolt"/>
+    <Tag name="Ability.FrostBolt"/>
+    <Tag name="Cooldown.FrostBolt"/>
 </Definitions>

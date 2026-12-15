@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="a2885ac6-fb1d-4ce3-8db3-f9a3b94ee0b2" name="Enemy Projectile Cast" version="1">
+    <GameplayAbilityDefinition tag="Ability.Projectile.EnemyCast" type="Configured" cooldownDuration="1.85" cooldownTag="Cooldown.Projectile.EnemyCast" animationTrigger="CastingTrigger">
+        <Actions>
+            <Facing lockTime="1.50" turnSpeed="180" startToleranceDegrees="30" startMode="Time" startEvent="Activate" lockMode="Time" lockEvent="AnimEnd"/>
+            <Projectile spawnEvent="SpawnProjectile" projectileId="EnemyProjectile" cueTag="GameplayCue.VFX.FireProjectile" spawnMode="Event" projectileCount="3" spreadAngleDegrees="60" maxDirectHitsPerTarget="1" maxImpactsPerVolley="1">
+                <OnHit>
+                    <ApplyEffect effectId="EnemyProjectileDamage"/>
+                </OnHit>
+            </Projectile>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

@@ -4,25 +4,22 @@
 #include "Game/Controller.hpp"
 
 //-----------------------------------------------------------------------------------------------
-class Game;
-class Actor;
+#include "Engine/Math/Vec2.hpp"
 
 //-----------------------------------------------------------------------------------------------
 class AIController : public Controller
 {
 public:
-    AIController( Game* game, ActorHandle const& actorHandle );
-    ~AIController() = default;
-    void RenderDebug() const;
+	AIController( Game* game, ActorHandle const& actorHandle );
+	~AIController() = default;
+	void Update();
+	void RenderDebug() const;
+	Vec2 GetPreferredVelocity() const { return m_preferredVelocity; }
 
 private:
-    void ChasePlayer( Character& character );
-    void TurnTowardDirection( Character* character );
+	void ClearTarget();
 
-public:
-    void        Update();
-    ActorHandle m_actorHandle = ActorHandle::INVALID;
-
-private:
-    Actor* m_targetActor = nullptr;
+	ActorHandle m_targetHandle = ActorHandle::INVALID;
+	Vec2 m_preferredVelocity = Vec2::ZERO;
+	bool m_isHolding = false;
 };

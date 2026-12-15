@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CharacterAsset version="1" id="4c3760be-853f-401a-a750-dd801781d4fd" name="CH_Skeleton">
+	<CharacterDefinition id="Skeleton" factionTag="Faction.Enemy" primaryAbilityAsset="43b87b07-df81-427b-a1d7-9b8b6951e29f" skeletalMesh="SK_Skeleton" animationSet="SkeletonAnimations" animationGraph="SkeletonAnimGraph" asc="SkeletonASC" projectileSpawnOffset="0.0,0.0,0.0">
+    <HitReact enabled="true" interruptPolicy="Always" minIntervalSeconds="0.25" recoverySeconds="0.20" animationTrigger="HitReactTrigger" cueTag="GameplayCue.VFX.HitImpact" reactToPeriodicDamage="false"/>
+    <AI aiEnabled="true" sightRadius="20.0" attackRange="1.0"/>
+    <Physics runSpeed="2.0f" turnSpeed="180.0" physicsRadius="1.0" physicsHeight="1.0"/>
+    <Weapon id="Straightsword"/>
+</CharacterDefinition>
+</CharacterAsset>

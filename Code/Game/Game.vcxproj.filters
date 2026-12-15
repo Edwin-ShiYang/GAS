@@ -1,52 +1,136 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
   <ItemGroup>
+    <Filter Include="Application">
+      <UniqueIdentifier>{c46cd530-e81d-4767-aa81-03f96d3fb300}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Data">
       <UniqueIdentifier>{b296c5f8-b5af-4507-8b8a-308ce94c4155}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Data\Shaders">
-      <UniqueIdentifier>{e417bd36-57ae-407b-8592-1354a52aa868}</UniqueIdentifier>
+    <Filter Include="Data\Assets\Characters">
+      <UniqueIdentifier>{4DA6F94D-367D-4C41-8C64-458A9EE0F899}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data\Assets">
+      <UniqueIdentifier>{12ba2e79-8d73-4287-8ecb-d719ee8ef532}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data\Assets\AnimGraphs">
+      <UniqueIdentifier>{a30a1a67-a4ed-5332-9bca-aea90ed0bad8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data\Assets\ASC">
+      <UniqueIdentifier>{66509349-c17b-492b-bcd4-a841131c69bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data\Assets\Abilities">
+      <UniqueIdentifier>{e875243d-3f4a-4af2-900d-2bfb51548598}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data\Assets\Effects">
+      <UniqueIdentifier>{fdc6d492-36d5-5868-a8ab-019b1eb2f3ea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data\Assets\Particles">
+      <UniqueIdentifier>{2176d7af-e843-43db-a5b3-ba77601074b6}</UniqueIdentifier>
     </Filter>
     <Filter Include="Data\Definitions">
       <UniqueIdentifier>{b75798d4-9894-438b-8426-f3e9aa96ff8e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Data\Shaders">
+      <UniqueIdentifier>{e417bd36-57ae-407b-8592-1354a52aa868}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor">
+      <UniqueIdentifier>{e654878e-4c42-4de4-92bc-8da1e1c2c38e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor\Abilities">
+      <UniqueIdentifier>{7900b458-7a57-5bcd-b904-2574b4f3b869}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor\Common">
+      <UniqueIdentifier>{cf2b3629-78c5-4994-81a0-decc85b1b271}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor\Debug">
+      <UniqueIdentifier>{0c531260-c6d2-4c36-a20f-fadbdc93a29c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor\Effects">
+      <UniqueIdentifier>{de45214b-694a-58f0-886b-2be647710185}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor\Enemies">
+      <UniqueIdentifier>{0e905951-a539-5629-b96c-507aa1caba03}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor\Player">
+      <UniqueIdentifier>{8405bca3-1fc5-5995-a84e-b2bbfea7535b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor\Particles">
+      <UniqueIdentifier>{f1b3ea92-7d94-48a1-bd54-92108047a2a3}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Game">
       <UniqueIdentifier>{048fc76c-bff9-4b7c-bc1f-2246d0e8a3b2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application">
-      <UniqueIdentifier>{c46cd530-e81d-4767-aa81-03f96d3fb300}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Definitions">
-      <UniqueIdentifier>{e033b5a0-d404-4e7a-a10e-8e2aca91f2ef}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Primitive">
-      <UniqueIdentifier>{9638702a-5769-4636-b69c-730fc524d407}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Abilities">
       <UniqueIdentifier>{9f17b42f-7cb9-40ab-9325-86916471f68a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="UI">
-      <UniqueIdentifier>{99e68223-1981-4939-af98-f58e65dd88c3}</UniqueIdentifier>
+    <Filter Include="Game\Abilities\Behaviors">
+      <UniqueIdentifier>{0a8f73f4-af41-4c27-8860-2b2cb4d6dec0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Characters">
+      <UniqueIdentifier>{ce6bbbb0-30e9-4858-9030-51708355bdfd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Combat">
+      <UniqueIdentifier>{90480983-f842-47b0-b0b1-0f30b16c55df}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Controllers">
+      <UniqueIdentifier>{27e9313a-9e68-4424-9884-9017931d8a5d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Cues">
       <UniqueIdentifier>{bc7889e0-46d5-482f-8226-163c3f7d7c00}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Game\Projectile">
+    <Filter Include="Game\Cues\Actor">
+      <UniqueIdentifier>{115688a3-c098-4920-8786-306463bc4a19}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Cues\Static">
+      <UniqueIdentifier>{38ae445a-cbab-480f-9d1c-dd19ace5597a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Particles">
+      <UniqueIdentifier>{dd6de420-d642-4799-95d3-747329101523}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Projectiles">
       <UniqueIdentifier>{893c0406-aca1-413c-a6bb-fce0b1656776}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Game\Cues\Projectile">
-      <UniqueIdentifier>{8f94e0f8-3372-48a2-b873-a81172758c8f}</UniqueIdentifier>
+    <Filter Include="Game\Spawning">
+      <UniqueIdentifier>{6c08880e-a996-4750-ae66-ea76ca78fbb8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Upgrades">
+      <UniqueIdentifier>{74761119-78c6-5ed5-8e46-c5255f930e31}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\World">
+      <UniqueIdentifier>{0ab1cc36-c628-42d9-a695-1f23bed7e21f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty">
+      <UniqueIdentifier>{c38677c8-4d9d-5726-9678-4fc0c34c2c42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty\ImGuiNodeEditor">
+      <UniqueIdentifier>{cce27ce9-99be-53a3-a7d0-70f419521459}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{99e68223-1981-4939-af98-f58e65dd88c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\HUD">
+      <UniqueIdentifier>{49670505-e555-4f4b-91a3-df8312046e7e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Upgrades">
+      <UniqueIdentifier>{d8377b44-51ba-4a8f-ac18-338fb75a3c86}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI\Widgets">
+      <UniqueIdentifier>{36bf1dd9-5b40-4076-bdce-44a22417b457}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Game.cpp">
-      <Filter>Game</Filter>
+    <ClCompile Include="../ThirdParty/ImGuiNodeEditor/crude_json.cpp">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
     </ClCompile>
-    <ClCompile Include="Primitive.cpp">
-      <Filter>Primitive</Filter>
+    <ClCompile Include="../ThirdParty/ImGuiNodeEditor/imgui_canvas.cpp">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
     </ClCompile>
-    <ClCompile Include="Main_Windows.cpp">
-      <Filter>Application</Filter>
+    <ClCompile Include="../ThirdParty/ImGuiNodeEditor/imgui_node_editor.cpp">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="../ThirdParty/ImGuiNodeEditor/imgui_node_editor_api.cpp">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
     </ClCompile>
     <ClCompile Include="App.cpp">
       <Filter>Application</Filter>
@@ -54,258 +138,793 @@
     <ClCompile Include="GameCommon.cpp">
       <Filter>Application</Filter>
     </ClCompile>
-    <ClCompile Include="Cube.cpp">
-      <Filter>Primitive</Filter>
+    <ClCompile Include="GameGASRegistration.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+    <ClCompile Include="Main_Windows.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+    <ClCompile Include="AbilityTuningSession.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="AbilityAsset.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="AbilityAssetLibrary.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayEffectAssetLibrary.cpp">
+      <Filter>Data\Assets</Filter>
+    </ClCompile>
+    <ClCompile Include="AbilityAssetLoader.cpp">
+      <Filter>Data\Definitions</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAbilityActions.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAbilityGraphPanel.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAbilityDetailsPanel.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAbilityDocument.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAbilitySchema.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAbilityTimelinePanel.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="AbilityPreviewSession.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAbilityPreviewPanel.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerConfiguredAbilityPanel.cpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerTools.cpp">
+      <Filter>Editor\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAssetBrowser.cpp">
+      <Filter>Editor\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerUI.cpp">
+      <Filter>Editor\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerXmlFile.cpp">
+      <Filter>Editor\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="GameDebugTools.cpp">
+      <Filter>Editor\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerEffectDocument.cpp">
+      <Filter>Editor\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerEffectPanel.cpp">
+      <Filter>Editor\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerParticleDocument.cpp">
+      <Filter>Editor\Particles</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerParticlePanel.cpp">
+      <Filter>Editor\Particles</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerParticleGraphPanel.cpp">
+      <Filter>Editor\Particles</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticlePreviewSession.cpp">
+      <Filter>Editor\Particles</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerEnemyLoadoutDocument.cpp">
+      <Filter>Editor\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAttributeDocument.cpp">
+      <Filter>Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerCharacterDocument.cpp">
+      <Filter>Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="CharacterPreviewSession.cpp">
+      <Filter>Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerCharacterPanel.cpp">
+      <Filter>Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAnimationGraphPanel.cpp">
+      <Filter>Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAttributePanel.cpp">
+      <Filter>Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerEnemyLoadoutPanel.cpp">
+      <Filter>Editor\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerAbilityEquipmentPanel.cpp">
+      <Filter>Editor\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="DesignerKeyBindingsPanel.cpp">
+      <Filter>Editor\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Game.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="GameResources.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="GameEditor.cpp">
+      <Filter>Editor\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="AbilityTrigger.cpp">
+      <Filter>Game\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="AbilityWarning.cpp">
+      <Filter>Game\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="ConfiguredAbilityAnimation.cpp">
+      <Filter>Game\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="ConfiguredAbilityDefinition.cpp">
+      <Filter>Game\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayAbility_Configured.cpp">
+      <Filter>Game\Abilities</Filter>
+    </ClCompile>
+    <ClCompile Include="AbilityBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="AbilityBehaviorRegistry.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="AOEAbilityBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="AOEImpactBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="BreathAbilityBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="ChainAbilityBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="ChargeAbilityBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="DeathAbilityBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="FacingAbilityBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="ImpactBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="ImpactBehaviorRegistry.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="MeleeAbilityBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="ProjectileAbilityBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClCompile>
+    <ClCompile Include="SpawnEnemyAbilityBehavior.cpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
     </ClCompile>
     <ClCompile Include="Character.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="Equipment.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="PlayerController.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="GameplayAbility_Melee.cpp">
-      <Filter>Game\Abilities</Filter>
-    </ClCompile>
-    <ClCompile Include="AbilitySlot.cpp">
-      <Filter>UI</Filter>
-    </ClCompile>
-    <ClCompile Include="GameplayAbility_Summon.cpp">
-      <Filter>Game\Abilities</Filter>
-    </ClCompile>
-    <ClCompile Include="Controller.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="HealthOrb.cpp">
-      <Filter>UI</Filter>
-    </ClCompile>
-    <ClCompile Include="GameplayCue_HitImpact.cpp">
-      <Filter>Game\Cues</Filter>
-    </ClCompile>
-    <ClCompile Include="GameplayAbility_HitReact.cpp">
-      <Filter>Game\Abilities</Filter>
-    </ClCompile>
-    <ClCompile Include="Hotbar.cpp">
-      <Filter>UI</Filter>
-    </ClCompile>
-    <ClCompile Include="ManaOrb.cpp">
-      <Filter>UI</Filter>
-    </ClCompile>
-    <ClCompile Include="Prop.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="UIWidget.cpp">
-      <Filter>UI</Filter>
-    </ClCompile>
-    <ClCompile Include="AIController.cpp">
-      <Filter>Game</Filter>
+      <Filter>Game\Characters</Filter>
     </ClCompile>
     <ClCompile Include="CharacterDefinition.cpp">
-      <Filter>Definitions</Filter>
+      <Filter>Game\Characters</Filter>
     </ClCompile>
-    <ClCompile Include="SkeletalMeshDefinition.cpp">
-      <Filter>Definitions</Filter>
+    <ClCompile Include="AnimationGraphAssetLibrary.cpp">
+      <Filter>Data\Assets</Filter>
     </ClCompile>
-    <ClCompile Include="StaticMeshDefinition.cpp">
-      <Filter>Definitions</Filter>
+    <ClCompile Include="CharacterAssetLibrary.cpp">
+      <Filter>Game\Characters</Filter>
     </ClCompile>
-    <ClCompile Include="SpawnDefinition.cpp">
-      <Filter>Definitions</Filter>
+    <ClCompile Include="AbilitySystemComponentAssetLibrary.cpp">
+      <Filter>Data\Assets</Filter>
     </ClCompile>
-    <ClCompile Include="GameplayAbility_AOE.cpp">
-      <Filter>Game\Abilities</Filter>
-    </ClCompile>
-    <ClCompile Include="GameplayAbility_Projectile.cpp">
-      <Filter>Game\Abilities</Filter>
-    </ClCompile>
-    <ClCompile Include="GameplayAbility_Breath.cpp">
-      <Filter>Game\Abilities</Filter>
-    </ClCompile>
-    <ClCompile Include="Projectile.cpp">
-      <Filter>Game\Projectile</Filter>
+    <ClCompile Include="Equipment.cpp">
+      <Filter>Game\Characters</Filter>
     </ClCompile>
     <ClCompile Include="EquipmentDefinition.cpp">
-      <Filter>Definitions</Filter>
+      <Filter>Game\Characters</Filter>
     </ClCompile>
-    <ClCompile Include="ProjectileSpawnPoint.cpp">
-      <Filter>Game\Projectile</Filter>
+    <ClCompile Include="AOEExecution.cpp">
+      <Filter>Game\Combat</Filter>
     </ClCompile>
-    <ClCompile Include="ProjectileDefinition.cpp" />
-    <ClCompile Include="GameplayAbility_Death.cpp">
-      <Filter>Game\Abilities</Filter>
+    <ClCompile Include="CombatGeometry.cpp">
+      <Filter>Game\Combat</Filter>
     </ClCompile>
-    <ClCompile Include="GameplayCue_PoisonAOE.cpp">
-      <Filter>Game\Cues</Filter>
+    <ClCompile Include="GameDamageRules.cpp">
+      <Filter>Game\Combat</Filter>
     </ClCompile>
-    <ClCompile Include="GameplayCue_LightningAOE.cpp">
-      <Filter>Game\Cues</Filter>
+    <ClCompile Include="GameHitReaction.cpp">
+      <Filter>Game\Combat</Filter>
     </ClCompile>
-    <ClCompile Include="GameplayCue_WindAOE.cpp">
-      <Filter>Game\Cues</Filter>
+    <ClCompile Include="GameHitResponse.cpp">
+      <Filter>Game\Combat</Filter>
     </ClCompile>
-    <ClCompile Include="GameplayCue_FrostAOE.cpp">
-      <Filter>Game\Cues</Filter>
+    <ClCompile Include="GameTargeting.cpp">
+      <Filter>Game\Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="AIController.cpp">
+      <Filter>Game\Controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="Controller.cpp">
+      <Filter>Game\Controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="ORCAAgent.cpp">
+      <Filter>Game\Controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerAbilityBinding.cpp">
+      <Filter>Game\Controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerController.cpp">
+      <Filter>Game\Controllers</Filter>
     </ClCompile>
     <ClCompile Include="GameplayCue_Breath.cpp">
-      <Filter>Game\Cues</Filter>
+      <Filter>Game\Cues\Actor</Filter>
     </ClCompile>
-    <ClCompile Include="GameplayCue_PoisonProjectile.cpp">
-      <Filter>Game\Cues\Projectile</Filter>
-    </ClCompile>
-    <ClCompile Include="GameplayCue_FireAOE.cpp">
-      <Filter>Game\Cues</Filter>
+    <ClCompile Include="GameplayCue_Burning.cpp">
+      <Filter>Game\Cues\Actor</Filter>
     </ClCompile>
     <ClCompile Include="GameplayCue_FireProjectile.cpp">
-      <Filter>Game\Cues\Projectile</Filter>
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_Frost.cpp">
+      <Filter>Game\Cues\Actor</Filter>
     </ClCompile>
     <ClCompile Include="GameplayCue_FrostProjectile.cpp">
-      <Filter>Game\Cues\Projectile</Filter>
+      <Filter>Game\Cues\Actor</Filter>
     </ClCompile>
     <ClCompile Include="GameplayCue_LightningProjectile.cpp">
-      <Filter>Game\Cues\Projectile</Filter>
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_Poisoned.cpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_PoisonProjectile.cpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_Shock.cpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_WeaponFire.cpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_WeaponFrost.cpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_WeaponLightning.cpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_WeaponPoison.cpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_WeaponWind.cpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_WindBlade.cpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_WindDisplacement.cpp">
+      <Filter>Game\Cues\Actor</Filter>
     </ClCompile>
     <ClCompile Include="GameplayCue_WindProjectile.cpp">
-      <Filter>Game\Cues\Projectile</Filter>
+      <Filter>Game\Cues\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_EnemyBirth.cpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_FireAOE.cpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_FrostAOE.cpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_HitImpact.cpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_LightningAOE.cpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_LightningArc.cpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_PoisonAOE.cpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayCue_WindAOE.cpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClCompile>
+    <ClCompile Include="Projectile.cpp">
+      <Filter>Game\Projectiles</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleEffectDefinition.cpp">
+      <Filter>Data\Definitions</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleEffectInstance.cpp">
+      <Filter>Game\Particles</Filter>
+    </ClCompile>
+    <ClCompile Include="ProjectileDefinition.cpp">
+      <Filter>Game\Projectiles</Filter>
+    </ClCompile>
+    <ClCompile Include="ProjectileSpawnPoint.cpp">
+      <Filter>Game\Projectiles</Filter>
+    </ClCompile>
+    <ClCompile Include="SpawnDefinition.cpp">
+      <Filter>Game\Spawning</Filter>
     </ClCompile>
     <ClCompile Include="WaveManager.cpp">
-      <Filter>Game</Filter>
+      <Filter>Game\Spawning</Filter>
+    </ClCompile>
+    <ClCompile Include="RunUpgradeSystem.cpp">
+      <Filter>Game\Upgrades</Filter>
+    </ClCompile>
+    <ClCompile Include="Cube.cpp">
+      <Filter>Game\World</Filter>
+    </ClCompile>
+    <ClCompile Include="Primitive.cpp">
+      <Filter>Game\World</Filter>
+    </ClCompile>
+    <ClCompile Include="Prop.cpp">
+      <Filter>Game\World</Filter>
+    </ClCompile>
+    <ClCompile Include="SkeletalMeshDefinition.cpp">
+      <Filter>Game\World</Filter>
+    </ClCompile>
+    <ClCompile Include="StaticMeshDefinition.cpp">
+      <Filter>Game\World</Filter>
+    </ClCompile>
+    <ClCompile Include="AbilitySlot.cpp">
+      <Filter>UI\HUD</Filter>
+    </ClCompile>
+    <ClCompile Include="CombatHUDLayout.cpp">
+      <Filter>UI\HUD</Filter>
+    </ClCompile>
+    <ClCompile Include="DamageNumbers.cpp">
+      <Filter>UI\HUD</Filter>
+    </ClCompile>
+    <ClCompile Include="HealthOrb.cpp">
+      <Filter>UI\HUD</Filter>
+    </ClCompile>
+    <ClCompile Include="Hotbar.cpp">
+      <Filter>UI\HUD</Filter>
+    </ClCompile>
+    <ClCompile Include="ManaOrb.cpp">
+      <Filter>UI\HUD</Filter>
+    </ClCompile>
+    <ClCompile Include="RunUpgradeHUD.cpp">
+      <Filter>UI\HUD</Filter>
+    </ClCompile>
+    <ClCompile Include="UpgradeCard.cpp">
+      <Filter>UI\Upgrades</Filter>
+    </ClCompile>
+    <ClCompile Include="UpgradeSelectionPanel.cpp">
+      <Filter>UI\Upgrades</Filter>
+    </ClCompile>
+    <ClCompile Include="UIWidget.cpp">
+      <Filter>UI\Widgets</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Game.hpp">
-      <Filter>Game</Filter>
+    <ClInclude Include="../ThirdParty/ImGuiNodeEditor/crude_json.h">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
     </ClInclude>
-    <ClInclude Include="Primitive.hpp">
-      <Filter>Primitive</Filter>
+    <ClInclude Include="../ThirdParty/ImGuiNodeEditor/imgui_bezier_math.h">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="../ThirdParty/ImGuiNodeEditor/imgui_canvas.h">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="../ThirdParty/ImGuiNodeEditor/imgui_extra_math.h">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="../ThirdParty/ImGuiNodeEditor/imgui_node_editor.h">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="../ThirdParty/ImGuiNodeEditor/imgui_node_editor_internal.h">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
     </ClInclude>
     <ClInclude Include="App.hpp">
-      <Filter>Application</Filter>
-    </ClInclude>
-    <ClInclude Include="GameCommon.hpp">
       <Filter>Application</Filter>
     </ClInclude>
     <ClInclude Include="EngineBuildPreferences.hpp">
       <Filter>Application</Filter>
     </ClInclude>
-    <ClInclude Include="Cube.hpp">
-      <Filter>Primitive</Filter>
+    <ClInclude Include="GameCommon.hpp">
+      <Filter>Application</Filter>
+    </ClInclude>
+    <ClInclude Include="GameGASRegistration.hpp">
+      <Filter>Application</Filter>
+    </ClInclude>
+    <ClInclude Include="AbilityTuningSession.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="AbilityAsset.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="AbilityAssetLibrary.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayEffectAssetLibrary.hpp">
+      <Filter>Data\Assets</Filter>
+    </ClInclude>
+    <ClInclude Include="AbilityAssetLoader.hpp">
+      <Filter>Data\Definitions</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAbilityActions.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAbilityGraphPanel.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAbilityDetailsPanel.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAbilityDocument.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAbilitySchema.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAbilityTimelinePanel.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="AbilityPreviewSession.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAbilityPreviewPanel.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerConfiguredAbilityPanel.hpp">
+      <Filter>Editor\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerTools.hpp">
+      <Filter>Editor\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAssetBrowser.hpp">
+      <Filter>Editor\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerUI.hpp">
+      <Filter>Editor\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerWorkspaceRegion.hpp">
+      <Filter>Editor\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerXmlFile.hpp">
+      <Filter>Editor\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="GameDebugTools.hpp">
+      <Filter>Editor\Debug</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerEffectDocument.hpp">
+      <Filter>Editor\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerEffectPanel.hpp">
+      <Filter>Editor\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerParticleDocument.hpp">
+      <Filter>Editor\Particles</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerParticlePanel.hpp">
+      <Filter>Editor\Particles</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerParticleGraphPanel.hpp">
+      <Filter>Editor\Particles</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticlePreviewSession.hpp">
+      <Filter>Editor\Particles</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerEnemyLoadoutDocument.hpp">
+      <Filter>Editor\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAttributeDocument.hpp">
+      <Filter>Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerCharacterDocument.hpp">
+      <Filter>Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="CharacterPreviewSession.hpp">
+      <Filter>Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerCharacterPanel.hpp">
+      <Filter>Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAnimationGraphPanel.hpp">
+      <Filter>Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAttributePanel.hpp">
+      <Filter>Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerEnemyLoadoutPanel.hpp">
+      <Filter>Editor\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerAbilityEquipmentPanel.hpp">
+      <Filter>Editor\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="DesignerKeyBindingsPanel.hpp">
+      <Filter>Editor\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Game.hpp">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GameResources.hpp">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GameEditor.hpp">
+      <Filter>Editor\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="AbilityTrigger.hpp">
+      <Filter>Game\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="AbilityWarning.hpp">
+      <Filter>Game\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="BreathState.hpp">
+      <Filter>Game\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="ConfiguredAbilityAnimation.hpp">
+      <Filter>Game\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="ConfiguredAbilityDefinition.hpp">
+      <Filter>Game\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayAbility_Configured.hpp">
+      <Filter>Game\Abilities</Filter>
+    </ClInclude>
+    <ClInclude Include="AbilityBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="AbilityBehaviorRegistry.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="AOEAbilityBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="AOEImpactBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="BreathAbilityBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="ChainAbilityBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="ChargeAbilityBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="DeathAbilityBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="FacingAbilityBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="ImpactBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="ImpactBehaviorRegistry.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="MeleeAbilityBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="ProjectileAbilityBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
+    </ClInclude>
+    <ClInclude Include="SpawnEnemyAbilityBehavior.hpp">
+      <Filter>Game\Abilities\Behaviors</Filter>
     </ClInclude>
     <ClInclude Include="Character.hpp">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="Equipment.hpp">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerController.hpp">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="GameplayAbility_Melee.hpp">
-      <Filter>Game\Abilities</Filter>
-    </ClInclude>
-    <ClInclude Include="AbilitySlot.hpp">
-      <Filter>UI</Filter>
-    </ClInclude>
-    <ClInclude Include="GameplayAbility_Summon.hpp">
-      <Filter>Game\Abilities</Filter>
-    </ClInclude>
-    <ClInclude Include="Controller.hpp">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="HealthOrb.hpp">
-      <Filter>UI</Filter>
-    </ClInclude>
-    <ClInclude Include="GameplayCue_HitImpact.hpp">
-      <Filter>Game\Cues</Filter>
-    </ClInclude>
-    <ClInclude Include="GameplayAbility_HitReact.hpp">
-      <Filter>Game\Abilities</Filter>
-    </ClInclude>
-    <ClInclude Include="Hotbar.hpp">
-      <Filter>UI</Filter>
-    </ClInclude>
-    <ClInclude Include="ManaOrb.hpp">
-      <Filter>UI</Filter>
-    </ClInclude>
-    <ClInclude Include="Prop.hpp">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="UIWidget.hpp">
-      <Filter>UI</Filter>
-    </ClInclude>
-    <ClInclude Include="AIController.hpp">
-      <Filter>Game</Filter>
+      <Filter>Game\Characters</Filter>
     </ClInclude>
     <ClInclude Include="CharacterDefinition.hpp">
-      <Filter>Definitions</Filter>
+      <Filter>Game\Characters</Filter>
     </ClInclude>
-    <ClInclude Include="SkeletalMeshDefinition.hpp">
-      <Filter>Definitions</Filter>
+    <ClInclude Include="AnimationGraphAssetLibrary.hpp">
+      <Filter>Data\Assets</Filter>
     </ClInclude>
-    <ClInclude Include="StaticMeshDefinition.hpp">
-      <Filter>Definitions</Filter>
+    <ClInclude Include="CharacterAssetLibrary.hpp">
+      <Filter>Game\Characters</Filter>
     </ClInclude>
-    <ClInclude Include="SpawnDefinition.hpp">
-      <Filter>Definitions</Filter>
+    <ClInclude Include="AbilitySystemComponentAssetLibrary.hpp">
+      <Filter>Data\Assets</Filter>
     </ClInclude>
-    <ClInclude Include="GameplayAbility_AOE.hpp">
-      <Filter>Game\Abilities</Filter>
-    </ClInclude>
-    <ClInclude Include="GameplayAbility_Projectile.hpp">
-      <Filter>Game\Abilities</Filter>
-    </ClInclude>
-    <ClInclude Include="GameplayAbility_Breath.hpp">
-      <Filter>Game\Abilities</Filter>
-    </ClInclude>
-    <ClInclude Include="Projectile.hpp">
-      <Filter>Game\Projectile</Filter>
+    <ClInclude Include="Equipment.hpp">
+      <Filter>Game\Characters</Filter>
     </ClInclude>
     <ClInclude Include="EquipmentDefinition.hpp">
-      <Filter>Definitions</Filter>
+      <Filter>Game\Characters</Filter>
     </ClInclude>
-    <ClInclude Include="ProjectileSpawnPoint.hpp">
-      <Filter>Game\Projectile</Filter>
+    <ClInclude Include="AOEExecution.hpp">
+      <Filter>Game\Combat</Filter>
     </ClInclude>
-    <ClInclude Include="ProjectileDefinition.hpp" />
-    <ClInclude Include="GameplayAbility_Death.hpp">
-      <Filter>Game\Abilities</Filter>
+    <ClInclude Include="CombatGeometry.hpp">
+      <Filter>Game\Combat</Filter>
     </ClInclude>
-    <ClInclude Include="GameplayCue_PoisonAOE.hpp">
-      <Filter>Game\Cues</Filter>
+    <ClInclude Include="GameDamageRules.hpp">
+      <Filter>Game\Combat</Filter>
     </ClInclude>
-    <ClInclude Include="GameplayCue_LightningAOE.hpp">
-      <Filter>Game\Cues</Filter>
+    <ClInclude Include="GameHitReaction.hpp">
+      <Filter>Game\Combat</Filter>
     </ClInclude>
-    <ClInclude Include="GameplayCue_WindAOE.hpp">
-      <Filter>Game\Cues</Filter>
+    <ClInclude Include="GameHitResponse.hpp">
+      <Filter>Game\Combat</Filter>
     </ClInclude>
-    <ClInclude Include="GameplayCue_FrostAOE.hpp">
-      <Filter>Game\Cues</Filter>
+    <ClInclude Include="GameTargeting.hpp">
+      <Filter>Game\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="AIController.hpp">
+      <Filter>Game\Controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="Controller.hpp">
+      <Filter>Game\Controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="ORCAAgent.hpp">
+      <Filter>Game\Controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerAbilityBinding.hpp">
+      <Filter>Game\Controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerAbilityInputBuffer.hpp">
+      <Filter>Game\Controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerController.hpp">
+      <Filter>Game\Controllers</Filter>
     </ClInclude>
     <ClInclude Include="GameplayCue_Breath.hpp">
-      <Filter>Game\Cues</Filter>
+      <Filter>Game\Cues\Actor</Filter>
     </ClInclude>
-    <ClInclude Include="GameplayCue_PoisonProjectile.hpp">
-      <Filter>Game\Cues\Projectile</Filter>
-    </ClInclude>
-    <ClInclude Include="GameplayCue_FireAOE.hpp">
-      <Filter>Game\Cues</Filter>
+    <ClInclude Include="GameplayCue_Burning.hpp">
+      <Filter>Game\Cues\Actor</Filter>
     </ClInclude>
     <ClInclude Include="GameplayCue_FireProjectile.hpp">
-      <Filter>Game\Cues\Projectile</Filter>
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_Frost.hpp">
+      <Filter>Game\Cues\Actor</Filter>
     </ClInclude>
     <ClInclude Include="GameplayCue_FrostProjectile.hpp">
-      <Filter>Game\Cues\Projectile</Filter>
+      <Filter>Game\Cues\Actor</Filter>
     </ClInclude>
     <ClInclude Include="GameplayCue_LightningProjectile.hpp">
-      <Filter>Game\Cues\Projectile</Filter>
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_Poisoned.hpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_PoisonProjectile.hpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_Shock.hpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_WeaponFire.hpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_WeaponFrost.hpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_WeaponLightning.hpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_WeaponPoison.hpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_WeaponWind.hpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_WindBlade.hpp">
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_WindDisplacement.hpp">
+      <Filter>Game\Cues\Actor</Filter>
     </ClInclude>
     <ClInclude Include="GameplayCue_WindProjectile.hpp">
-      <Filter>Game\Cues\Projectile</Filter>
+      <Filter>Game\Cues\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_EnemyBirth.hpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_FireAOE.hpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_FrostAOE.hpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_HitImpact.hpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_LightningAOE.hpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_LightningArc.hpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_PoisonAOE.hpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayCue_WindAOE.hpp">
+      <Filter>Game\Cues\Static</Filter>
+    </ClInclude>
+    <ClInclude Include="Projectile.hpp">
+      <Filter>Game\Projectiles</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleEffectDefinition.hpp">
+      <Filter>Data\Definitions</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleEffectInstance.hpp">
+      <Filter>Game\Particles</Filter>
+    </ClInclude>
+    <ClInclude Include="ProjectileDefinition.hpp">
+      <Filter>Game\Projectiles</Filter>
+    </ClInclude>
+    <ClInclude Include="ProjectileSpawnPoint.hpp">
+      <Filter>Game\Projectiles</Filter>
+    </ClInclude>
+    <ClInclude Include="SpawnDefinition.hpp">
+      <Filter>Game\Spawning</Filter>
     </ClInclude>
     <ClInclude Include="WaveManager.hpp">
-      <Filter>Game</Filter>
+      <Filter>Game\Spawning</Filter>
+    </ClInclude>
+    <ClInclude Include="RunUpgradeSystem.hpp">
+      <Filter>Game\Upgrades</Filter>
+    </ClInclude>
+    <ClInclude Include="UpgradeOption.hpp">
+      <Filter>Game\Upgrades</Filter>
+    </ClInclude>
+    <ClInclude Include="Cube.hpp">
+      <Filter>Game\World</Filter>
+    </ClInclude>
+    <ClInclude Include="Primitive.hpp">
+      <Filter>Game\World</Filter>
+    </ClInclude>
+    <ClInclude Include="Prop.hpp">
+      <Filter>Game\World</Filter>
+    </ClInclude>
+    <ClInclude Include="SkeletalMeshDefinition.hpp">
+      <Filter>Game\World</Filter>
+    </ClInclude>
+    <ClInclude Include="StaticMeshDefinition.hpp">
+      <Filter>Game\World</Filter>
+    </ClInclude>
+    <ClInclude Include="AbilitySlot.hpp">
+      <Filter>UI\HUD</Filter>
+    </ClInclude>
+    <ClInclude Include="CombatHUDLayout.hpp">
+      <Filter>UI\HUD</Filter>
+    </ClInclude>
+    <ClInclude Include="DamageNumbers.hpp">
+      <Filter>UI\HUD</Filter>
+    </ClInclude>
+    <ClInclude Include="HealthOrb.hpp">
+      <Filter>UI\HUD</Filter>
+    </ClInclude>
+    <ClInclude Include="Hotbar.hpp">
+      <Filter>UI\HUD</Filter>
+    </ClInclude>
+    <ClInclude Include="ManaOrb.hpp">
+      <Filter>UI\HUD</Filter>
+    </ClInclude>
+    <ClInclude Include="RunUpgradeHUD.hpp">
+      <Filter>UI\HUD</Filter>
+    </ClInclude>
+    <ClInclude Include="UpgradeCard.hpp">
+      <Filter>UI\Upgrades</Filter>
+    </ClInclude>
+    <ClInclude Include="UpgradeSelectionPanel.hpp">
+      <Filter>UI\Upgrades</Filter>
+    </ClInclude>
+    <ClInclude Include="UIWidget.hpp">
+      <Filter>UI\Widgets</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -315,25 +934,316 @@
     <Xml Include="..\..\Run\Data\GameConfig.xml">
       <Filter>Data</Filter>
     </Xml>
+    <Xml Include="..\..\Run\Data\Assets\ASC\ASC_Player.xml">
+      <Filter>Data\Assets\ASC</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\ASC\ASC_Skeleton.xml">
+      <Filter>Data\Assets\ASC</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\ASC\ASC_SkeletonArcher.xml">
+      <Filter>Data\Assets\ASC</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\ASC\ASC_SkeletonHeavy.xml">
+      <Filter>Data\Assets\ASC</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\ASC\ASC_HornedDemon.xml">
+      <Filter>Data\Assets\ASC</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\ASC\ASC_GoatDemon.xml">
+      <Filter>Data\Assets\ASC</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\ASC\ASC_GoatDemon_Elite.xml">
+      <Filter>Data\Assets\ASC</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\ASC\ASC_Priest.xml">
+      <Filter>Data\Assets\ASC</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\ASC\ASC_Summoner.xml">
+      <Filter>Data\Assets\ASC</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\AnimGraphs\AG_Player.xml">
+      <Filter>Data\Assets\AnimGraphs</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\AnimGraphs\AG_Skeleton.xml">
+      <Filter>Data\Assets\AnimGraphs</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\AnimGraphs\AG_SkeletonArcher.xml">
+      <Filter>Data\Assets\AnimGraphs</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\AnimGraphs\AG_SkeletonHeavy.xml">
+      <Filter>Data\Assets\AnimGraphs</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\AnimGraphs\AG_GoatDemon.xml">
+      <Filter>Data\Assets\AnimGraphs</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\AnimGraphs\AG_Priest.xml">
+      <Filter>Data\Assets\AnimGraphs</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\AnimGraphs\AG_HornedDemon.xml">
+      <Filter>Data\Assets\AnimGraphs</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\AnimGraphs\AG_Summoner.xml">
+      <Filter>Data\Assets\AnimGraphs</Filter>
+    </Xml>
     <Xml Include="..\..\Run\Data\Definitions\AnimationSetDefinitions.xml">
       <Filter>Data\Definitions</Filter>
     </Xml>
-    <Xml Include="..\..\Run\Data\Definitions\AbilitySystemComponentDefinitions.xml">
+    <Xml Include="..\..\Run\Data\Assets\Characters\CH_Skeleton.xml">
+      <Filter>Data\Assets\Characters</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Characters\CH_Player.xml">
+      <Filter>Data\Assets\Characters</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Characters\CH_SkeletonArcher.xml">
+      <Filter>Data\Assets\Characters</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Characters\CH_SkeletonHeavy.xml">
+      <Filter>Data\Assets\Characters</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Characters\CH_HornedDemon.xml">
+      <Filter>Data\Assets\Characters</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Characters\CH_GoatDemon.xml">
+      <Filter>Data\Assets\Characters</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Characters\CH_GoatDemon_Elite.xml">
+      <Filter>Data\Assets\Characters</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Characters\CH_Priest.xml">
+      <Filter>Data\Assets\Characters</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Characters\CH_Summoner.xml">
+      <Filter>Data\Assets\Characters</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Definitions\EquipmentDefinitions.xml">
       <Filter>Data\Definitions</Filter>
     </Xml>
-    <Xml Include="..\..\Run\Data\Definitions\GameplayEffectDefinitions.xml">
+    <Xml Include="..\..\Run\Data\Assets\Particles\FrostAOE.particle.xml">
+      <Filter>Data\Assets\Particles</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_Nova.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_Elite_Barrage.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_Enemy_Blast.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_FireBreath.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_ChainLightning.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_Death.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_FlameSlam.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_FrostBolt.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_HeavyBlast.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_Enemy_Melee.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_HeavyAttack.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_LightAttack.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_Enemy_Charge.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_ShieldCharge.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_PoisonBolt.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_Arrow.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_ElementalBolt.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_Enemy_Volley.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_Shockwave.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_SummonSkeletons.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Abilities\GA_WindBlade.xml">
+      <Filter>Data\Assets\Abilities</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Buff_Armor.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Buff_AttackPower.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Buff_AttackSpeed.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Buff_CooldownReduction.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Buff_CriticalChance.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Buff_CriticalMultiplier.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Buff_Haste.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Buff_LifeSteal.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Buff_MaxHealth.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Buff_MoveSpeed.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Burning.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Chill.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Cleanse_Poison.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Cooldown.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_Blast.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_Breath.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_BurningBonus.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_ChainLightning.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_EnemyAOE.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_EnemyCharge.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_EnemyMelee.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_EnemyProjectile.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_Fire.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_Frost.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_HeavyAttack.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_Lightning.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_Nova.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_Physical.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_Poison.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_ShieldCharge.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_Shockwave.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_WeaponFire.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_WeaponFrost.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_WeaponLightning.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_WeaponPoison.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_WeaponWind.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_Wind.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_WindBladeOutbound.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Damage_WindBladeReturn.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Dead.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Enchant_Fire.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Enchant_Frost.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Enchant_Lightning.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Enchant_Poison.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Enchant_Wind.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Heal.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Heal_Recovery.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Immunity_Poison.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Poisoned.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Shock.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_Stun.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Effects\GE_WindDisplacement.xml">
+      <Filter>Data\Assets\Effects</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Definitions\GameplayTagDefinitions.xml">
       <Filter>Data\Definitions</Filter>
     </Xml>
-    <Xml Include="..\..\Run\Data\Definitions\GameplayAbilityDefinitions.xml">
-      <Filter>Data\Definitions</Filter>
-    </Xml>
-    <Xml Include="..\..\Run\Data\Definitions\StaticMeshDefinitions.xml">
-      <Filter>Data\Definitions</Filter>
-    </Xml>
-    <Xml Include="..\..\Run\Data\Definitions\AnimationGraphDefinition.xml">
-      <Filter>Data\Definitions</Filter>
-    </Xml>
-    <Xml Include="..\..\Run\Data\Definitions\CharacterDefinitions.xml">
+    <Xml Include="..\..\Run\Data\Definitions\ProjectileDefinitions.xml">
       <Filter>Data\Definitions</Filter>
     </Xml>
     <Xml Include="..\..\Run\Data\Definitions\SkeletalMeshDefinitions.xml">
@@ -342,27 +1252,78 @@
     <Xml Include="..\..\Run\Data\Definitions\SpawnDefinitions.xml">
       <Filter>Data\Definitions</Filter>
     </Xml>
-    <Xml Include="..\..\Run\Data\Definitions\EquipmentDefinitions.xml">
+    <Xml Include="..\..\Run\Data\Definitions\StaticMeshDefinitions.xml">
       <Filter>Data\Definitions</Filter>
     </Xml>
-    <Xml Include="..\..\Run\Data\Definitions\ProjectileDefinitions.xml">
+    <Xml Include="..\..\Run\Data\Definitions\UpgradeDefinitions.xml">
       <Filter>Data\Definitions</Filter>
     </Xml>
-    <Xml Include="..\..\Run\Data\Definitions\GameplayTagDefinitions.xml">
-      <Filter>Data\Definitions</Filter>
+    <Xml Include="..\..\Run\Data\Assets\Particles\Burning.particle.xml">
+      <Filter>Data\Assets\Particles</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Particles\EnemyBirth.particle.xml">
+      <Filter>Data\Assets\Particles</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Particles\FireAOE.particle.xml">
+      <Filter>Data\Assets\Particles</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Particles\Frost.particle.xml">
+      <Filter>Data\Assets\Particles</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Particles\HitImpact.particle.xml">
+      <Filter>Data\Assets\Particles</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Particles\HitImpactCritical.particle.xml">
+      <Filter>Data\Assets\Particles</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Particles\HitImpactHeavy.particle.xml">
+      <Filter>Data\Assets\Particles</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Particles\PoisonAOE.particle.xml">
+      <Filter>Data\Assets\Particles</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Particles\Poisoned.particle.xml">
+      <Filter>Data\Assets\Particles</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Assets\Particles\Shock.particle.xml">
+      <Filter>Data\Assets\Particles</Filter>
     </Xml>
   </ItemGroup>
   <ItemGroup>
+    <None Include="../ThirdParty/ImGuiNodeEditor/LICENSE">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
+    </None>
+    <None Include="../ThirdParty/ImGuiNodeEditor/imgui_bezier_math.inl">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
+    </None>
+    <None Include="../ThirdParty/ImGuiNodeEditor/imgui_extra_math.inl">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
+    </None>
+    <None Include="../ThirdParty/ImGuiNodeEditor/imgui_node_editor_internal.inl">
+      <Filter>ThirdParty\ImGuiNodeEditor</Filter>
+    </None>
     <None Include="..\..\Run\Data\Shaders\BRDFIntegration.hlsl">
       <Filter>Data\Shaders</Filter>
     </None>
     <None Include="..\..\Run\Data\Shaders\Default.hlsl">
       <Filter>Data\Shaders</Filter>
     </None>
+    <None Include="..\..\Run\Data\Shaders\EliteGlowSkinned.hlsl">
+      <Filter>Data\Shaders</Filter>
+    </None>
     <None Include="..\..\Run\Data\Shaders\EquirectangularToCubemap.hlsl">
       <Filter>Data\Shaders</Filter>
     </None>
+    <None Include="..\..\Run\Data\Shaders\InfiniteGround.hlsl">
+      <Filter>Data\Shaders</Filter>
+    </None>
     <None Include="..\..\Run\Data\Shaders\IrradianceConvolution.hlsl">
+      <Filter>Data\Shaders</Filter>
+    </None>
+    <None Include="..\..\Run\Data\Shaders\PBRLitSkinned.hlsl">
+      <Filter>Data\Shaders</Filter>
+    </None>
+    <None Include="..\..\Run\Data\Shaders\PBRLitStatic.hlsl">
       <Filter>Data\Shaders</Filter>
     </None>
     <None Include="..\..\Run\Data\Shaders\PrefilterEnvironment.hlsl">
@@ -371,19 +1332,13 @@
     <None Include="..\..\Run\Data\Shaders\ShadowMap.hlsl">
       <Filter>Data\Shaders</Filter>
     </None>
+    <None Include="..\..\Run\Data\Shaders\ShadowMapSkinned.hlsl">
+      <Filter>Data\Shaders</Filter>
+    </None>
     <None Include="..\..\Run\Data\Shaders\Skybox.hlsl">
       <Filter>Data\Shaders</Filter>
     </None>
     <None Include="..\..\Run\Data\Shaders\ToneMapping.hlsl">
-      <Filter>Data\Shaders</Filter>
-    </None>
-    <None Include="..\..\Run\Data\Shaders\PBRLitStatic.hlsl">
-      <Filter>Data\Shaders</Filter>
-    </None>
-    <None Include="..\..\Run\Data\Shaders\PBRLitSkinned.hlsl">
-      <Filter>Data\Shaders</Filter>
-    </None>
-    <None Include="..\..\Run\Data\Shaders\ShadowMapSkinned.hlsl">
       <Filter>Data\Shaders</Filter>
     </None>
     <None Include="..\..\Run\Data\Shaders\VFXAdditive.hlsl">

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="3104cb2d-cbae-4197-9d56-8bdff6da228d" name="GE_WindDisplacement">
+    <GameplayEffectDefinition id="WindDisplacement" gameplayCueTag="GameplayCue.VFX.WindDisplacement" durationPolicy="Duration" grantedTag="State.Displaced" durationSeconds="0.3" stackingType="AggregateByTarget" stackLimitCount="1" stackDurationRefreshPolicy="RefreshOnSuccessfulApplication" stackExpirationPolicy="ClearEntireStack" />
+</GameplayEffectAsset>

@@ -17,6 +17,11 @@
 # Runtime-generated files
 /Run/imgui.ini
 /Run/*.log
+/Run/Data/**/*.designer.*.tmp.bak
+/Run/Data/Mesh/**/*.anim
+/Run/Data/Mesh/**/*.mesh
+/Run/Data/Mesh/**/*.skmesh
+/Run/Data/Mesh/**/*_Material_*.png
 *.dmp
 
 # External VFX source pack

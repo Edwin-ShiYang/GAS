@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilitySystemComponentAsset version="1" id="76355db3-107b-4080-85f7-a635a8ab5ddc" name="ASC_GoatDemon_Elite">
+	<AbilitySystemComponentDefinition name="EliteGoatDemonASC">
+		<AttributeSet>
+			<Attribute name="Health" value="240.0"/>
+			<Attribute name="MaxHealth" value="240.0"/>
+			<Attribute name="MovementSpeed" value="1.0"/>
+			<Attribute name="AttackPower" value="120.0"/>
+			<Attribute name="Armor" value="0.0"/>
+		</AttributeSet>
+		<GrantedAbilities>
+			<GrantedAbility tag="Ability.AOE.EliteCast"/>
+			<GrantedAbility tag="Ability.Death"/>
+		</GrantedAbilities>
+	</AbilitySystemComponentDefinition>
+</AbilitySystemComponentAsset>

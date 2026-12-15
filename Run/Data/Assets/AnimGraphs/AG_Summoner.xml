@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AnimationGraphAsset version="1" id="0d083372-8761-45a9-900b-3f2f97f746d0" name="Summoner">
+	<AnimationGraphDefinition id="SummonerAnimGraph">
+		<Parameters>
+			<Parameter id="AttackTrigger"    type="trigger" />
+			<Parameter id="DeathTrigger"     type="trigger" />
+			<Parameter id="Speed"            type="float"   default="0.0" />
+		</Parameters>
+
+		<States>
+			<State id="Idle" clip="Idle" loop="true" defaultState="true">
+				<Transition to="Death" blendDuration="0.10" hasExitTime="false" exitTime="0">
+					<Condition param="DeathTrigger" op="Triggered" />
+				</Transition>
+				<Transition to="Attack" blendDuration="0.05">
+					<Condition param="AttackTrigger" op="Triggered" />
+				</Transition>
+			</State>
+
+			<State id="Attack" clip="Attack" loop="false">
+				<Transition to="Death" blendDuration="0.10" hasExitTime="false" exitTime="0">
+					<Condition param="DeathTrigger" op="Triggered" />
+				</Transition>
+				<Transition to="Idle" blendDuration="0.10" hasExitTime="true" exitTime="1.0">
+					<Condition param="Speed" op="LessOrEqual" value="0.1" />
+				</Transition>
+			</State>
+
+			<State id="Death" clip="Death" loop="false" />
+		</States>
+	</AnimationGraphDefinition>
+</AnimationGraphAsset>

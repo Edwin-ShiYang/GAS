@@ -10,13 +10,12 @@ Controller::Controller( Game* game, ActorHandle const& actorHandle )
 //-----------------------------------------------------------------------------------------------
 Actor* Controller::GetActor() const
 {
-    if ( m_actorHandle == ActorHandle::INVALID )
-    {
-        return nullptr;
-    }
+	if ( !m_game )
+	{
+		return nullptr;
+	}
 
-    unsigned int index = m_actorHandle.GetIndex();
-    return m_game->m_actors[ index ];
+	return m_game->GetActorByHandle( m_actorHandle );
 }
 
 //-----------------------------------------------------------------------------------------------

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="76e62845-6a8d-4f92-af5a-ecf0fc8ac036" name="GE_Stun">
+    <GameplayEffectDefinition id="Stun" durationPolicy="Duration" grantedTag="State.Stunned" durationSeconds="2.0" />
+</GameplayEffectAsset>

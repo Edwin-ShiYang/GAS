@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AbilityAsset id="833d16a4-7799-4e0b-b016-14c59aa49a7e" name="Summon Skeletons" version="1">
+    <GameplayAbilityDefinition tag="Ability.Summon.Skeletons" type="Configured" cooldownDuration="5.0" cooldownTag="Cooldown.Summon.Skeletons" animationTrigger="AttackTrigger">
+        <Actions>
+            <SpawnEnemy executeMode="Event" executeEvent="AnimEnd" characterId="Skeleton" maxActiveSummons="2" distance="2" yawOffset="45" warningEnabled="true" warningMode="Time" warningTime="1.5666667" warningRadius="0.8" spawnCue="GameplayCue.VFX.EnemyBirth" spawnVisualSize="1.0"/>
+            <SpawnEnemy executeMode="Event" executeEvent="AnimEnd" characterId="Skeleton" maxActiveSummons="2" distance="2" yawOffset="-45" warningEnabled="true" warningMode="Time" warningTime="1.5666667" warningRadius="0.8" spawnCue="GameplayCue.VFX.EnemyBirth" spawnVisualSize="1.0"/>
+        </Actions>
+        <ActivationBlockedTags>
+            <Tag name="State.Dead"/>
+            <Tag name="State.Stunned"/>
+        </ActivationBlockedTags>
+    </GameplayAbilityDefinition>
+</AbilityAsset>

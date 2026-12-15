@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="152fbac8-a96d-43b5-a538-57c6f4b5b3f0" name="GE_Damage_Fire">
+    <GameplayEffectDefinition id="FireDamage" durationPolicy="Instant">
+        <EffectTags>
+            <Tag name="Effect.Damage" />
+            <Tag name="Effect.CanTriggerOnHit" />
+            <Tag name="Effect.CanCrit" />
+            <Tag name="Effect.CanLifeSteal" />
+        </EffectTags>
+        <Modifier attributeName="Health" operation="Add" magnitude="-20.0" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

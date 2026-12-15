@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameplayEffectAsset version="1" id="3ed59268-5d1f-4166-b9dc-7b82e231b028" name="GE_Buff_CooldownReduction">
+    <GameplayEffectDefinition id="Buff_CooldownReduction" durationPolicy="Instant">
+        <Modifier attributeName="CooldownReduction" operation="Add" magnitude="0.05" />
+    </GameplayEffectDefinition>
+</GameplayEffectAsset>

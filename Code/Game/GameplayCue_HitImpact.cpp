@@ -1,31 +1,49 @@
-#include "Game/App.hpp"
 #include "Game/GameplayCue_HitImpact.hpp"
-#include "Engine/ParticleSystem/ParticleEmitter.hpp"
+#include "Game/ParticleEffectDefinition.hpp"
+#include "Game/ParticleEffectInstance.hpp"
+
+#include "Engine/Core/Engine.hpp"
+
+#include <cmath>
+#include <string>
 
 //-----------------------------------------------------------------------------------------------
-void GameplayCue_HitImpact::OnExecute( Actor* targetActor, [[ maybe_unused ]] GameplayCueParameters const& params )
+GameplayCue_HitImpact::GameplayCue_HitImpact( bool isCritical )
+    : m_isCritical( isCritical )
 {
-    Vec3                  enemyPosition = targetActor->m_position + Vec3( 0.f, 0.f, 1.f );
-    Vec3                  hitDirection  = ( targetActor->m_position - params.m_instigator->m_position ).GetNormalized();
-    float                 centerYaw     = hitDirection.GetOrientationAboutZDegrees();
-    float                 coneHalfAngle = 10.f;
+}
 
-    ParticleEmitterConfig config;
-    config.m_position          = enemyPosition;
-    config.m_yawRange          = FloatRange( centerYaw - coneHalfAngle, centerYaw + coneHalfAngle );
-    config.m_pitchRange        = FloatRange( -20.f, 20.f );
-    config.m_rollRange         = FloatRange( 0.f, 360.f );
-    config.m_speedRange        = FloatRange( 2.f, 5.f );
-    config.m_lifetimeRange     = FloatRange( 0.25f, 0.45f );
-    config.m_startSizeRange    = FloatRange( 0.12f, 0.2f );
-    config.m_endSizeRange      = FloatRange( 0.02f, 0.05f );
-    config.m_startColor        = Rgba8( 255, 210, 140, 255 );
-    config.m_endColor          = Rgba8( 255, 60, 20, 0 );
-    config.m_texturePath       = "Data/Textures/VFX/PolygonParticles_Sparkle.png";
-    config.m_blendMode         = BlendMode::ADDITIVE;
-    config.m_emissiveIntensity = 6.f;
+//-----------------------------------------------------------------------------------------------
+void GameplayCue_HitImpact::OnExecute( Actor* targetActor, GameplayCueParameters const& params )
+{
+    if ( !targetActor || !g_engine || !g_engine->m_particleSystem || !std::isfinite( params.m_magnitude ) || params.m_magnitude <= 0.f )
+    {
+        return;
+    }
 
-    ParticleEmitter* emitter = new ParticleEmitter( config );
-    emitter->SpawnBurst( 48 );
-    g_engine->m_particleSystem->Spawn( emitter );
+    Vec3 const& position = targetActor->m_position;
+    if ( !std::isfinite( position.x ) || !std::isfinite( position.y ) || !std::isfinite( position.z ) )
+    {
+        return;
+    }
+
+    auto const* base = ParticleEffectDefinition::FindById( HIT_IMPACT_PARTICLE_EFFECT_ID );
+    std::string assetId;
+    std::string error;
+    if ( !base || !ResolveHitImpactAsset( *base, params.m_magnitude, m_isCritical, assetId, error ) ) return;
+
+    FiniteParticleEffectInputs inputs;
+    inputs.m_position      = position;
+    inputs.m_directionMode = ParticleEffectDirectionMode::Omnidirectional;
+    if ( params.m_instigator )
+    {
+        Vec3 const direction = position - params.m_instigator->m_position;
+        if ( std::isfinite( direction.x ) && std::isfinite( direction.y ) && ( direction.x != 0.f || direction.y != 0.f ) )
+        {
+            inputs.m_directionMode  = ParticleEffectDirectionMode::InputBearing;
+            inputs.m_bearingDegrees = direction.GetOrientationAboutZDegrees();
+        }
+    }
+
+    PlayFiniteParticleEffect( *g_engine->m_particleSystem, assetId, inputs, error );
 }
